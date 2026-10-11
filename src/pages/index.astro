@@ -1,11 +1,133 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import WelcomeBoring from '../components/WelcomeBoring.astro';
-import Layout from '../layouts/Layout.astro';
-import LayoutBoring from '../layouts/LayoutBoring.astro';
-
+import LayoutSpace from '../layouts/LayoutSpace.astro';
+import SpaceScene from '../components/SpaceScene.astro';
+import HeroLogo from '../components/HeroLogo.astro';
+import Subtitle from '../components/Subtitle.astro';
+import Subscribe from '../components/SubscribeButton.astro';
+import Steps from '../components/steps/Steps.astro';
+import Planner from '../components/Planner.astro';
+import SponsorSection from '../components/SponsorsSection.astro';
 ---
 
-<LayoutBoring>
-	<WelcomeBoring />
-</LayoutBoring>
+<LayoutSpace>
+	<SpaceScene />
+
+	<main class="space-content">
+		<section id="hero" data-space-section class="panel hero">
+			<HeroLogo />
+			<Subtitle />
+			<Subscribe link="/rules/2026" title="participa" />
+		</section>
+
+		<section id="pasos" data-space-section class="panel">
+			<header class="section-head">
+				<p class="eyebrow">Misión #ec26</p>
+				<h2>Cómo participar</h2>
+			</header>
+			<Steps />
+		</section>
+
+		<section id="plan" data-space-section class="panel">
+			<header class="section-head">
+				<p class="eyebrow">Plan de acción energético</p>
+				<h2>Con el gentil auspicio de</h2>
+			</header>
+			<SponsorSection />
+			<Planner />
+		</section>
+
+		<section id="inscripcion" data-space-section class="panel cta">
+			<h2>¿Listos para el despegue?</h2>
+			<p>
+				Inscribe a tu escuela, colegio o liceo y compite por un laboratorio solar fotovoltaico.
+			</p>
+			<Subscribe link="/rules/2026" title="inscríbete" />
+		</section>
+	</main>
+</LayoutSpace>
+
+<style>
+	.space-content {
+		position: relative;
+		z-index: 1;
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		font-family:
+			Ubuntu, Roboto, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+	}
+
+	.panel {
+		width: min(1100px, 100%);
+		min-height: 100svh;
+		box-sizing: border-box;
+		padding: clamp(3rem, 8vh, 8rem) 1.25rem;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		scroll-margin-top: 0;
+	}
+
+	.hero {
+		padding-top: 6rem;
+	}
+
+	.hero :global(#subtitle) {
+		margin-top: 1rem;
+	}
+
+	.section-head {
+		text-align: center;
+		margin-bottom: 1rem;
+		max-width: 720px;
+		padding: 0.8rem 1.6rem;
+		border-radius: 1.5rem;
+		background: rgba(8, 12, 28, 0.42);
+		backdrop-filter: blur(8px);
+		border: 1px solid rgba(120, 150, 220, 0.16);
+	}
+	.section-head .eyebrow {
+		margin: 0;
+		font-size: 0.72rem;
+		letter-spacing: 0.26em;
+		text-transform: uppercase;
+		color: #0ccfc2;
+	}
+	.section-head h2 {
+		margin: 0.4rem 0 0;
+		font-size: clamp(1.4rem, 3.4vw, 2.2rem);
+		font-weight: 500;
+		color: #eef4ff;
+		text-shadow: 0 0 18px rgba(120, 170, 255, 0.35);
+	}
+
+	.cta {
+		text-align: center;
+		gap: 0.5rem;
+	}
+	.cta h2 {
+		margin: 0;
+		font-size: clamp(1.6rem, 4vw, 2.6rem);
+		color: #ffffff;
+		text-shadow: 0 0 22px rgba(120, 170, 255, 0.45);
+	}
+	.cta p {
+		max-width: 520px;
+		margin: 0 0 0.8rem;
+		color: #b9c6ea;
+		line-height: 1.6;
+	}
+
+	@media screen and (max-width: 800px) {
+		.panel {
+			min-height: auto;
+			padding: 4.5rem 1rem calc(6rem + env(safe-area-inset-bottom));
+		}
+		.hero {
+			min-height: 100svh;
+			padding-top: 5rem;
+		}
+	}
+</style>
