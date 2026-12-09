@@ -5,6 +5,7 @@ import kitties_science from '../../assets/kitties/kitties_science.png';
 import kitties_plan from '../../assets/kitties/kitties_plan.png';
 import kitties_tv from '../../assets/kitties/kitties_tv.png';
 import kitties_winner from '../../assets/kitties/kitties_winner.png';
+import guide from '../../assets/guide/guia_pedadogica.pdf';
 
 ---	
     
@@ -42,5 +43,8 @@ import kitties_winner from '../../assets/kitties/kitties_winner.png';
         title="inscríbete"
         content=""   
 		>
-        <Subscribe />
+        <Subscribe link="/ranking" title="Ranking" />
+        <a href={guide} target="_blank" rel="noopener noreferrer" style="margin-top: 1rem; text-decoration: none; color: #999;self-align: center;">
+            Guía Pedagógica
+        </a>
 	</Card>
