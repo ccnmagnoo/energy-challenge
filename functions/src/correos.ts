@@ -1,7 +1,7 @@
 import { Timestamp, type Transaction } from 'firebase-admin/firestore'
 import { db } from './base.ts'
 
-export const SITIO = (process.env.SITIO_URL ?? 'https://energychallenge.web.app').replace(/\/$/, '')
+export const SITIO = (process.env.SITIO_URL ?? 'https://energychallenge-app.web.app').replace(/\/$/, '')
 
 const escapar = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 

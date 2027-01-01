@@ -28,33 +28,45 @@ Pide el enlace en `/admin/`: aparece en la terminal de los emuladores, no llega 
 
 Pruebas: `npm run check`, `npm test` y `npm run test:emulador`.
 
-## Poner en marcha el proyecto de datos
+## Poner en marcha
 
-Se hace una vez. Los datos van en un proyecto nuevo, separado de `myappt51`, que solo aloja el sitio.
+El sitio y los datos viven en un solo proyecto de Firebase, `energychallenge-app`. Estos pasos se hacen una vez.
 
-1. Crea un proyecto en la [consola de Firebase](https://console.firebase.google.com/) y actívale el plan Blaze. Configura una alerta de presupuesto.
-2. En **Firestore**, crea la base de datos en `southamerica-west1` (Santiago). La ubicación no se puede cambiar después.
-3. En **Storage**, crea el depósito predeterminado. En esta entrega queda cerrado para todos.
-4. En **Authentication**, activa Google y **Vínculo del correo electrónico (acceso sin contraseña)**. No uses el acceso con contraseña: las cuentas se crean por correo y el enlace es lo que prueba de quién son. En *Dominios autorizados*, agrega `energychallenge.web.app`.
-5. Registra una app web y copia sus datos a un archivo `.env`, según `.env.example`.
-6. Asocia el proyecto y despliega:
+1. En la [consola de Firebase](https://console.firebase.google.com/), confirma que el **ID** del proyecto sea `energychallenge-app` (Configuración del proyecto). Firebase a veces agrega números al final; si es distinto, cámbialo en `.firebaserc`, `firebase.redireccion.json`, `functions/src/correos.ts` y `src/layouts/`.
+2. Activa el plan Blaze y configura una alerta de presupuesto.
+3. En **Firestore**, crea la base de datos en `southamerica-west1` (Santiago). La ubicación no se puede cambiar después.
+4. En **Storage**, crea el depósito predeterminado. En esta entrega queda cerrado para todos.
+5. En **Authentication**, activa Google y **Vínculo del correo electrónico (acceso sin contraseña)**. No uses el acceso con contraseña: las cuentas se crean por correo y el enlace es lo que prueba de quién son. En *Dominios autorizados*, confirma que esté `energychallenge-app.web.app`.
+6. Registra una app web y copia sus datos a un archivo `.env`, según `.env.example`.
+7. Publica todo (sitio, funciones y reglas):
 
    ```sh
-   firebase use --add            # elige el proyecto nuevo y llámalo "datos"
-   firebase use default          # deja myappt51 como proyecto activo
-   npm run deploy:datos
+   firebase login
+   npm run deploy
    ```
 
-7. Registra la primera administración:
+   Para publicar solo cambios del sitio, usa `npm run deploy:sitio`.
+
+8. Registra la primera administración:
 
    ```sh
    gcloud auth application-default login
-   node functions/primer-admin.mjs <id-del-proyecto> <correo>
+   node functions/primer-admin.mjs energychallenge-app <correo>
    ```
 
-8. Publica el sitio: `npm run build && npm run deploy`.
 9. Para que salgan los correos de firma, resultados y recordatorios, instala la extensión [Trigger Email](https://extensions.dev/extensions/firebase/firestore-send-email) con la colección `correos` y los datos SMTP de tu proveedor. Sin ella los avisos quedan en cola y no se envían. En Firestore, activa además una política TTL para `correos` con el campo `borrarEn`.
-10. Si el sitio usa otra dirección, define `SITIO_URL` en `functions/.env`: de ahí salen los enlaces de los correos.
-11. En `/admin/` > Directorio, carga el CSV de establecimientos del Mineduc.
+10. En `/admin/` > Directorio, carga el CSV de establecimientos del Mineduc.
+
+Si más adelante usas un dominio propio, define `SITIO_URL` en `functions/.env`: de ahí salen los enlaces de los correos.
+
+### Redirigir la dirección anterior
+
+`energychallenge.web.app` pertenece al proyecto `myappt51` y no se puede trasladar. Cuando el sitio nuevo esté publicado y revisado, esta orden hace que la dirección anterior lleve a la nueva, conservando la página:
+
+```sh
+npm run deploy:redireccion
+```
+
+Reemplaza el sitio publicado en `energychallenge.web.app`, pero no toca lo demás de `myappt51`. Se puede deshacer en la consola, en Hosting > Historial de versiones. Los navegadores pueden recordar la redirección un tiempo. No elimines ese sitio: los enlaces e invitaciones ya enviados dependen de él.
 
 Antes de abrir la inscripción también corresponde activar App Check (`PUBLIC_RECAPTCHA_SITE_KEY` en `.env` y `EXIGIR_APP_CHECK=true` en `functions/.env`) y el segundo factor para las cuentas del equipo.

@@ -172,7 +172,7 @@ La construcción puede avanzar con el valor propuesto. Las marcadas con ⚖️ c
 | D6 ⚖️ | ¿Qué ocurre con un empate matemáticamente exacto? | Comparten lugar y la organización resuelve por acta |
 | D7 ⚖️ | ¿Hasta qué año atrás puede ir la base de un participante antiguo? | Sin límite, con boleta de respaldo |
 | D8 | ¿Se publican los colegios con ahorro negativo? | Sí, como en 2026; configurable |
-| D9 | ¿Se usa un proyecto Firebase propio, separado de `myappt51`? | Sí, para datos; el hosting actual no cambia |
+| D9 | ¿Se usa un proyecto Firebase propio, separado de `myappt51`? | **Decidido:** sí, `energychallenge-app`, para los datos y el sitio |
 | D10 | ¿Qué servicio y remitente envían los correos? | Dominio institucional, por definir con informática |
 | D11 | ¿Cuánto tiempo se guardan boletas y datos de contacto? | 24 meses tras la premiación, por validar con jurídica |
 

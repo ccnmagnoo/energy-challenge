@@ -10,7 +10,8 @@ Astro 5 site (Spanish, `es-CL`) for the #EnergyChallenge school energy-saving co
 - `npm test` — domain tests (`node --test`, no emulator needed)
 - `npm run test:emulador` — Cloud Functions and Firestore rules against the emulators; needs Java 21 and `firebase-tools@15`, and `npm --prefix functions run build` first
 - `npm run preview` — serve the built `dist/`
-- `npm run deploy` — `firebase deploy --only hosting:energychallenge` (Firebase project `myappt51`, requires an authenticated `firebase` CLI)
+- `npm run deploy` — builds and deploys everything (site, functions, rules) to the Firebase project `energychallenge-app`; `npm run deploy:sitio` deploys only hosting. Both need an authenticated `firebase` CLI
+- `npm run deploy:redireccion` — replaces the old site `energychallenge` (project `myappt51`) with a redirect. Run it only when the owner asks
 - `npx prettier --write <file>` — Prettier is configured (tabs, single quotes, no semicolons, width 100) but has no npm script; format only the files you touch
 
 Use npm: `node_modules` was installed with npm and `package-lock.json` is the current lockfile. `bun.lock` is a stale duplicate — don't update it.
@@ -25,7 +26,7 @@ Use npm: `node_modules` was installed with npm and `package-lock.json` is the cu
 - Signature links are `/firma/#code`; only the SHA-256 of the code names the `firmas` document. Never log the code.
 - `ediciones/{anio}/respuestas` is public: never write who asked there. `participa(p)` is the single test for "admitted and not withdrawn or disqualified".
 - `historial` is empty until the owner confirms past results. Do not load it from `records.json` or `ranking.toml`.
-- Two Firebase configs on purpose: `firebase.json` (hosting, project `myappt51`) and `firebase.datos.json` (functions, rules, emulators, alias `datos`). Never deploy rules to `myappt51`; it is shared with other apps.
+- `firebase.json` covers the whole project `energychallenge-app`. `firebase.redireccion.json` is only the redirect from the old address. Never deploy anything else to `myappt51`; it is shared with other apps.
 - Imports inside `shared/`, `functions/src/` and `src/features/` need explicit `.ts`/`.tsx` extensions, because Node runs the tests directly.
 - Styles for these zones are in `src/styles/app.css`, through `LayoutApp.astro`.
 
