@@ -47,6 +47,18 @@ El sitio y los datos viven en un solo proyecto de Firebase, `energychallenge-app
 
 Si más adelante usas un dominio propio, define `SITIO_URL` en `functions/.env`: de ahí salen los enlaces de los correos.
 
+### Publicar desde GitHub
+
+Cada cambio en `ec-app` se publica solo cuando pasan las pruebas (`.github/workflows/pruebas.yml`): sitio, funciones y reglas de Firestore. No se guardan claves: Google reconoce a este repositorio y a esa rama.
+
+La autorización se hace una vez en [Cloud Shell](https://shell.cloud.google.com), con la cuenta dueña del proyecto:
+
+```sh
+git clone -b ec-app https://github.com/ccnmagnoo/energy-challenge && bash energy-challenge/scripts/autorizar-github.sh
+```
+
+Los ajustes no secretos de las funciones, como `SITIO_URL`, van en `functions/.env.energychallenge-app`, que sí se sube al repositorio. `ADMIN_INICIAL` solo hace falta para el primer ingreso y no se publica desde GitHub. Si un cambio elimina una función, hay que publicarlo a mano.
+
 ### Redirigir la dirección anterior
 
 `energychallenge.web.app` pertenece al proyecto `myappt51` y no se puede trasladar. Cuando el sitio nuevo esté publicado y revisado, esta orden hace que la dirección anterior lleve a la nueva, conservando la página:
