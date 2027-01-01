@@ -31,8 +31,7 @@ jobs:
   # Publica en energychallenge-app. El acceso se concede con scripts/autorizar-github.sh.
   publicar:
     needs: pruebas
-    # Pendiente de autorizar. Después: github.event_name == 'push' && github.ref == 'refs/heads/ec-app'
-    if: false
+    if: github.event_name == 'push' && github.ref == 'refs/heads/ec-app'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency: publicar
