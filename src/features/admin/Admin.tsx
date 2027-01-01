@@ -11,6 +11,7 @@ import { configurado, firebase, llamar } from '../firebase.ts'
 import Marco from '../Marco.tsx'
 import Entrar from '../sesion/Entrar.tsx'
 import { salir, useSesion } from '../sesion/useSesion.ts'
+import { Titulo } from '../Portada.tsx'
 import { Aviso, AvisoError, Campo, Cargando, SinConfigurar } from '../ui.tsx'
 import Consultas from './Consultas.tsx'
 import Directorio from './Directorio.tsx'
@@ -166,7 +167,7 @@ function Ediciones({ admin }: { admin: boolean }) {
 
 	return (
 		<>
-			<h1>Ediciones</h1>
+			<Titulo>Ediciones</Titulo>
 			{filas.length > 0 && (
 				<section className="panel tabla">
 					<table>
@@ -268,7 +269,7 @@ function Equipo() {
 
 	return (
 		<>
-			<h1>Equipo</h1>
+			<Titulo>Equipo</Titulo>
 			<AvisoError error={error ?? fallo} />
 			{listo && <Aviso tipo="ok">{listo}</Aviso>}
 			<section className="panel">
@@ -389,7 +390,7 @@ function Auditoria() {
 	if (!filas) return <Cargando />
 	return (
 		<>
-			<h1>Auditoría</h1>
+			<Titulo>Auditoría</Titulo>
 			<p>Últimos 100 cambios registrados.</p>
 			{filas.length === 0 ? (
 				<p>Todavía no hay cambios.</p>

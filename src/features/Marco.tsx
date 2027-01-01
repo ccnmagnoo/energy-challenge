@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { NOMBRE_ROL } from '../../shared/dominio/edicion.ts'
+import logo from '../assets/ec-logo.svg'
 import { salir, type Sesion } from './sesion/useSesion.ts'
 
 export default function Marco({
@@ -17,8 +18,7 @@ export default function Marco({
 		<>
 			<header className="barra">
 				<a href="/" className="marca-sitio">
-					<img src="/ec-logo.png" alt="" width="40" height="40" />
-					<span>EnergyChallenge</span>
+					<img src={logo.src} alt="#EnergyChallenge, ir al inicio" />
 				</a>
 				{sesion && (
 					<div className="cuenta">

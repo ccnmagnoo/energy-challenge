@@ -54,7 +54,7 @@ export function LineaDePlazos({ edicion }: { edicion: EdicionPublica }) {
 }
 
 export function ListaDePremios({ edicion }: { edicion: EdicionPublica }) {
-	if (!edicion.premios.length) return null
+	if (!edicion.premios.length) return <p>Los premios se anunciarán pronto.</p>
 	return (
 		<ul className="premios">
 			{edicion.premios.map((p) => (

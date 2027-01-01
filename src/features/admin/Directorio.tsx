@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { leerDirectorio, type Establecimiento } from '../../../shared/dominio/participacion.ts'
 import { useDocumento } from '../datos.ts'
 import { llamar } from '../firebase.ts'
+import { Titulo } from '../Portada.tsx'
 import { Aviso, AvisoError, Campo, Cargando } from '../ui.tsx'
 
 interface Cambios {
@@ -68,7 +69,7 @@ export default function Directorio() {
 
 	return (
 		<>
-			<h1>Directorio de establecimientos</h1>
+			<Titulo>Directorio de establecimientos</Titulo>
 			<AvisoError error={error ?? fallo} />
 			{listo && <Aviso tipo="ok">{listo}</Aviso>}
 			<section className="panel">

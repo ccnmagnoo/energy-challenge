@@ -18,6 +18,7 @@ import { useDocumento } from '../datos.ts'
 import { useEdicionActiva } from '../Edicion.tsx'
 import { firebase, llamar } from '../firebase.ts'
 import HistorialColegio from '../HistorialColegio.tsx'
+import { Portada, Titulo } from '../Portada.tsx'
 import { Aviso, AvisoError, Campo, Cargando } from '../ui.tsx'
 
 const NOMBRE: Record<EstadoInscripcion, string> = {
@@ -58,11 +59,22 @@ export default function Inscripciones({ id }: { id?: string }) {
 	if (edicion === null)
 		return (
 			<>
-				<h1>Inscripciones</h1>
-				<p>
-					No hay una edición activa. Créala o actívala en <a href="#ediciones">Ediciones</a> para recibir
-					inscripciones.
-				</p>
+				<Portada
+					antetitulo="Administración"
+					titulo="Prepara la"
+					destacado="próxima edición"
+					escena="fiesta"
+				>
+					<p className="bajada">
+						No hay una edición activa. Créala, define sus plazos, premios y bases, y actívala para
+						recibir inscripciones.
+					</p>
+					<div className="acciones">
+						<a className="boton" href="#ediciones">
+							Ir a Ediciones
+						</a>
+					</div>
+				</Portada>
 			</>
 		)
 	return id ? <Ficha id={id} edicion={edicion} /> : <Lista edicion={edicion} />
@@ -107,30 +119,23 @@ function Lista({ edicion }: { edicion: EdicionPublica }) {
 		)
 	return (
 		<>
-			<h1>Inscripciones #EC {edicion.anio}</h1>
+			<Portada
+				antetitulo="Administración"
+				titulo="Inscripciones"
+				destacado={String(edicion.anio)}
+				escena="fiesta"
+				datos={[
+					{ texto: 'Por revisar', valor: cuenta((p) => p.inscripcion === 'enviada' && !p.baja) },
+					{ texto: 'Admitidas', valor: cuenta(participa) },
+					{ texto: 'Con firma', valor: cuenta((p) => p.autorizacion === 'firmada' && !p.baja) },
+					{ texto: 'Borradores', valor: cuenta((p) => p.inscripcion === 'borrador') }
+				]}
+			/>
 			<AvisoError error={error} />
 			<Aviso tipo="info">
 				El histórico de ganadores aún no está cargado. Antes de admitir, revisa a mano que el
 				establecimiento no haya obtenido el 1.er lugar.
 			</Aviso>
-			<dl className="resumen">
-				<div>
-					<dt>Por revisar</dt>
-					<dd>{cuenta((p) => p.inscripcion === 'enviada' && !p.baja)}</dd>
-				</div>
-				<div>
-					<dt>Admitidas</dt>
-					<dd>{cuenta(participa)}</dd>
-				</div>
-				<div>
-					<dt>Con firma</dt>
-					<dd>{cuenta((p) => p.autorizacion === 'firmada' && !p.baja)}</dd>
-				</div>
-				<div>
-					<dt>Borradores</dt>
-					<dd>{cuenta((p) => p.inscripcion === 'borrador')}</dd>
-				</div>
-			</dl>
 			{pedidas.length > 0 && (
 				<section className="panel">
 					<h2>Solicitudes de acceso</h2>
@@ -305,9 +310,7 @@ function Ficha({ id, edicion }: { id: string; edicion: EdicionPublica }) {
 			<p>
 				<a href="#inscripciones">Inscripciones</a>
 			</p>
-			<h1>
-				{p.nombre} <Estado p={p} />
-			</h1>
+			<Titulo estado={<Estado p={p} />}>{p.nombre}</Titulo>
 			{p.baja?.motivo && <Aviso tipo="info">Motivo de la baja: {p.baja.motivo}</Aviso>}
 			{p.motivo && <Aviso tipo="info">Motivo comunicado: {p.motivo}</Aviso>}
 			{d.direccion.correo && correoPersonal(d.direccion.correo) && (
@@ -413,7 +416,7 @@ function Baja({ id, p }: { id: string; p: Participacion }) {
 		<details className="panel">
 			<summary>{p.baja ? titulo : 'Descalificar a este establecimiento'}</summary>
 			<form
-				style={{ marginTop: '1rem' }}
+				className="desplegado"
 				onSubmit={(e) => {
 					e.preventDefault()
 					setOcupado(true)
@@ -475,7 +478,7 @@ function Prorroga({ id, p, edicion }: { id: string; p: Participacion; edicion: E
 	return (
 		<details className="panel">
 			<summary>Dar más plazo a este establecimiento</summary>
-			<form onSubmit={enviar} style={{ marginTop: '1rem' }}>
+			<form onSubmit={enviar} className="desplegado">
 				<AvisoError error={error} />
 				<div className="rejilla">
 					<Campo

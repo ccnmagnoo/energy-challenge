@@ -25,6 +25,7 @@ import {
 import { aLocal, desdeLocal, formatoFecha, siguienteHabil } from '../../../shared/dominio/fechas.ts'
 import Texto from '../bases/Texto.tsx'
 import { firebase, llamar } from '../firebase.ts'
+import { Titulo } from '../Portada.tsx'
 import { Aviso, AvisoError, Campo, Cargando } from '../ui.tsx'
 import { NOMBRE_ESTADO } from './Admin.tsx'
 
@@ -138,12 +139,11 @@ export default function Editor({ anio, admin }: { anio: number; admin: boolean }
 			<p>
 				<a href="#ediciones">Ediciones</a>
 			</p>
-			<header className="encabezado">
-				<h1>
-					#EC {anio}{' '}
-					<span className={`estado ${edicion.estado}`}>{NOMBRE_ESTADO[edicion.estado]}</span>
-				</h1>
-			</header>
+			<Titulo
+				estado={<span className={`estado ${edicion.estado}`}>{NOMBRE_ESTADO[edicion.estado]}</span>}
+			>
+				#EC {anio}
+			</Titulo>
 			<AvisoError error={error} />
 			{listo && <Aviso tipo="ok">{listo}</Aviso>}
 			{edicion.estado === 'revocada' && (

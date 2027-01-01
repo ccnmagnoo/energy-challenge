@@ -21,7 +21,7 @@ export default function HistorialColegio({ id, version }: { id: string; version:
 		}
 	}, [id, version])
 	return (
-		<section className="panel tabla">
+		<section className="panel tabla oro">
 			<h2>Participaciones anteriores</h2>
 			{error ? <AvisoError error={error} /> : !h && <Cargando />}
 			{h && h.registros.length === 0 && (

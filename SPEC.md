@@ -37,6 +37,7 @@ El historial registra entre 7 y 10 colegios por edición (2022 a 2025) y el rank
 | [07 Administración](specs/07-administracion/SPEC.md) | Ediciones, plazos, revisión, histórico |
 | [08 Comunicación](specs/08-comunicacion/SPEC.md) | Anuncios, consultas, avisos, coordinación entre colegios |
 | [09 Cumplimiento e historial](specs/09-cumplimiento-e-historial/SPEC.md) | Comparación de avance entre colegios, participaciones anteriores |
+| [10 Diseño visual](specs/10-diseno/SPEC.md) | Colores, tipografía, componentes y reglas visuales de la app |
 
 Este documento manda sobre los demás en roles, etapas y glosario. El documento 05 manda en todo cálculo.
 

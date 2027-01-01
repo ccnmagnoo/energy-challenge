@@ -10,12 +10,7 @@ import Marco from '../Marco.tsx'
 import Concurso from './Concurso.tsx'
 import Consultas from './Consultas.tsx'
 import { ElegirColegio } from './Inscribir.tsx'
-
-interface Perfil {
-	nombre: string
-	cargo: string
-	telefono: string
-}
+import Saludo, { type Perfil } from './Saludo.tsx'
 
 export default function Colegio() {
 	const sesion = useSesion()
@@ -96,24 +91,19 @@ function Panel({
 	)
 	return (
 		<>
-			<header className="encabezado">
-				<div>
-					<h1>Hola, {perfil.nombre.split(' ')[0]}</h1>
-					<p>
-						{perfil.cargo}
-						{perfil.cargo && ' · '}
-						<button className="enlace" onClick={alEditar}>
-							Editar mis datos
-						</button>
-					</p>
-				</div>
-			</header>
+			{(edicion === null || (edicion && miembro === null)) && (
+				<Saludo perfil={perfil} edicion={edicion} alEditar={alEditar}>
+					{edicion
+						? 'Inscribe a tu establecimiento y prepárate para ahorrar energía.'
+						: 'Cuando se abra la próxima edición, verás aquí sus plazos y premios.'}
+				</Saludo>
+			)}
 			<AvisoError error={error} />
 			{edicion === undefined && !error && <Cargando />}
 			{edicion === null && (
 				<section className="panel">
 					<h2>No hay una edición en curso</h2>
-					<p>Cuando se abra la próxima edición, verás aquí sus plazos y premios.</p>
+					<p>Mientras tanto, mira quiénes han llegado al podio.</p>
 					<a className="boton secundario" href="/ranking/">
 						Ver ganadores anteriores
 					</a>
@@ -121,7 +111,7 @@ function Panel({
 			)}
 			{edicion && miembro === undefined && <Cargando />}
 			{edicion && miembro && (
-				<Concurso id={miembro.participacion} edicion={edicion} uid={uid} correo={correo} />
+				<Concurso id={miembro.participacion} {...{ edicion, uid, correo, perfil, alEditar }} />
 			)}
 			{edicion && miembro === null && (
 				<>
@@ -130,9 +120,8 @@ function Panel({
 						<section className="panel">
 							<h2>Plazos de #EC {edicion.anio}</h2>
 							<LineaDePlazos edicion={edicion} />
-							<a href={`/rules/?anio=${edicion.anio}`}>Leer las bases</a>
 						</section>
-						<section className="panel">
+						<section className="panel oro">
 							<h2>Premios</h2>
 							<ListaDePremios edicion={edicion} />
 						</section>

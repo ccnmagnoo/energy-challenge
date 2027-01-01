@@ -7,6 +7,7 @@ import {
 } from 'firebase/auth'
 import { useEffect, useState, type FormEvent } from 'react'
 import { firebase } from '../firebase.ts'
+import { Arte } from '../Portada.tsx'
 import { Aviso, AvisoError, Campo } from '../ui.tsx'
 
 const CLAVE = 'ec-correo'
@@ -104,46 +105,49 @@ export default function Entrar({ titulo = 'Entra a tu concurso' }: { titulo?: st
 		)
 
 	return (
-		<section className="panel angosto">
-			<h1>{conEnlace ? 'Confirma tu correo' : titulo}</h1>
-			<p>
-				{conEnlace
-					? 'Abriste el enlace en otro dispositivo o navegador. Escribe el correo con el que lo pediste.'
-					: 'Te enviaremos un enlace a tu correo. No necesitas contraseña.'}
-			</p>
-			<AvisoError error={error} />
-			<form onSubmit={enviar}>
-				<Campo etiqueta="Correo">
-					{(p) => (
-						<input
-							{...p}
-							type="email"
-							autoComplete="email"
-							required
-							value={correo}
-							onChange={(e) => setCorreo(e.target.value)}
-						/>
-					)}
-				</Campo>
-				<button className="boton ancho" disabled={ocupado}>
-					{conEnlace ? 'Entrar' : 'Enviar enlace'}
-				</button>
-			</form>
-			{!conEnlace && (
-				<>
-					<p className="separador">o</p>
-					<button
-						className="boton secundario ancho"
-						disabled={ocupado}
-						onClick={() =>
-							void intentar(() => signInWithPopup(firebase().auth, new GoogleAuthProvider()))
-						}
-					>
-						Entrar con Google
+		<div className="entrada">
+			<section className="panel">
+				<h1>{conEnlace ? 'Confirma tu correo' : titulo}</h1>
+				<p>
+					{conEnlace
+						? 'Abriste el enlace en otro dispositivo o navegador. Escribe el correo con el que lo pediste.'
+						: 'Te enviaremos un enlace a tu correo. No necesitas contraseña.'}
+				</p>
+				<AvisoError error={error} />
+				<form onSubmit={enviar}>
+					<Campo etiqueta="Correo">
+						{(p) => (
+							<input
+								{...p}
+								type="email"
+								autoComplete="email"
+								required
+								value={correo}
+								onChange={(e) => setCorreo(e.target.value)}
+							/>
+						)}
+					</Campo>
+					<button className="boton ancho" disabled={ocupado}>
+						{conEnlace ? 'Entrar' : 'Enviar enlace'}
 					</button>
-				</>
-			)}
-			<Aviso tipo="info">Las cuentas son solo para personas adultas del establecimiento.</Aviso>
-		</section>
+				</form>
+				{!conEnlace && (
+					<>
+						<p className="separador">o</p>
+						<button
+							className="boton secundario ancho"
+							disabled={ocupado}
+							onClick={() =>
+								void intentar(() => signInWithPopup(firebase().auth, new GoogleAuthProvider()))
+							}
+						>
+							Entrar con Google
+						</button>
+					</>
+				)}
+				<Aviso tipo="info">Las cuentas son solo para personas adultas del establecimiento.</Aviso>
+			</section>
+			<Arte escena="ciencia" />
+		</div>
 	)
 }

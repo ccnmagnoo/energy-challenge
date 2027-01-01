@@ -1,5 +1,6 @@
 ---
 import '../styles/app.css'
+import galaxia from '../assets/app/galaxia.webp'
 const { titulo, privada = true } = Astro.props
 ---
 
@@ -8,11 +9,13 @@ const { titulo, privada = true } = Astro.props
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
+		<meta name="theme-color" content="#0b0717" />
 		<link rel="icon" type="image/svg+xml" href="/ec-ico.svg" />
 		{privada && <meta name="robots" content="noindex" />}
 		<title>{titulo} · #EnergyChallenge</title>
 	</head>
 	<body>
+		<div class="cielo" aria-hidden="true"><img src={galaxia.src} alt="" /></div>
 		<slot />
 		<noscript><p>Esta página necesita JavaScript para funcionar.</p></noscript>
 	</body>

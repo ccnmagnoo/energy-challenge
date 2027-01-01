@@ -1,5 +1,5 @@
 import { collection, onSnapshot } from 'firebase/firestore'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import type { EdicionPublica } from '../../../shared/dominio/edicion.ts'
 import { formatoFecha } from '../../../shared/dominio/fechas.ts'
 import {
@@ -12,14 +12,17 @@ import {
 	type Cumplimiento,
 	type DatosInscripcion,
 	type EstadoEtapa,
+	type Etapa,
 	type Participacion
 } from '../../../shared/dominio/participacion.ts'
 import Constancia, { type DatosConstancia } from '../Constancia.tsx'
 import { useDocumento } from '../datos.ts'
 import HistorialColegio from '../HistorialColegio.tsx'
 import { firebase, llamar } from '../firebase.ts'
+import { TONO } from '../Portada.tsx'
 import { Aviso, AvisoError, Campo, Cargando } from '../ui.tsx'
 import { FormularioInscripcion } from './Inscribir.tsx'
+import Saludo, { type Perfil } from './Saludo.tsx'
 
 const NOMBRE: Record<EstadoEtapa, string> = {
 	pendiente: 'Pendiente',
@@ -35,12 +38,16 @@ export default function Concurso({
 	id,
 	edicion,
 	uid,
-	correo
+	correo,
+	perfil,
+	alEditar
 }: {
 	id: string
 	edicion: EdicionPublica
 	uid: string
 	correo: string
+	perfil: Perfil
+	alEditar: () => void
 }) {
 	const { dato: p, error } = useDocumento<Participacion>(`participaciones/${id}`)
 	const { dato: privado } = useDocumento<{ datos: DatosInscripcion }>(
@@ -64,72 +71,84 @@ export default function Concurso({
 			</>
 		)
 	const editable = p.inscripcion === 'borrador' || p.inscripcion === 'observada'
+	const mensaje = {
+		borrador: `${p.nombre}: completa la inscripción para entrar al concurso.`,
+		observada: `${p.nombre}: la organización pidió una corrección.`,
+		enviada: `Estamos revisando tu inscripción de ${p.nombre}. Te avisaremos por correo cuando haya una respuesta.`,
+		admitida: `${p.nombre} está en el concurso. ${
+			p.autorizacion === 'firmada'
+				? 'Lo siguiente será la capacitación y el plan de acción.'
+				: 'Solo falta la autorización de dirección.'
+		}`,
+		rechazada: `La inscripción de ${p.nombre} no fue admitida.`
+	}[p.inscripcion]
 	return (
 		<>
-			<div className="dos-columnas">
-				<div>
-					{editable && (
-						<FormularioInscripcion
-							key={`${id}-${p.inscripcion}`}
-							{...{ id, p, edicion, correo, responsable }}
-							inicial={privado.datos}
-						/>
-					)}
-					{p.inscripcion === 'enviada' && (
-						<section className="panel">
-							<h2>Estamos revisando tu inscripción</h2>
-							<p>Te avisaremos por correo cuando haya una respuesta.</p>
-						</section>
-					)}
-					{p.inscripcion === 'admitida' && (
-						<section className="panel">
-							<h2>{p.nombre} está en el concurso</h2>
-							<p>
-								{p.autorizacion === 'firmada'
-									? 'La inscripción y la autorización están listas. Lo siguiente será la capacitación y el plan de acción.'
-									: 'Solo falta la autorización de dirección.'}
-							</p>
-						</section>
-					)}
-					{p.inscripcion === 'rechazada' && (
-						<section className="panel">
-							<h2>La inscripción no fue admitida</h2>
-							<p>{p.motivo}</p>
-						</section>
-					)}
-					{p.inscripcion !== 'borrador' && p.inscripcion !== 'rechazada' && (
-						<Autorizacion
-							{...{ id, p, edicion, responsable }}
-							correoDireccion={privado.datos.direccion.correo}
-						/>
-					)}
-					{responsable && <Solicitudes id={id} />}
-					{responsable && sePuedeRetirar(edicion, p) && <Retirar id={id} nombre={p.nombre} />}
-				</div>
+			<Saludo {...{ perfil, edicion, p, alEditar }}>{mensaje}</Saludo>
+			{p.inscripcion === 'rechazada' ? (
 				<section className="panel">
-					<h2>Etapas</h2>
-					<ol className="plazos">
-						{etapas(edicion, p, new Date()).map((x) => (
-							<li
-								key={x.clave}
-								className={
-									{ lista: 'pasado', enCurso: 'proximo', corregir: 'proximo' }[x.estado as string]
-								}
-							>
-								<span className="nombre">{x.nombre}</span>
-								<span>{NOMBRE[x.estado]}</span>
-								{x.plazo && x.estado !== 'lista' && (
-									<time dateTime={x.plazo}>{formatoFecha(new Date(x.plazo))}</time>
-								)}
-							</li>
-						))}
-					</ol>
-					<a href={`/rules/?anio=${edicion.anio}`}>Leer las bases</a>
+					<h2>Por qué no fue admitida</h2>
+					<p className="saltos">{p.motivo}</p>
 				</section>
-			</div>
+			) : (
+				<Etapas lista={etapas(edicion, p, new Date())} />
+			)}
+			{responsable && <Solicitudes id={id} />}
+			{editable && (
+				<FormularioInscripcion
+					key={`${id}-${p.inscripcion}`}
+					{...{ id, p, edicion, correo, responsable }}
+					inicial={privado.datos}
+				/>
+			)}
+			{p.inscripcion !== 'borrador' && p.inscripcion !== 'rechazada' && (
+				<Autorizacion
+					{...{ id, p, edicion, responsable }}
+					correoDireccion={privado.datos.direccion.correo}
+				/>
+			)}
 			{participa(p) && <Comparacion anio={edicion.anio} rbd={p.rbd} />}
 			{historial}
+			{responsable && sePuedeRetirar(edicion, p) && <Retirar id={id} nombre={p.nombre} />}
 		</>
+	)
+}
+
+const ICONO: Record<Etapa['clave'], string> = {
+	inscripcion: '🚀',
+	autorizacion: '✍️',
+	capacitacion: '🎓',
+	plan: '🗺️',
+	ejecucion: '⚡',
+	boletas: '🧾'
+}
+
+function Etapas({ lista }: { lista: Etapa[] }) {
+	return (
+		<section aria-labelledby="titulo-etapas">
+			<h2 id="titulo-etapas">Tu misión, etapa por etapa</h2>
+			<ol className="etapas">
+				{lista.map((x) => {
+					const actual = ['enCurso', 'enRevision', 'corregir'].includes(x.estado)
+					return (
+						<li
+							key={x.clave}
+							className={actual ? 'actual' : undefined}
+							style={{ '--tono': `var(--t-${x.clave})` } as CSSProperties}
+						>
+							<span className="icono" aria-hidden="true">
+								{x.estado === 'lista' ? '✅' : ICONO[x.clave]}
+							</span>
+							<span className="nombre">{x.nombre}</span>
+							<span className="situacion">{NOMBRE[x.estado]}</span>
+							{x.plazo && x.estado !== 'lista' && (
+								<time dateTime={x.plazo}>{formatoFecha(new Date(x.plazo))}</time>
+							)}
+						</li>
+					)
+				})}
+			</ol>
+		</section>
 	)
 }
 
@@ -158,7 +177,7 @@ function Autorizacion({
 	if (p.autorizacion === 'firmada')
 		return (
 			<>
-				<section className="panel">
+				<section className="panel lima">
 					<h2>Autorización firmada</h2>
 					{constancia && (
 						<>
@@ -190,7 +209,7 @@ function Autorizacion({
 		}
 	}
 	return (
-		<section className="panel">
+		<section className="panel rosa">
 			<h2>
 				{p.autorizacion === 'declinada'
 					? 'Dirección no autorizó la participación'
@@ -246,7 +265,7 @@ function Retirar({ id, nombre }: { id: string; nombre: string }) {
 		<details className="panel">
 			<summary>Retirar a {nombre} del concurso</summary>
 			<form
-				style={{ marginTop: '1rem' }}
+				className="desplegado"
 				onSubmit={(e) => {
 					e.preventDefault()
 					setOcupado(true)
@@ -332,6 +351,12 @@ function Solicitudes({ id }: { id: string }) {
 	)
 }
 
+const Medidor = ({ valor, tono }: { valor: number; tono?: string }) => (
+	<span className="medidor" aria-hidden="true">
+		<i style={{ width: `${valor}%`, '--tono': tono } as CSSProperties} />
+	</span>
+)
+
 function Comparacion({ anio, rbd }: { anio: number; rbd: number }) {
 	const [filas, setFilas] = useState<Cumplimiento[] | null>(null)
 	const [error, setError] = useState<Error | null>(null)
@@ -364,9 +389,9 @@ function Comparacion({ anio, rbd }: { anio: number; rbd: number }) {
 					<tr>
 						<th scope="col">Establecimiento</th>
 						<th scope="col">Total</th>
-						{Object.values(COMPONENTES).map((c) => (
-							<th scope="col" key={c}>
-								{c}
+						{(Object.keys(COMPONENTES) as Componente[]).map((k) => (
+							<th scope="col" key={k} style={{ '--tono': TONO[k] } as CSSProperties}>
+								{COMPONENTES[k]}
 							</th>
 						))}
 					</tr>
@@ -381,9 +406,13 @@ function Comparacion({ anio, rbd }: { anio: number; rbd: number }) {
 							</th>
 							<td>
 								<strong>{Math.round(f.total)}&nbsp;%</strong>
+								<Medidor valor={f.total} />
 							</td>
 							{(Object.keys(COMPONENTES) as Componente[]).map((k) => (
-								<td key={k}>{Math.round(f.componentes[k])}&nbsp;%</td>
+								<td key={k}>
+									{Math.round(f.componentes[k])}&nbsp;%
+									<Medidor valor={f.componentes[k]} tono={TONO[k]} />
+								</td>
 							))}
 						</tr>
 					))}

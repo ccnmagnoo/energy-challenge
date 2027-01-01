@@ -55,7 +55,7 @@ export default function Consultas({ edicion, uid }: { edicion: EdicionPublica; u
 	}
 
 	return (
-		<section className="panel" id="consultas">
+		<section className="panel rosa" id="consultas">
 			<h2>Consultas</h2>
 			<AvisoError error={errorLista} />
 			{!!lista?.length && (

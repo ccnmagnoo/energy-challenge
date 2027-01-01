@@ -10,6 +10,7 @@ import { formatoFecha } from '../../../shared/dominio/fechas.ts'
 import { useEdicionActiva } from '../Edicion.tsx'
 import { firebase, llamar } from '../firebase.ts'
 import { useRespuestas } from '../Respuestas.tsx'
+import { Titulo } from '../Portada.tsx'
 import { AvisoError, Campo, Cargando } from '../ui.tsx'
 
 type Fila = Consulta & { id: string }
@@ -21,7 +22,7 @@ export default function Consultas() {
 	if (edicion === null)
 		return (
 			<>
-				<h1>Consultas</h1>
+				<Titulo>Consultas</Titulo>
 				<p>No hay una edición activa.</p>
 			</>
 		)
@@ -52,7 +53,7 @@ function Lista({ edicion }: { edicion: EdicionPublica }) {
 		.sort((a, b) => b.respondidaEn!.localeCompare(a.respondidaEn!))
 	return (
 		<>
-			<h1>Consultas #EC {edicion.anio}</h1>
+			<Titulo>Consultas #EC {edicion.anio}</Titulo>
 			<h2>Por responder ({pendientes.length})</h2>
 			{pendientes.length === 0 && <p>No hay consultas pendientes.</p>}
 			{pendientes.map((c) => (
