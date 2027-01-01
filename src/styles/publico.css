@@ -69,7 +69,7 @@
 	margin: 0 0 1rem;
 	padding: 0.9rem 1.1rem;
 	border: 1px solid color-mix(in srgb, var(--tono, var(--cian)) 55%, transparent);
-	border-radius: 0.9rem;
+	border-radius: var(--radio-interior);
 	background: color-mix(in srgb, var(--tono, var(--cian)) 10%, var(--superficie));
 }
 .cita.importante {
@@ -89,7 +89,7 @@
 	padding: 1.1rem 1rem;
 	overflow: hidden;
 	border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
-	border-radius: 1rem;
+	border-radius: var(--radio-interior);
 	background: linear-gradient(
 		180deg,
 		color-mix(in srgb, var(--c) 18%, var(--superficie)),
@@ -128,7 +128,7 @@
 	gap: 0.5rem 1rem;
 	margin: 0 0 1.25rem;
 	padding: 1.25rem;
-	border-radius: 1rem;
+	border-radius: var(--radio-interior);
 	background: var(--superficie-alta);
 	font-family: var(--titulares);
 	font-size: 1.15rem;

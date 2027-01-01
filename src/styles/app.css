@@ -35,7 +35,10 @@
 
 	--titulares: 'Fredoka Variable', 'Arial Rounded MT Bold', Roboto, Arial, sans-serif;
 	--arcoiris: linear-gradient(100deg, var(--oro), var(--rosa) 50%, var(--cian));
+	/* Esquinas: superficie, lo que va dentro de ella y piezas pequeñas. Los botones son píldoras. */
 	--radio: 1.25rem;
+	--radio-interior: 0.75rem;
+	--radio-mini: 0.5rem;
 }
 *,
 *::before,
@@ -221,7 +224,7 @@ a {
 	margin-bottom: 1rem;
 	padding: 0.4rem;
 	border: 1px solid var(--borde);
-	border-radius: 1.8rem;
+	border-radius: 999px;
 	background: var(--superficie);
 }
 
@@ -235,7 +238,7 @@ a {
 	margin-bottom: 1.5rem;
 	padding: clamp(1.25rem, 3.5vw, 2.25rem);
 	border: 1px solid transparent;
-	border-radius: 1.5rem;
+	border-radius: var(--radio);
 	background:
 		radial-gradient(circle at 12% 15%, rgb(159 45 252 / 0.42), transparent 55%) padding-box,
 		radial-gradient(circle at 95% 90%, rgb(5 209 236 / 0.24), transparent 50%) padding-box,
@@ -305,7 +308,7 @@ a {
 	padding: 0.7rem 0.9rem;
 	border: 1px solid rgb(255 255 255 / 0.14);
 	border-bottom: 3px solid var(--tono, var(--oro));
-	border-radius: 0.8rem;
+	border-radius: var(--radio-interior);
 	background: rgb(0 0 0 / 0.4);
 }
 .datos div:nth-child(1) {
@@ -344,7 +347,7 @@ a {
 	object-fit: cover;
 	object-position: 50% 55%;
 	border: 1px solid rgb(255 215 106 / 0.45);
-	border-radius: var(--radio);
+	border-radius: var(--radio-interior);
 	box-shadow: 0 0 45px rgb(159 45 252 / 0.35);
 }
 
@@ -539,7 +542,7 @@ legend {
 	min-height: 46px;
 	padding: 0.55rem 0.8rem;
 	border: 1px solid var(--borde-control);
-	border-radius: 0.75rem;
+	border-radius: var(--radio-interior);
 	background: #0b0717;
 	color: var(--tinta);
 	font: inherit;
@@ -613,7 +616,7 @@ form h3 {
 	margin: 0 0 1rem;
 	padding: 0.8rem 1rem;
 	border: 1px solid rgb(5 209 236 / 0.5);
-	border-radius: 0.9rem;
+	border-radius: var(--radio-interior);
 	background: #0e1c33;
 }
 .aviso p:last-child,
@@ -890,7 +893,7 @@ th {
 	margin-bottom: 1rem;
 	padding: 1rem;
 	border: 1px solid var(--borde);
-	border-radius: 0.9rem;
+	border-radius: var(--radio-interior);
 	background: var(--superficie-alta);
 }
 .item > p:last-child {
@@ -1038,7 +1041,7 @@ pre {
 .ejemplo {
 	margin: 0 0 1rem;
 	padding: 1rem;
-	border-radius: 0.9rem;
+	border-radius: var(--radio-interior);
 	background: var(--superficie-alta);
 }
 .ejemplo strong {
@@ -1064,7 +1067,7 @@ pre {
 	margin-bottom: 1rem;
 	padding: 0.75rem;
 	border: 1px dashed var(--borde-control);
-	border-radius: 0.9rem;
+	border-radius: var(--radio-interior);
 	background: var(--noche);
 	color: var(--tinta-suave);
 	font-size: 0.9rem;
@@ -1129,7 +1132,7 @@ pre {
 .cronograma li.abierto {
 	margin: 0 -0.75rem;
 	padding: 0 0.75rem;
-	border-radius: 0.9rem;
+	border-radius: var(--radio-interior);
 	background: color-mix(in srgb, var(--tono) 9%, var(--superficie));
 }
 .cronograma .fila {
@@ -1326,7 +1329,7 @@ pre {
 	height: 42px;
 	padding: 0 0 5px;
 	border: 1px solid transparent;
-	border-radius: 0.6rem;
+	border-radius: var(--radio-mini);
 	background: none;
 	color: var(--tinta);
 	font: inherit;
@@ -1344,7 +1347,7 @@ pre {
 	border-color: var(--tono);
 }
 .cuadricula [aria-pressed='true'] {
-	border-radius: 0.6rem;
+	border-radius: var(--radio-mini);
 	background: var(--tono);
 	color: #120c24;
 	font-weight: 700;
@@ -1374,7 +1377,7 @@ pre {
 	margin: 0 0 1rem;
 	padding: 0;
 	border: 1px solid var(--borde);
-	border-radius: 0.9rem;
+	border-radius: var(--radio-interior);
 	overflow: hidden;
 }
 .resultados li + li {

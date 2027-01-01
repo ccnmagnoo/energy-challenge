@@ -32,9 +32,9 @@ const { fijo = false } = Astro.props
 		position: relative;
 		width: fit-content;
 		margin: 2rem auto 0;
-		overflow: hidden;
+		padding: 0.5rem;
 		border: 1px solid #9f2dfc;
-		border-radius: 1rem;
+		border-radius: var(--radio);
 		background: radial-gradient(ellipse at 25% 25%, #2c2230, #0b0f1d);
 	}
 	#player_wrapper.fijo {
@@ -46,8 +46,8 @@ const { fijo = false } = Astro.props
 	.icon-park-solid--play {
 		display: inline-block;
 		position: absolute;
-		left: 25px;
-		top: 26px;
+		left: 24px;
+		top: 24px;
 		width: 48px;
 		height: 48px;
 		filter: opacity(0.6);
@@ -57,20 +57,20 @@ const { fijo = false } = Astro.props
 	}
 	#ec_album {
 		color: #fff;
-		font-family:
-			'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 		font-size: 0.9rem;
 		text-decoration: none;
 		display: flex;
-		padding: 8px;
+		padding: 0 0 0.5rem;
 		filter: brightness(1);
 		&:hover {
 			filter: brightness(1.2);
 		}
 		& > img {
 			width: 80px;
-			object-fit: contain;
-			border-radius: 8px;
+			height: 80px;
+			object-fit: cover;
+			border-radius: var(--radio-interior);
+			background: var(--superficie-alta);
 		}
 		& > article {
 			display: flex;
@@ -84,7 +84,7 @@ const { fijo = false } = Astro.props
 				color: #bdb5d6;
 			}
 			p:nth-child(2) {
-				font-weight: 100;
+				font-weight: 400;
 				color: #bdb5d6;
 			}
 
@@ -97,8 +97,18 @@ const { fijo = false } = Astro.props
 	}
 
 	#mainTheme {
+		display: block;
+		width: 300px;
+		max-width: 100%;
 		height: 48px;
-		/* width: 100px; */
+		overflow: hidden;
+		/* Radio de la tarjeta menos su relleno: las dos curvas quedan paralelas. */
+		border-radius: var(--radio-interior);
+		background: #0ccfc2;
+		&::-webkit-media-controls-enclosure {
+			border-radius: 0;
+			background: none;
+		}
 		&::-webkit-media-controls-panel {
 			background-color: #0ccfc2;
 		}

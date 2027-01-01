@@ -81,6 +81,7 @@ Fondo `--noche` `#0b0717`, paneles `--superficie` `#120c24` y superficies intern
 
 Escenas: salón de clases al inscribirse, pasillo mientras falta la firma, mesa del plan al quedar habilitado para el plan y concierto en los demás casos. El laboratorio acompaña el ingreso.
 
+- **DIS-16** Las esquinas usan solo cuatro medidas: 20 px en superficies (`--radio`), 12 px en lo que va dentro de ellas (`--radio-interior`), 8 px en piezas pequeñas (`--radio-mini`) y píldora en botones y etiquetas. Un elemento pegado al borde de otro lleva el radio exterior menos la separación, para que las curvas queden paralelas.
 - **DIS-4** Las ilustraciones son decorativas y se sirven en WebP, de menos de 120 KB cada una.
 - **DIS-5** Administración usa el mismo lenguaje con menos ilustración: solo Inscripciones lleva portada. Tablas y formularios mandan.
 - **DIS-6** El anillo y los medidores muestran cumplimiento. Nunca energía de otros colegios (GEN-9).
