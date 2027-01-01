@@ -5,6 +5,7 @@ import {
 	auditar,
 	db,
 	exigir,
+	exigirSesion,
 	falla,
 	invalido,
 	leer,
@@ -220,6 +221,39 @@ export const publicarBases = onCall(opciones, async (req) => {
 		})
 		return { version }
 	})
+})
+
+/**
+ * Da el primer rol de administración a la cuenta definida en `ADMIN_INICIAL`, mientras no haya
+ * nadie más con ese rol. Exige correo verificado, así que solo sirve a quien controla esa cuenta.
+ */
+export const activarAdministracion = onCall(opciones, async (req) => {
+	const sesion = exigirSesion(req)
+	const inicial = process.env.ADMIN_INICIAL?.trim().toLowerCase()
+	if (!inicial || sesion.correo.toLowerCase() !== inicial)
+		throw new HttpsError('permission-denied', 'No tienes permiso para esta acción.')
+	await db.runTransaction(async (tx) => {
+		const previas = await tx.get(
+			db.collection('roles').where('rol', '==', 'administrador').limit(1)
+		)
+		// Si es la misma persona, se repite solo el permiso: un intento anterior quedó a medias.
+		if (!previas.empty && previas.docs[0].id !== sesion.uid)
+			throw new HttpsError('permission-denied', 'No tienes permiso para esta acción.')
+		if (!previas.empty) return
+		tx.create(db.doc(`roles/${sesion.uid}`), {
+			correo: inicial,
+			rol: 'administrador',
+			asignadoPor: 'configuración inicial',
+			en: FieldValue.serverTimestamp()
+		})
+		auditar(tx, sesion, 'primerAdministrador', `usuarios/${sesion.uid}`, {
+			despues: 'administrador'
+		})
+	})
+	const auth = getAuth()
+	const { customClaims } = await auth.getUser(sesion.uid)
+	await auth.setCustomUserClaims(sesion.uid, { ...customClaims, rol: 'administrador' })
+	return { ok: true }
 })
 
 export const asignarRol = onCall(opciones, async (req) => {

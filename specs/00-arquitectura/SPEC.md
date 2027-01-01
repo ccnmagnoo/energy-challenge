@@ -22,7 +22,7 @@ Alternativas descartadas: Astro con renderizado en servidor (agrega operación s
 
 - Se necesita el **plan Blaze** (pago por uso). Cloud Storage [lo exige](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024) y Cloud Functions también. Configurar una alerta de presupuesto antes de abrir E2.
 - Sitio y datos viven en el proyecto `energychallenge-app` (D9). La dirección pasa a ser `energychallenge-app.web.app`; la anterior, `energychallenge.web.app`, pertenece a `myappt51` y queda como redirección.
-- Ubicar Firestore, Storage y Functions en la misma región. Preferir Santiago (`southamerica-west1`) si los tres servicios la admiten al crear el proyecto. La ubicación de Firestore no se puede cambiar después.
+- Ubicar Firestore, Storage y Functions en la misma región. Preferir Santiago (`southamerica-west1`) si los tres servicios la admiten al crear el proyecto. La ubicación de Firestore no se puede cambiar después. Excepción: Cloud Scheduler no existe en Santiago, así que los recordatorios se ejecutan en São Paulo (`southamerica-east1`), donde leen de paso el nombre del colegio y el correo del responsable. Jurídica debe considerarlo.
 
 ## 2. Estructura del repositorio
 

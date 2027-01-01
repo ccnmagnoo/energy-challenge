@@ -224,3 +224,17 @@ test('reglas de Firestore', async () => {
 	await assertFails(setDoc(doc(admin, 'auditoria/x'), { a: 1 }))
 	await assertFails(getDoc(doc(admin, 'otra/x')))
 })
+
+test('primera administración: solo la cuenta configurada y mientras no haya otra', async () => {
+	const inicial = await token('admin@ejemplo.cl')
+	const uid = (await getAuth().getUserByEmail('admin@ejemplo.cl')).uid
+	const rol = async () => (await getAuth().getUser(uid)).customClaims?.rol
+	assert.ok((await llamar('activarAdministracion', {}, await token('intruso@ec.cl'))).error)
+	await db.doc('roles/otra').set({ correo: 'x@ec.cl', rol: 'administrador' })
+	assert.ok((await llamar('activarAdministracion', {}, inicial)).error)
+	assert.equal(await rol(), undefined)
+	await db.doc('roles/otra').delete()
+	assert.ok((await llamar('activarAdministracion', {}, inicial)).result)
+	assert.ok((await llamar('activarAdministracion', {}, inicial)).result)
+	assert.equal(await rol(), 'administrador')
+})

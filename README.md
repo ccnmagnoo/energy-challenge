@@ -17,14 +17,7 @@ npm run emuladores                       # en una terminal
 PUBLIC_EMULADOR=1 npm run dev            # en otra: http://localhost:4321/admin/
 ```
 
-Para entrar como administrador en los emuladores:
-
-```sh
-FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 \
-  node functions/primer-admin.mjs demo-ec admin@ejemplo.cl
-```
-
-Pide el enlace en `/admin/`: aparece en la terminal de los emuladores, no llega por correo.
+Para entrar como administrador en los emuladores, usa `admin@ejemplo.cl` (está en `functions/.env.demo-ec`). Pide el enlace en `/admin/`: aparece en la terminal de los emuladores, no llega por correo.
 
 Pruebas: `npm run check`, `npm test` y `npm run test:emulador`.
 
@@ -37,7 +30,7 @@ El sitio y los datos viven en un solo proyecto de Firebase, `energychallenge-app
 3. En **Firestore**, crea la base de datos en `southamerica-west1` (Santiago). La ubicación no se puede cambiar después.
 4. En **Storage**, crea el depósito predeterminado. En esta entrega queda cerrado para todos.
 5. En **Authentication**, activa Google y **Vínculo del correo electrónico (acceso sin contraseña)**. No uses el acceso con contraseña: las cuentas se crean por correo y el enlace es lo que prueba de quién son. En *Dominios autorizados*, confirma que esté `energychallenge-app.web.app`.
-6. Registra una app web y copia sus datos a un archivo `.env`, según `.env.example`.
+6. Registra una app web y copia sus datos a un archivo `.env`, según `.env.example`. En otro archivo, `functions/.env`, escribe `ADMIN_INICIAL=<correo>` con la primera cuenta de administración.
 7. Publica todo (sitio, funciones y reglas):
 
    ```sh
@@ -47,12 +40,7 @@ El sitio y los datos viven en un solo proyecto de Firebase, `energychallenge-app
 
    Para publicar solo cambios del sitio, usa `npm run deploy:sitio`.
 
-8. Registra la primera administración:
-
-   ```sh
-   gcloud auth application-default login
-   node functions/primer-admin.mjs energychallenge-app <correo>
-   ```
+8. Entra en `/admin/` con la cuenta que definiste en `ADMIN_INICIAL`: recibe el rol de administración la primera vez. Desde ahí das acceso al resto del equipo.
 
 9. Para que salgan los correos de firma, resultados y recordatorios, instala la extensión [Trigger Email](https://extensions.dev/extensions/firebase/firestore-send-email) con la colección `correos` y los datos SMTP de tu proveedor. Sin ella los avisos quedan en cola y no se envían. En Firestore, activa además una política TTL para `correos` con el campo `borrarEn`.
 10. En `/admin/` > Directorio, carga el CSV de establecimientos del Mineduc.

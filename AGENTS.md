@@ -25,6 +25,7 @@ Use npm: `node_modules` was installed with npm and `package-lock.json` is the cu
 - Emails are documents in `correos`, written with `encolar()` under a deterministic id so retries never send twice. The Trigger Email extension delivers them.
 - Signature links are `/firma/#code`; only the SHA-256 of the code names the `firmas` document. Never log the code.
 - `ediciones/{anio}/respuestas` is public: never write who asked there. `participa(p)` is the single test for "admitted and not withdrawn or disqualified".
+- `recordatoriosDePlazos` runs in `southamerica-east1` because Cloud Scheduler is not available in Santiago; everything else stays in `southamerica-west1`.
 - `historial` is empty until the owner confirms past results. Do not load it from `records.json` or `ranking.toml`.
 - `firebase.json` covers the whole project `energychallenge-app`. `firebase.redireccion.json` is only the redirect from the old address. Never deploy anything else to `myappt51`; it is shared with other apps.
 - Imports inside `shared/`, `functions/src/` and `src/features/` need explicit `.ts`/`.tsx` extensions, because Node runs the tests directly.

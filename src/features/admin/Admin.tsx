@@ -1,3 +1,4 @@
+import type { User } from 'firebase/auth'
 import { collection, limit, onSnapshot, orderBy, query, type Timestamp } from 'firebase/firestore'
 import { useEffect, useState, type FormEvent } from 'react'
 import type { EdicionPublica, EstadoEdicion, Rol } from '../../../shared/dominio/edicion.ts'
@@ -57,16 +58,7 @@ export default function Admin() {
 	if (sesion.rol !== 'administrador' && sesion.rol !== 'organizacion')
 		return (
 			<Marco sesion={sesion}>
-				<section className="panel angosto">
-					<h1>Tu cuenta no tiene acceso</h1>
-					<p>
-						Pide a la administración que asigne un rol a {sesion.usuario.email}. Después, vuelve a
-						entrar.
-					</p>
-					<button className="boton" onClick={() => void salir()}>
-						Salir
-					</button>
-				</section>
+				<SinAcceso usuario={sesion.usuario} />
 			</Marco>
 		)
 	const admin = sesion.rol === 'administrador'
@@ -109,6 +101,26 @@ export default function Admin() {
 					<Ediciones admin={admin} />
 				))}
 		</Marco>
+	)
+}
+
+/** La primera vez, la cuenta definida en la configuración recibe aquí su rol de administración. */
+function SinAcceso({ usuario }: { usuario: User }) {
+	const [revisando, setRevisando] = useState(true)
+	useEffect(() => {
+		llamar('activarAdministracion', {})
+			.then(() => usuario.getIdToken(true))
+			.catch(() => setRevisando(false))
+	}, [usuario])
+	if (revisando) return <Cargando />
+	return (
+		<section className="panel angosto">
+			<h1>Tu cuenta no tiene acceso</h1>
+			<p>Pide a la administración que asigne un rol a {usuario.email}. Después, vuelve a entrar.</p>
+			<button className="boton" onClick={() => void salir()}>
+				Salir
+			</button>
+		</section>
 	)
 }
 

@@ -691,7 +691,8 @@ export async function enviarRecordatorios(ahora = new Date()): Promise<number> {
 	return enviados
 }
 
+// Cloud Scheduler no existe en Santiago. Solo esta tarea corre en São Paulo; los datos siguen allá.
 export const recordatoriosDePlazos = onSchedule(
-	{ schedule: 'every 1 hours', timeZone: 'America/Santiago' },
+	{ region: 'southamerica-east1', schedule: 'every 1 hours', timeZone: 'America/Santiago' },
 	async () => void (await enviarRecordatorios())
 )
