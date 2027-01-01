@@ -296,7 +296,7 @@ function Comparacion({ anio, rbd }: { anio: number; rbd: number }) {
 			<h2>Cumplimiento de etapas</h2>
 			<p>
 				No indica ahorro de energía ni posición en el ranking. Promedio de participantes:{' '}
-				{Math.round(promedio)} %.
+				{Math.round(promedio)}&nbsp;%.
 			</p>
 			<table className="comparacion">
 				<thead>
@@ -319,10 +319,10 @@ function Comparacion({ anio, rbd }: { anio: number; rbd: number }) {
 								<span>{f.comuna}</span>
 							</th>
 							<td>
-								<strong>{Math.round(f.total)} %</strong>
+								<strong>{Math.round(f.total)}&nbsp;%</strong>
 							</td>
 							{(Object.keys(COMPONENTES) as Componente[]).map((k) => (
-								<td key={k}>{Math.round(f.componentes[k])} %</td>
+								<td key={k}>{Math.round(f.componentes[k])}&nbsp;%</td>
 							))}
 						</tr>
 					))}
