@@ -52,6 +52,7 @@ Fondo `--noche` `#0b0717`, paneles `--superficie` `#120c24` y superficies intern
 | `Titulo` | Pantallas de administración sin portada. El estado va como etiqueta al lado |
 | Anillo de cumplimiento | Seis arcos, uno por componente, llenos según su porcentaje; el total va al centro. Solo para colegios admitidos |
 | Etapas | Seis tarjetas en el computador y una lista compacta en el teléfono. Brilla solo la etapa en curso |
+| Cronograma de plazos | Una barra por plazo con el color de su etapa, meses de fondo y línea punteada en el día de hoy |
 | `.panel` | Borde en degradado. Variantes: `oro` para premios e historial, `rosa` para pedidos y consultas, `lima` para logros |
 | Botones | Un botón principal violeta por bloque; los demás, con borde cian. Las acciones graves, en rojo |
 

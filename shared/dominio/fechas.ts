@@ -48,20 +48,27 @@ export function feriadosFijos(anio: number): string[] {
 	].map((d) => `${anio}-${d}`)
 }
 
-const esHabil = (dia: string, feriados: string[]) => {
+export const esHabil = (dia: string, feriados: string[]) => {
 	const semana = new Date(`${dia}T00:00:00Z`).getUTCDay()
 	return semana !== 0 && semana !== 6 && !feriados.includes(dia)
 }
+
+/** Suma días a una fecha civil `AAAA-MM-DD`. */
+export function sumarDias(dia: string, n: number): string {
+	const d = new Date(`${dia}T00:00:00Z`)
+	d.setUTCDate(d.getUTCDate() + n)
+	return d.toISOString().slice(0, 10)
+}
+
+/** Días de calendario entre dos fechas civiles. Negativo si `b` es anterior. */
+export const diasEntre = (a: string, b: string) =>
+	Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000)
 
 /** Si cae en fin de semana o feriado, propone el siguiente día hábil a la misma hora local. */
 export function siguienteHabil(local: string, feriados: string[]): string {
 	const [inicio, hora] = local.split('T')
 	let dia = inicio
-	while (!esHabil(dia, feriados)) {
-		const d = new Date(`${dia}T00:00:00Z`)
-		d.setUTCDate(d.getUTCDate() + 1)
-		dia = d.toISOString().slice(0, 10)
-	}
+	while (!esHabil(dia, feriados)) dia = sumarDias(dia, 1)
 	return `${dia}T${hora}`
 }
 
@@ -71,6 +78,19 @@ export function formatoFecha(instante: Date): string {
 		weekday: 'long',
 		day: 'numeric',
 		month: 'long',
+		year: 'numeric',
+		hour: '2-digit',
+		minute: '2-digit',
+		hourCycle: 'h23'
+	}).format(instante)
+}
+
+export function formatoCorto(instante: Date): string {
+	return new Intl.DateTimeFormat('es-CL', {
+		timeZone: ZONA,
+		weekday: 'short',
+		day: 'numeric',
+		month: 'short',
 		year: 'numeric',
 		hour: '2-digit',
 		minute: '2-digit',

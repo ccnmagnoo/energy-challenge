@@ -925,6 +925,257 @@ pre {
 	margin: 0.5rem 0 0;
 }
 
+/* Cronograma de la edición: una barra por etapa, desde la anterior. */
+.duraciones {
+	margin: 0 0 1.25rem;
+}
+.cronograma {
+	margin: 0 0 1.5rem;
+	padding: 0;
+	list-style: none;
+}
+.cronograma li {
+	border-top: 1px solid var(--borde);
+}
+.cronograma li.abierto {
+	margin: 0 -0.75rem;
+	padding: 0 0.75rem;
+	border-radius: 0.9rem;
+	background: color-mix(in srgb, var(--tono) 9%, var(--superficie));
+}
+.cronograma .fila {
+	display: grid;
+	grid-template-columns: 15.5rem minmax(0, 1fr) 7rem;
+	align-items: center;
+	gap: 0 1rem;
+}
+.cronograma .etapa {
+	display: grid;
+	min-height: 60px;
+	align-content: center;
+	padding: 0.4rem 0 0.4rem 0.8rem;
+	border: 0;
+	border-left: 4px solid var(--tono);
+	background: none;
+	color: inherit;
+	font: inherit;
+	line-height: 1.3;
+	text-align: left;
+	cursor: pointer;
+}
+.cronograma .etapa:hover .nombre {
+	text-decoration: underline;
+}
+.cronograma .nombre {
+	font-weight: 600;
+}
+.cronograma .fecha {
+	color: var(--tinta-suave);
+	font-size: 0.9rem;
+}
+.cronograma .dias {
+	grid-column: 3;
+	grid-row: 1;
+	color: var(--tono);
+	font-family: var(--titulares);
+	font-size: 1.1rem;
+	font-weight: 600;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+.cronograma .dias.negativo {
+	color: var(--error);
+}
+.cronograma .ayuda {
+	margin: 0 0 0.6rem;
+	padding-left: calc(0.8rem + 4px);
+}
+.pista {
+	position: relative;
+	grid-column: 2;
+	grid-row: 1;
+	align-self: stretch;
+	min-height: 44px;
+}
+.trazos {
+	position: absolute;
+	inset: 0 12px;
+}
+.trazos i {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+}
+.trazos .mes {
+	border-left: 1px solid rgb(255 255 255 / 0.1);
+}
+.trazos .hoy {
+	border-left: 2px dashed var(--oro);
+}
+.trazos .tramo {
+	top: calc(50% - 5px);
+	bottom: auto;
+	height: 10px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, color-mix(in srgb, var(--tono) 25%, transparent), var(--tono));
+	box-shadow: 0 0 16px color-mix(in srgb, var(--tono) 45%, transparent);
+}
+.trazos .tramo.negativo {
+	background: repeating-linear-gradient(135deg, var(--error) 0 5px, transparent 5px 10px);
+	box-shadow: none;
+}
+.trazos .antes {
+	top: calc(50% - 9px);
+	bottom: auto;
+	width: 18px;
+	height: 18px;
+	margin-left: -9px;
+	border: 2px dashed var(--tinta-suave);
+	border-radius: 50%;
+}
+/* Solo el punto recibe el toque: así no se cambia una fecha al desplazar la página. */
+.pista input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	appearance: none;
+	background: none;
+	pointer-events: none;
+}
+.pista input::-webkit-slider-thumb {
+	appearance: none;
+	width: 24px;
+	height: 24px;
+	border: 4px solid var(--tono);
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 0 16px var(--tono);
+	pointer-events: auto;
+	cursor: grab;
+}
+.pista input::-moz-range-thumb {
+	box-sizing: border-box;
+	width: 24px;
+	height: 24px;
+	border: 4px solid var(--tono);
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 0 16px var(--tono);
+	pointer-events: auto;
+	cursor: grab;
+}
+.pista input:active::-webkit-slider-thumb {
+	cursor: grabbing;
+}
+.pista input:disabled::-webkit-slider-thumb {
+	cursor: default;
+}
+.meses {
+	margin: 0 8rem 0 16.5rem;
+	padding: 0 12px;
+	color: var(--tinta-suave);
+	font-size: 0.85rem;
+}
+.meses div {
+	position: relative;
+	height: 1.6rem;
+}
+.meses span {
+	position: absolute;
+	padding-left: 0.3rem;
+}
+.ajuste {
+	display: grid;
+	grid-template-columns: minmax(0, 340px) minmax(0, 300px);
+	gap: 1rem 2rem;
+	padding: 0.5rem 0 1rem;
+}
+.pasos {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 0.5rem;
+	margin-bottom: 1.1rem;
+}
+.pasos .boton {
+	padding-inline: 0;
+}
+.mes-actual {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-family: var(--titulares);
+	font-size: 1.1rem;
+}
+.mes-actual button {
+	width: 44px;
+	height: 44px;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: var(--vinculo);
+	font-size: 1.6rem;
+	line-height: 1;
+	cursor: pointer;
+}
+.mes-actual button:hover {
+	background: rgb(255 255 255 / 0.1);
+}
+.cuadricula {
+	display: grid;
+	grid-template-columns: repeat(7, 1fr);
+	row-gap: 3px;
+}
+.cuadricula .semana {
+	color: var(--tinta-suave);
+	font-size: 0.8rem;
+	text-align: center;
+}
+.cuadricula button {
+	position: relative;
+	height: 42px;
+	padding: 0 0 5px;
+	border: 1px solid transparent;
+	border-radius: 0.6rem;
+	background: none;
+	color: var(--tinta);
+	font: inherit;
+	cursor: pointer;
+}
+.cuadricula .libre {
+	color: var(--tinta-suave);
+	text-decoration: line-through;
+}
+.cuadricula .tramo {
+	border-radius: 0;
+	background: color-mix(in srgb, var(--tono) 24%, transparent);
+}
+.cuadricula button:hover {
+	border-color: var(--tono);
+}
+.cuadricula [aria-pressed='true'] {
+	border-radius: 0.6rem;
+	background: var(--tono);
+	color: #120c24;
+	font-weight: 700;
+}
+.puntos {
+	position: absolute;
+	inset: auto 0 5px;
+	display: flex;
+	justify-content: center;
+	gap: 3px;
+}
+.puntos i {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+}
+.cuadricula [aria-pressed='true'] .puntos i {
+	outline: 1px solid #120c24;
+}
+
 /* Inscripción y consultas */
 #consultas h3:not(:first-of-type) {
 	margin-top: 1.75rem;
@@ -1049,6 +1300,22 @@ pre {
 	}
 	.datos {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.cronograma .fila {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+	.cronograma .dias {
+		grid-column: 2;
+	}
+	.pista {
+		grid-column: 1 / -1;
+		grid-row: 2;
+	}
+	.meses {
+		margin: 0;
+	}
+	.ajuste {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }
 @media (max-width: 560px) {

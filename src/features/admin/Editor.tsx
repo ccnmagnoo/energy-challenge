@@ -7,27 +7,24 @@ import {
 	type Seccion
 } from '../../../shared/dominio/bases.ts'
 import {
-	CLAVES_HITO,
 	erroresDeOrden,
 	erroresDePremios,
 	ESTADOS_PREMIO,
 	etiquetaPremio,
 	faltaParaActivar,
-	HITOS,
 	revisarCambio,
 	type Contenido,
 	type EdicionPublica,
 	type EstadoEdicion,
 	type EstadoPremio,
-	type Hito,
 	type Premio
 } from '../../../shared/dominio/edicion.ts'
-import { aLocal, desdeLocal, formatoFecha, siguienteHabil } from '../../../shared/dominio/fechas.ts'
 import Texto from '../bases/Texto.tsx'
 import { firebase, llamar } from '../firebase.ts'
 import { Titulo } from '../Portada.tsx'
 import { Aviso, AvisoError, Campo, Cargando } from '../ui.tsx'
 import { NOMBRE_ESTADO } from './Admin.tsx'
+import Plazos from './Plazos.tsx'
 
 const NOMBRE_ESTADO_PREMIO: Record<EstadoPremio, string> = {
 	borrador: 'Borrador: nadie lo ve',
@@ -200,7 +197,17 @@ export default function Editor({ anio, admin }: { anio: number; admin: boolean }
 				<>
 					<fieldset className="panel" disabled={bloqueada || ocupado}>
 						<legend className="solo-lector">{pestana}</legend>
-						{pestana === 'Plazos' && <Plazos c={borrador} cambiar={cambiar} />}
+						{pestana === 'Plazos' && (
+							<>
+								<Plazos c={borrador} guardados={datos.contenido.hitos} cambiar={cambiar} />
+								<Lista
+									etiqueta="Feriados"
+									ayuda="Una fecha por línea, como 2027-10-11. Ya están los de fecha fija; agrega los trasladables y los religiosos variables."
+									valores={borrador.feriados}
+									cambiar={(feriados) => cambiar({ feriados })}
+								/>
+							</>
+						)}
 						{pestana === 'Premios' && <Premios c={borrador} cambiar={cambiar} />}
 						{pestana === 'Reglas' && <Reglas c={borrador} cambiar={cambiar} />}
 						{pestana === 'Auspiciadores' && <Auspiciadores c={borrador} cambiar={cambiar} />}
@@ -382,77 +389,6 @@ function Estado({
 interface Parte {
 	c: Contenido
 	cambiar: (c: Partial<Contenido>) => void
-}
-
-/** Delimitan la competencia; no son plazos de entrega. */
-const SIN_AJUSTE: Hito[] = ['inicioCompetencia', 'finCompetencia']
-
-function Plazos({ c, cambiar }: Parte) {
-	return (
-		<>
-			<p>Todas las horas son de Chile continental.</p>
-			<div className="rejilla">
-				{CLAVES_HITO.map((k) => (
-					<CampoHito
-						key={k}
-						nombre={HITOS[k]}
-						valor={c.hitos[k]}
-						feriados={SIN_AJUSTE.includes(k) ? null : c.feriados}
-						cambiar={(v) => cambiar({ hitos: { ...c.hitos, [k]: v } })}
-					/>
-				))}
-			</div>
-			<Lista
-				etiqueta="Feriados"
-				ayuda="Una fecha por línea, como 2027-10-11. Ya están los de fecha fija; agrega los trasladables y los religiosos variables."
-				valores={c.feriados}
-				cambiar={(feriados) => cambiar({ feriados })}
-			/>
-		</>
-	)
-}
-
-function CampoHito({
-	nombre,
-	valor,
-	feriados,
-	cambiar
-}: {
-	nombre: string
-	valor?: string
-	feriados: string[] | null
-	cambiar: (iso?: string) => void
-}) {
-	const local = valor ? aLocal(new Date(valor)) : ''
-	const habil = local && feriados ? siguienteHabil(local, feriados) : local
-	return (
-		<Campo
-			etiqueta={nombre}
-			ayuda={
-				habil !== local && (
-					<>
-						Cae en fin de semana o feriado.{' '}
-						<button
-							type="button"
-							className="enlace"
-							onClick={() => cambiar(desdeLocal(habil)?.toISOString())}
-						>
-							Mover al {formatoFecha(desdeLocal(habil)!)}
-						</button>
-					</>
-				)
-			}
-		>
-			{(a) => (
-				<input
-					{...a}
-					type="datetime-local"
-					value={local}
-					onChange={(e) => cambiar(desdeLocal(e.target.value)?.toISOString())}
-				/>
-			)}
-		</Campo>
-	)
 }
 
 /** Lista de textos, uno por línea. Conserva lo que se escribe mientras se edita. */

@@ -8,12 +8,13 @@ import {
 	etiquetaPremio,
 	faltaParaActivar,
 	leerContenido,
+	moverHito,
 	premiosPublicos,
 	puedePasar,
 	revisarCambio,
 	type Premio
 } from '../shared/dominio/edicion.ts'
-import { aLocal, desdeLocal, siguienteHabil } from '../shared/dominio/fechas.ts'
+import { aLocal, desdeLocal, diasEntre, siguienteHabil } from '../shared/dominio/fechas.ts'
 import {
 	leerSecciones,
 	reemplazar,
@@ -176,4 +177,27 @@ test('las bases iniciales solo usan variables conocidas y se reemplazan todas', 
 	assert.equal(reemplazar('{constructor} {nada}', v), '{constructor} {nada}')
 	assert.deepEqual(variablesDesconocidas([{ id: 'a', titulo: '{x}', texto: '{anio}' }]), ['x'])
 	assert.throws(() => leerSecciones([{ id: 'a b', titulo: '', texto: '' }]))
+})
+
+test('mover un plazo conserva la hora local y puede arrastrar los siguientes', () => {
+	const { hitos } = contenidoInicial(2027)
+	const local = (iso?: string) => aLocal(new Date(iso!))
+	const solo = moverHito(hitos, 'finCompetencia', 10)
+	assert.equal(local(solo.finCompetencia), '2027-10-10T23:59')
+	assert.equal(solo.cierreConsumos, hitos.cierreConsumos)
+	const todos = moverHito(hitos, 'finCompetencia', 10, true)
+	assert.equal(local(todos.cierreConsumos), '2027-11-10T23:59')
+	assert.equal(local(todos.premiacion), '2027-11-21T12:00')
+	assert.equal(todos.inicioCompetencia, hitos.inicioCompetencia)
+	assert.equal(diasEntre('2027-07-31', '2027-08-01'), 1)
+	assert.equal(diasEntre('2027-10-01', '2027-09-04'), -27)
+})
+
+test('mover un plazo a una hora que no existe no lo borra ni cambia su hora después', () => {
+	const { hitos } = contenidoInicial(2027)
+	// El 5 de septiembre de 2027 el reloj pasa de 23:59 a 01:00.
+	const salto = moverHito(hitos, 'inicioCompetencia', 35)
+	assert.equal(aLocal(new Date(salto.inicioCompetencia!)), '2027-09-05T01:00')
+	const despues = moverHito(salto, 'inicioCompetencia', 1)
+	assert.equal(aLocal(new Date(despues.inicioCompetencia!)), '2027-09-06T00:00')
 })

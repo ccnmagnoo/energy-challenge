@@ -1,4 +1,4 @@
-import { aLocal, desdeLocal, feriadosFijos } from './fechas.ts'
+import { aLocal, desdeLocal, feriadosFijos, sumarDias } from './fechas.ts'
 
 export const ROLES = ['administrador', 'organizacion', 'mentor'] as const
 export type Rol = (typeof ROLES)[number]
@@ -246,6 +246,22 @@ export function erroresDeOrden(hitos: Hitos): string[] {
 	return ORDEN.filter(([a, b]) => hitos[a] && hitos[b] && hitos[a]! > hitos[b]!).map(
 		([a, b]) => `"${HITOS[a]}" no puede ser posterior a "${HITOS[b]}".`
 	)
+}
+
+/** Mueve un plazo en días y conserva su hora local. `conSiguientes` arrastra también los posteriores. */
+export function moverHito(hitos: Hitos, k: Hito, dias: number, conSiguientes = false): Hitos {
+	const nuevos = { ...hitos }
+	const i = CLAVES_HITO.indexOf(k)
+	for (const h of conSiguientes ? CLAVES_HITO.slice(i) : [k]) {
+		if (!hitos[h]) continue
+		const [dia, hora] = aLocal(new Date(hitos[h]!)).split('T')
+		// Al adelantar el reloj no existen las 00:00: ese día se usa la 01:00 y luego se recupera.
+		const original = hora === '01:00' && !desdeLocal(`${dia}T00:00`) ? '00:00' : hora
+		const destino = sumarDias(dia, dias)
+		const instante = desdeLocal(`${destino}T${original}`) ?? desdeLocal(`${destino}T01:00`)
+		if (instante) nuevos[h] = instante.toISOString()
+	}
+	return nuevos
 }
 
 /** Coherencia de la lista de premios (PRE-2). */

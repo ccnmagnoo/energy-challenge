@@ -16,6 +16,9 @@ Estados: `preparación` → `activa` → `cerrada`. Solo una puede estar activa.
 - **ADM-4** Cambiar un hito de una edición activa exige motivo y avisa a los colegios afectados.
 - **ADM-5** Los parámetros de cálculo quedan fijos desde `inicioCompetencia` (ver BAS-4).
 - **ADM-6** La web pública obtiene año, plazos, premios y auspiciadores de la edición. Así desaparecen los años escritos a mano que enumera `AGENTS.md`.
+- **ADM-7** Los plazos se editan en un cronograma a escala. Cada barra muestra los días desde la etapa anterior, en el orden de las etapas; si una queda antes que la previa, se indica cuántos días.
+- **ADM-8** Una fecha se cambia arrastrando su punto, eligiéndola en el calendario, por número de días o escribiéndola. Todo se puede hacer también con teclado. Mover por días conserva la hora local.
+- **ADM-9** Se puede mover una etapa junto con todas las siguientes. Nada se guarda hasta confirmar, y mientras tanto se ve la fecha guardada y se puede volver a ella.
 
 ## 3. Bases dinámicas
 
