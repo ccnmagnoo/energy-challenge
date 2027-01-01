@@ -49,6 +49,7 @@ La organización publica un anuncio con título, texto, adjuntos y destinatarios
 - **AVI-1** Cada aviso se envía una sola vez por evento y destinatario, aunque la tarea se repita.
 - **AVI-2** Los avisos sobre plazos y estados no se pueden desactivar. Los del muro, sí.
 - **AVI-3** Los rebotes de correo aparecen en la ficha del colegio para contactarlo por teléfono.
+- **AVI-5** Los correos salen por Gmail desde la cuenta del concurso. Si Gmail no responde, rechaza la cuenta o llega a su límite, la cola espera y se reintenta sola. Un correo con más de 7 días de atraso ya no se envía. La administración ve cuántos esperan y cuántos fallaron, y puede enviarse una prueba.
 - **AVI-4** Los correos llevan a la pantalla exacta y piden sesión. El único enlace con acceso directo es el de firma de dirección.
 
 ## 6. Criterios de aceptación

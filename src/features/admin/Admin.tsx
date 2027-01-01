@@ -14,6 +14,7 @@ import { salir, useSesion } from '../sesion/useSesion.ts'
 import { Titulo } from '../Portada.tsx'
 import { Aviso, AvisoError, Campo, Cargando, SinConfigurar } from '../ui.tsx'
 import Consultas from './Consultas.tsx'
+import Correo from './Correo.tsx'
 import Directorio from './Directorio.tsx'
 import Editor from './Editor.tsx'
 import Inscripciones from './Inscripciones.tsx'
@@ -345,6 +346,7 @@ function Equipo() {
 					</table>
 				</section>
 			)}
+			<Correo />
 		</>
 	)
 }

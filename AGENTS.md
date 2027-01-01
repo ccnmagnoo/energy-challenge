@@ -22,7 +22,7 @@ Use npm: `node_modules` was installed with npm and `package-lock.json` is the cu
 - All writes except `usuarios/{uid}` go through callables in `functions/src/` (`index.ts` for editions, rules and roles; `inscripcion.ts` for registration and withdrawals, `consultas.ts` for questions, `historial.ts` for past editions). They check the role from the account (not the token), run in a transaction and write to `auditoria`. Firestore rules deny everything not listed.
 - `ediciones/{anio}` is public once active. Draft and surprise prizes live only in `ediciones/{anio}/reservado/premios`; never copy their content to the public document.
 - Firestore cannot hide fields: keep energy figures out of any document that mentors or other schools can read (spec GEN-9, DAT-7).
-- Emails are documents in `correos`, written with `encolar()` under a deterministic id so retries never send twice. The Trigger Email extension delivers them.
+- Emails are documents in `correos`, written with `encolar()` under a deterministic id so retries never send twice. The scheduled function `enviarCorreos` delivers them through Gmail (`functions/src/cola.ts`, `smtp.ts`); the account lives in the Secret Manager secret `correo-smtp` and is read at run time. Never use Firebase Extensions: the service shuts down on 2027-03-31.
 - Signature links are `/firma/#code`; only the SHA-256 of the code names the `firmas` document. Never log the code.
 - `ediciones/{anio}/respuestas` is public: never write who asked there. `participa(p)` is the single test for "admitted and not withdrawn or disqualified".
 - `recordatoriosDePlazos` runs in `southamerica-east1` because Cloud Scheduler is not available in Santiago; everything else stays in `southamerica-west1`.

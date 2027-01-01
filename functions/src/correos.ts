@@ -47,19 +47,30 @@ function plantilla(c: Correo, pie: string) {
 
 const DIA = 86_400_000
 
+/** Da forma a un correo, en HTML y en texto simple. */
+export function componer(c: Correo) {
+	const pie = 'Concurso #EnergyChallenge, Seremi de Energía de la Región de Valparaíso'
+	return {
+		para: [c.para],
+		asunto: c.asunto,
+		html: plantilla(c, pie),
+		texto: [...c.parrafos, ...(c.boton ? [`${c.boton.texto}: ${c.boton.url}`] : []), pie].join(
+			'\n\n'
+		)
+	}
+}
+
 /**
- * Deja un correo en la cola `correos`, con el formato de la extensión "Trigger Email" de Firebase.
+ * Deja un correo en la cola `correos`; lo envía la función `enviarCorreos`.
  * La clave identifica el evento: si se repite, no se envía otra vez.
  */
 export function encolar(tx: Transaction, clave: string, c: Correo) {
-	const pie = 'Concurso #EnergyChallenge, Seremi de Energía de la Región de Valparaíso'
-	const html = plantilla(c, pie)
-	const text = [...c.parrafos, ...(c.boton ? [`${c.boton.texto}: ${c.boton.url}`] : []), pie].join(
-		'\n\n'
-	)
+	const m = componer(c)
 	tx.set(db.collection('correos').doc(clave), {
-		to: [c.para],
-		message: { subject: c.asunto, text, html },
+		to: m.para,
+		message: { subject: m.asunto, text: m.texto, html: m.html },
+		estado: 'pendiente',
+		enviarDesde: Timestamp.now(),
 		// Para una política de eliminación automática (TTL): algunos correos llevan enlaces personales.
 		borrarEn: Timestamp.fromMillis(Date.now() + 30 * DIA)
 	})

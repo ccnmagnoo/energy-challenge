@@ -42,6 +42,7 @@ import { prepararHistorial } from './historial.ts'
 
 export * from './inscripcion.ts'
 export * from './consultas.ts'
+export * from './envio.ts'
 export { verHistorial } from './historial.ts'
 
 const refs = (anio: number) => {

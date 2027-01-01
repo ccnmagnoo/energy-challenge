@@ -42,10 +42,20 @@ El sitio y los datos viven en un solo proyecto de Firebase, `energychallenge-app
 
 8. Entra en `/admin/` con la cuenta que definiste en `ADMIN_INICIAL`: recibe el rol de administración la primera vez. Desde ahí das acceso al resto del equipo.
 
-9. Para que salgan los correos de firma, resultados y recordatorios, instala la extensión [Trigger Email](https://extensions.dev/extensions/firebase/firestore-send-email) con la colección `correos` y los datos SMTP de tu proveedor. Sin ella los avisos quedan en cola y no se envían. En Firestore, activa además una política TTL para `correos` con el campo `borrarEn`.
+9. Conecta la cuenta de Gmail que envía los correos de firma, resultados y recordatorios (ver [Correos](#correos)). En Firestore, activa además una política TTL para `correos` con el campo `borrarEn`.
 10. En `/admin/` > Directorio, carga el CSV de establecimientos del Mineduc.
 
 Si más adelante usas un dominio propio, define `SITIO_URL` en `functions/.env`: de ahí salen los enlaces de los correos.
+
+### Correos
+
+La función `enviarCorreos` revisa la cola `correos` cada minuto y la envía por Gmail. La cuenta necesita la verificación en dos pasos y una [contraseña de aplicación](https://myaccount.google.com/apppasswords). Después, en [Cloud Shell](https://shell.cloud.google.com), con la cuenta dueña del proyecto:
+
+```sh
+rm -rf energy-challenge && git clone -b ec-app https://github.com/ccnmagnoo/energy-challenge && bash energy-challenge/scripts/configurar-correo.sh
+```
+
+La contraseña queda solo en Secret Manager, nunca en el repositorio. En `/admin/` > Equipo se ve la cuenta conectada, cuántos correos esperan o fallaron, y se puede enviar una prueba. Cambiar la contraseña de la cuenta de Google anula la de aplicación: hay que repetir estos pasos.
 
 ### Publicar desde GitHub
 

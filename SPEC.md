@@ -175,7 +175,7 @@ La construcción puede avanzar con el valor propuesto. Las marcadas con ⚖️ c
 | D7 ⚖️ | ¿Hasta qué año atrás puede ir la base de un participante antiguo? | Sin límite, con boleta de respaldo |
 | D8 | ¿Se publican los colegios con ahorro negativo? | Sí, como en 2026; configurable |
 | D9 | ¿Se usa un proyecto Firebase propio, separado de `myappt51`? | **Decidido:** sí, `energychallenge-app`, para los datos y el sitio |
-| D10 | ¿Qué servicio y remitente envían los correos? | Dominio institucional, por definir con informática |
+| D10 | ¿Qué servicio y remitente envían los correos? | Gmail. Falta confirmar la cuenta que envía |
 | D11 | ¿Cuánto tiempo se guardan boletas y datos de contacto? | 24 meses tras la premiación, por validar con jurídica |
 
 **Histórico en pausa.** La organización está revisando la documentación de ediciones anteriores, porque la forma de evaluación no es clara. No se carga ningún resultado hasta tener su confirmación. Antes de abrir la inscripción se necesitan, como mínimo, los primeros lugares (regla INS-3) y los años en que cada colegio implementó un plan (INS-5).

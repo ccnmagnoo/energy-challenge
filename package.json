@@ -10,7 +10,7 @@
 		"deploy": "npm run build && firebase deploy",
 		"login": "firebase login --reauth",
 		"test": "node --test tests/dominio.test.ts tests/participacion.test.ts tests/consultas.test.ts",
-		"test:emulador": "firebase emulators:exec --project demo-ec --only auth,firestore,functions \"node --test --test-concurrency=1 tests/emulador.test.ts tests/inscripcion.emulador.test.ts tests/cierre.emulador.test.ts\"",
+		"test:emulador": "firebase emulators:exec --project demo-ec --only auth,firestore,functions \"node --test --test-concurrency=1 tests/emulador.test.ts tests/inscripcion.emulador.test.ts tests/cierre.emulador.test.ts tests/correos.emulador.test.ts\"",
 		"emuladores": "firebase emulators:start --project demo-ec --only auth,firestore,functions",
 		"check": "astro check",
 		"deploy:sitio": "npm run build && firebase deploy --only hosting",
