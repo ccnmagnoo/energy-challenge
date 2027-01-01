@@ -147,8 +147,8 @@ Cada entrega debe estar en producción antes del hito que la usa.
 
 | Entrega | Contenido | Necesaria antes de |
 | --- | --- | --- |
-| E1 Base | Proyecto de datos, sesión, roles, edición, migración del histórico | E2 |
-| E2 Inscripción | 01, panel del colegio, historial y cumplimiento de 09, revisión, correos y consultas de 08 | `lanzamiento` |
+| E1 Base | Proyecto de datos, sesión, roles, ediciones y bases dinámicas | E2 |
+| E2 Inscripción | 01, panel del colegio, historial y cumplimiento de 09, carga del histórico, revisión, correos y consultas de 08 | `lanzamiento` |
 | E3 Preparación | 02, 03, anuncios de 08 | `cierreInscripcion` |
 | E4 Ejecución | 04, mentores, muro de buenas prácticas | `inicioCompetencia` |
 | E5 Resultados | 05, 06 | `finCompetencia` |
@@ -175,6 +175,8 @@ La construcción puede avanzar con el valor propuesto. Las marcadas con ⚖️ c
 | D9 | ¿Se usa un proyecto Firebase propio, separado de `myappt51`? | Sí, para datos; el hosting actual no cambia |
 | D10 | ¿Qué servicio y remitente envían los correos? | Dominio institucional, por definir con informática |
 | D11 | ¿Cuánto tiempo se guardan boletas y datos de contacto? | 24 meses tras la premiación, por validar con jurídica |
+
+**Histórico en pausa.** La organización está revisando la documentación de ediciones anteriores, porque la forma de evaluación no es clara. No se carga ningún resultado hasta tener su confirmación. Antes de abrir la inscripción se necesitan, como mínimo, los primeros lugares (regla INS-3) y los años en que cada colegio implementó un plan (INS-5).
 
 ### Decisiones tomadas
 

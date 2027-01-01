@@ -1,0 +1,19 @@
+---
+import '../styles/app.css'
+const { titulo, privada = true } = Astro.props
+---
+
+<!doctype html>
+<html lang="es-CL">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/ec-ico.svg" />
+		{privada && <meta name="robots" content="noindex" />}
+		<title>{titulo} · #EnergyChallenge</title>
+	</head>
+	<body>
+		<slot />
+		<noscript><p>Esta página necesita JavaScript para funcionar.</p></noscript>
+	</body>
+</html>

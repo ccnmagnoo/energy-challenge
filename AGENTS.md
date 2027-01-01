@@ -1,21 +1,34 @@
 # AGENTS.md
 
-Static Astro 5 site (Spanish, `es-CL`) for the #EnergyChallenge school energy-saving contest. No backend, no tests, no CI: all logic runs at build time.
+Astro 5 site (Spanish, `es-CL`) for the #EnergyChallenge school energy-saving contest. The public pages are static. `/app/`, `/admin/` and `/rules/` are static shells with React islands backed by Firebase. The product spec is `SPEC.md` plus `specs/*/SPEC.md`; read the relevant one before changing behavior.
 
 ## Commands
 
 - `npm run dev` — dev server at `localhost:4321`
-- `npm run build` — static build to `dist/`; this is the only verification step (there is no test, lint, or typecheck script)
+- `npm run build` — static build to `dist/`
+- `npm run check` — type check (Astro, React, shared, functions)
+- `npm test` — domain tests (`node --test`, no emulator needed)
+- `npm run test:emulador` — Cloud Functions and Firestore rules against the emulators; needs Java 21 and `firebase-tools@15`, and `npm --prefix functions run build` first
 - `npm run preview` — serve the built `dist/`
 - `npm run deploy` — `firebase deploy --only hosting:energychallenge` (Firebase project `myappt51`, requires an authenticated `firebase` CLI)
 - `npx prettier --write <file>` — Prettier is configured (tabs, single quotes, no semicolons, width 100) but has no npm script; format only the files you touch
 
 Use npm: `node_modules` was installed with npm and `package-lock.json` is the current lockfile. `bun.lock` is a stale duplicate — don't update it.
 
+## App zones (`/app/`, `/admin/`, `/rules/`)
+
+- `shared/dominio/` holds types and rules with no Firebase imports; it runs in the browser for feedback and in `functions/` for the real decision. Put contest rules there, with tests.
+- All writes except `usuarios/{uid}` go through callables in `functions/src/index.ts`. They check the role from the account (not the token), run in a transaction and write to `auditoria`. Firestore rules deny everything not listed.
+- `ediciones/{anio}` is public once active. Draft and surprise prizes live only in `ediciones/{anio}/reservado/premios`; never copy their content to the public document.
+- Firestore cannot hide fields: keep energy figures out of any document that mentors or other schools can read (spec GEN-9, DAT-7).
+- Two Firebase configs on purpose: `firebase.json` (hosting, project `myappt51`) and `firebase.datos.json` (functions, rules, emulators, alias `datos`). Never deploy rules to `myappt51`; it is shared with other apps.
+- Imports inside `shared/`, `functions/src/` and `src/features/` need explicit `.ts`/`.tsx` extensions, because Node runs the tests directly.
+- Styles for these zones are in `src/styles/app.css`, through `LayoutApp.astro`.
+
 ## Routing and page structure
 
-- `src/pages/` maps 1:1 to URLs: `/`, `/fullcolor/`, `/plan/`, `/ranking/`, `/records/`, `/rules/2026/`.
-- Rules pages are year-named (`src/pages/rules/2026.astro`). A new season needs a new page plus updating the hardcoded `/rules/2026` links in `src/components/Subtitle.astro` and `src/components/WelcomeColor.astro`.
+- `src/pages/` maps 1:1 to URLs: `/`, `/fullcolor/`, `/plan/`, `/ranking/`, `/records/`, `/rules/2026/`, plus the app zones above.
+- `/rules/2026` is a static archive. From 2027, `/rules/{year}` shows the rules published from `/admin/` (a hosting rewrite; locally use `/rules/?anio=2027`).
 - `src/components/ContentPage.astro` is the wrapper for inner pages (adds `HeroLogo` and the `.rules` prose styles on top of `LayoutColor`). Pass `hasPlayer={false}` to drop the fixed audio player and `wide` for the full-width layout used by the ranking page.
 - Both layouts mount `ClientRouter`; the matching `transition:name` values (`heroLogo`, `heroYear`, `heroButton`) drive the cross-page hero animation. Keep them paired when moving components.
 
@@ -37,4 +50,3 @@ Use npm: `node_modules` was installed with npm and `package-lock.json` is the cu
 
 - Styles live in scoped `<style>` blocks inside components (Astro supports CSS nesting). `src/styles/global.css` is unused and not imported anywhere.
 - Rules content uses a custom `<bold>` element styled in `ContentPage.astro` for accent-colored highlights; `<b>`/`<strong>` won't get that styling.
-- `README.md` is still the Astro starter boilerplate and describes a different file tree — trust `package.json` and `src/` over it.

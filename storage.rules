@@ -1,0 +1,10 @@
+rules_version = '2';
+
+// Las boletas y evidencias llegan en entregas posteriores. Por ahora no se admite ningún archivo.
+service firebase.storage {
+	match /b/{bucket}/o {
+		match /{ruta=**} {
+			allow read, write: if false;
+		}
+	}
+}

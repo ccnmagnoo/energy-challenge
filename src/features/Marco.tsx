@@ -1,0 +1,40 @@
+import type { ReactNode } from 'react'
+import { salir, type Sesion } from './sesion/useSesion.ts'
+
+export default function Marco({
+	sesion,
+	nav,
+	children
+}: {
+	sesion?: Extract<Sesion, { estado: 'dentro' }>
+	nav?: ReactNode
+	children: ReactNode
+}) {
+	const esEquipo = sesion?.rol === 'administrador' || sesion?.rol === 'organizacion'
+	const enAdmin = typeof location !== 'undefined' && location.pathname.startsWith('/admin')
+	return (
+		<>
+			<header className="barra">
+				<a href="/" className="marca-sitio">
+					<img src="/ec-logo.png" alt="" width="40" height="40" />
+					<span>EnergyChallenge</span>
+				</a>
+				{sesion && (
+					<div className="cuenta">
+						<span className="correo">{sesion.usuario.email}</span>
+						{esEquipo && (
+							<a href={enAdmin ? '/app/' : '/admin/'}>
+								{enAdmin ? 'Vista del colegio' : 'Administración'}
+							</a>
+						)}
+						<button className="enlace" onClick={() => void salir()}>
+							Salir
+						</button>
+					</div>
+				)}
+			</header>
+			{nav}
+			<main>{children}</main>
+		</>
+	)
+}

@@ -29,9 +29,11 @@ Alternativas descartadas: Astro con renderizado en servidor (agrega operación s
 ```text
 src/pages/app/        pantallas del colegio y mentor
 src/pages/admin/      pantallas de la organización
-src/features/         un directorio por etapa (inscripcion, plan, consumos…)
+src/features/         pantallas por área (sesion, colegio, admin, bases…)
 shared/dominio/       tipos, validaciones y cálculo; sin dependencias de Firebase
 functions/            Cloud Functions; importa shared/dominio
+firebase.json         hosting del sitio público
+firebase.datos.json   funciones, reglas y emuladores del proyecto de datos
 firestore.rules, storage.rules
 tests/                dominio y reglas
 ```
@@ -43,7 +45,9 @@ tests/                dominio y reglas
 | Colección | Contenido | Identificador |
 | --- | --- | --- |
 | `ediciones` | Año, estado, hitos, premios, parámetros de cálculo | año |
-| `ediciones/*/bases` | Versiones de las bases de esa edición | `v1`, `v2`… |
+| `ediciones/*/bases` | Versiones publicadas de las bases | `v1`, `v2`… |
+| `ediciones/*/reservado` | Lista completa de premios y borrador de las bases; solo organización | `premios`, `bases` |
+| `roles` | Personas con rol asignado | uid |
 | `establecimientos` | RBD, nombre, comuna, dependencia, niveles | RBD |
 | `usuarios` | Nombre, correo, teléfono, preferencias | uid |
 | `participaciones` | Edición, RBD, miembros, estados por etapa, prórrogas, mentor | `{año}_{rbd}` |

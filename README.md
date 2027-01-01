@@ -1,46 +1,57 @@
-# Astro Starter Kit: Basics
+# #EnergyChallenge
+
+Sitio y aplicación del concurso escolar de ahorro de energía de la Región de Valparaíso.
+
+- Qué debe hacer la app: [SPEC.md](SPEC.md)
+- Notas para quienes programan: [AGENTS.md](AGENTS.md)
+
+## Trabajar en local
+
+Requiere Node 22, Java 21 y `npm i -g firebase-tools@15`.
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm --prefix functions install
+npm --prefix functions run build
+npm run emuladores                       # en una terminal
+PUBLIC_EMULADOR=1 npm run dev            # en otra: http://localhost:4321/admin/
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+Para entrar como administrador en los emuladores:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 \
+  node functions/primer-admin.mjs demo-ec admin@ejemplo.cl
 ```
 
-To learn more about the folder structure of an Astro project, refer to
-[our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+Pide el enlace en `/admin/`: aparece en la terminal de los emuladores, no llega por correo.
 
-## 🧞 Commands
+Pruebas: `npm run check`, `npm test` y `npm run test:emulador`.
 
-All commands are run from the root of the project, from a terminal:
+## Poner en marcha el proyecto de datos
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Se hace una vez. Los datos van en un proyecto nuevo, separado de `myappt51`, que solo aloja el sitio.
 
-## 👀 Want to learn more?
+1. Crea un proyecto en la [consola de Firebase](https://console.firebase.google.com/) y actívale el plan Blaze. Configura una alerta de presupuesto.
+2. En **Firestore**, crea la base de datos en `southamerica-west1` (Santiago). La ubicación no se puede cambiar después.
+3. En **Storage**, crea el depósito predeterminado. En esta entrega queda cerrado para todos.
+4. En **Authentication**, activa Google y **Vínculo del correo electrónico (acceso sin contraseña)**. No uses el acceso con contraseña: las cuentas se crean por correo y el enlace es lo que prueba de quién son. En *Dominios autorizados*, agrega `energychallenge.web.app`.
+5. Registra una app web y copia sus datos a un archivo `.env`, según `.env.example`.
+6. Asocia el proyecto y despliega:
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our
-[Discord server](https://astro.build/chat).
+   ```sh
+   firebase use --add            # elige el proyecto nuevo y llámalo "datos"
+   firebase use default          # deja myappt51 como proyecto activo
+   npm run deploy:datos
+   ```
+
+7. Registra la primera administración:
+
+   ```sh
+   gcloud auth application-default login
+   node functions/primer-admin.mjs <id-del-proyecto> <correo>
+   ```
+
+8. Publica el sitio: `npm run build && npm run deploy`.
+
+Antes de abrir la inscripción también corresponde activar App Check (`PUBLIC_RECAPTCHA_SITE_KEY` en `.env` y `EXIGIR_APP_CHECK=true` en `functions/.env`) y el segundo factor para las cuentas del equipo.

@@ -75,6 +75,8 @@ Fuentes: `src/assets/records.json` (2022 a 2025), `src/data/ranking.toml` (2022,
 
 Los datos de contacto de ediciones anteriores no se migran.
 
+Esta carga está **en pausa** hasta que la organización confirme los resultados (ver [decisiones pendientes](../../SPEC.md#10-decisiones-pendientes)).
+
 ## 8. Criterios de aceptación
 
 - Dada una edición con `cierrePlan` anterior a `cierreInscripcion`, entonces no se puede activar y se indica el error.

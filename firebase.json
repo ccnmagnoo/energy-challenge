@@ -2,7 +2,17 @@
 	"hosting": {
 		"site": "energychallenge",
 		"public": "dist",
-		"ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+		"ignore": [
+			"firebase.json",
+			"**/.*",
+			"**/node_modules/**"
+		],
+		"rewrites": [
+			{
+				"source": "/rules/**",
+				"destination": "/rules/index.html"
+			}
+		],
 		"frameworksBackend": {
 			"region": "us-east1"
 		}

@@ -1,0 +1,52 @@
+rules_version = '2';
+
+service cloud.firestore {
+	match /databases/{database}/documents {
+		function verificada() {
+			return request.auth != null && request.auth.token.email_verified == true;
+		}
+		function tieneRol(roles) {
+			return verificada() && request.auth.token.get('rol', '') in roles;
+		}
+		function equipo() {
+			return tieneRol(['administrador', 'organizacion']);
+		}
+
+		// Las ediciones solo se escriben desde Cloud Functions.
+		match /ediciones/{anio} {
+			allow read: if resource.data.estado != 'preparacion' || equipo();
+
+			match /bases/{version} {
+				allow read: if equipo()
+					|| get(/databases/$(database)/documents/ediciones/$(anio)).data.estado != 'preparacion';
+			}
+			match /reservado/{documento} {
+				allow read: if equipo();
+			}
+		}
+
+		match /usuarios/{uid} {
+			function perfilValido() {
+				let d = request.resource.data;
+				return d.keys().hasOnly(['nombre', 'cargo', 'telefono', 'actualizadoEn'])
+					&& d.keys().hasAll(['nombre', 'cargo', 'telefono', 'actualizadoEn'])
+					&& d.nombre is string && d.nombre.size() > 0 && d.nombre.size() <= 120
+					&& d.cargo is string && d.cargo.size() <= 120
+					&& d.telefono is string && d.telefono.size() <= 30
+					&& d.actualizadoEn == request.time;
+			}
+			allow get: if (verificada() && request.auth.uid == uid) || equipo();
+			allow list: if equipo();
+			allow create, update: if verificada() && request.auth.uid == uid && perfilValido();
+		}
+
+		match /roles/{uid} {
+			allow read: if tieneRol(['administrador']);
+		}
+		match /auditoria/{id} {
+			allow read: if equipo();
+		}
+
+		// Todo lo demás queda denegado, incluidas las colecciones de entregas futuras.
+	}
+}
