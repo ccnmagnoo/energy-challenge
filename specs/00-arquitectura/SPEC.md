@@ -46,6 +46,7 @@ tests/                dominio y reglas
 | --- | --- | --- |
 | `ediciones` | Año, estado, hitos, premios, parámetros de cálculo | año |
 | `ediciones/*/bases` | Versiones publicadas de las bases | `v1`, `v2`… |
+| `ediciones/*/respuestas` | Consultas respondidas sobre las bases, sin datos de quien preguntó; lectura pública | el de la consulta |
 | `ediciones/*/reservado` | Lista completa de premios y borrador de las bases; solo organización | `premios`, `bases` |
 | `roles` | Personas con rol asignado | uid |
 | `directorio` | Un solo documento con RBD, nombre y comuna de cada establecimiento | `actual` |
@@ -63,12 +64,13 @@ tests/                dominio y reglas
 | `participaciones/*/lecturas` | Lecturas del medidor | automático |
 | `participaciones/*/energia` | Potencias y estimaciones del plan, línea base, proyección y detalle del cálculo | fijo |
 | `participaciones/*/observaciones` | Correcciones pedidas por la organización | automático |
-| `historial` | Datos públicos de ediciones pasadas | `{año}_{rbd}` |
-| `historial/*/privado` | Consumos, plan y cumplimiento de esa edición | fijo |
+| `historial` | Resultado de ediciones pasadas; por ahora se lee solo con `verHistorial` | `{año}_{rbd}` |
+| `historial/*/privado` | Consumos, plan y cumplimiento de esa edición | `detalle` |
 | `ediciones/*/cumplimiento` | Porcentajes por etapa, sin datos de energía | RBD |
 | `ediciones/*/miembros` | A qué colegio pertenece cada persona en esa edición | uid |
 | `capacitaciones` | Sesiones, material y asistencia | automático |
-| `anuncios`, `consultas`, `practicas` | Comunicación | automático |
+| `consultas` | Pregunta, autor y respuesta; las leen su autor y la organización | automático |
+| `anuncios`, `practicas` | Comunicación | automático |
 | `calculos` | Corridas del ranking, inmutables | automático |
 | `publicaciones` | Resultado público de cada edición | año |
 | `auditoria` | Cambios de estado y acciones de la organización | automático |
@@ -97,6 +99,10 @@ Salvo el perfil propio, toda escritura pasa por funciones, incluidos los borrado
 | `solicitarAcceso`, `resolverAcceso` | Docente; profesor guía u organización | Suma a otra persona al colegio |
 | `importarDirectorio` | Administrador | Carga el CSV de establecimientos |
 | `resolverInscripcion` | Organización | Admite, observa o rechaza con motivo |
+| `cambiarBaja` | Profesor guía; organización | Retira; descalifica o reincorpora con motivo |
+| `enviarConsulta` | Cualquier persona con sesión | Hasta 5 sin responder |
+| `responderConsulta` | Organización | Publica las de bases y responde en privado las demás |
+| `verHistorial` | Miembros del colegio y organización | Entrega el detalle privado solo tras la admisión |
 | `otorgarProrroga` | Organización | Cambia el plazo de una etapa para un colegio |
 | `calcularRanking` | Organización | Crea una corrida inmutable |
 | `publicarRanking` | Administrador | Copia una corrida a `publicaciones` |

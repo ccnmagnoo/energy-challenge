@@ -6,6 +6,7 @@ import Marco from '../Marco.tsx'
 import Entrar from '../sesion/Entrar.tsx'
 import { salir, useSesion } from '../sesion/useSesion.ts'
 import { Aviso, AvisoError, Campo, Cargando, SinConfigurar } from '../ui.tsx'
+import Consultas from './Consultas.tsx'
 import Directorio from './Directorio.tsx'
 import Editor from './Editor.tsx'
 import Inscripciones from './Inscripciones.tsx'
@@ -72,6 +73,7 @@ export default function Admin() {
 	const [seccion, parametro] = hash.split('/')
 	const secciones = [
 		['inscripciones', 'Inscripciones'],
+		['consultas', 'Consultas'],
 		['ediciones', 'Ediciones'],
 		...(admin
 			? [
@@ -96,6 +98,7 @@ export default function Admin() {
 			{actual === 'inscripciones' && (
 				<Inscripciones id={/^\d{4}_\d+$/.test(parametro ?? '') ? parametro : undefined} />
 			)}
+			{actual === 'consultas' && <Consultas />}
 			{actual === 'directorio' && <Directorio />}
 			{actual === 'equipo' && <Equipo />}
 			{actual === 'auditoria' && <Auditoria />}
@@ -349,6 +352,10 @@ const ACCIONES: Record<string, string> = {
 	declinarAutorizacion: 'No autorizó la participación',
 	resolverInscripcion: 'Resolvió la inscripción',
 	otorgarProrroga: 'Dio una prórroga',
+	retirarParticipacion: 'Retiró al establecimiento',
+	descalificarParticipacion: 'Descalificó al establecimiento',
+	reincorporarParticipacion: 'Reincorporó al establecimiento',
+	responderConsulta: 'Respondió una consulta',
 	solicitarAcceso: 'Pidió acceso',
 	resolverAcceso: 'Resolvió una solicitud de acceso',
 	primerAdministrador: 'Registró la primera administración'

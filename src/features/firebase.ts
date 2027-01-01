@@ -73,7 +73,8 @@ export async function llamar<T>(nombre: string, datos: unknown): Promise<T> {
 			!['functions/internal', 'functions/unavailable', 'functions/unknown'].includes(x.code)
 		throw new ErrorServidor(
 			propio && x.message
-				? x.message
+				? // El SDK agrega al final el código HTTP, que no le sirve a la persona.
+					x.message.replace(/ \[\d{3}\]$/, '')
 				: 'No pudimos conectar con el servidor. Tus cambios siguen en pantalla; inténtalo de nuevo.',
 			Array.isArray(x.details) ? x.details.filter((d) => typeof d === 'string') : []
 		)

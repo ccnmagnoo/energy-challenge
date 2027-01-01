@@ -468,6 +468,7 @@ details summary {
 }
 
 /* Inscripción */
+#consultas h3:not(:first-of-type),
 form h3 {
 	margin-top: 1.75rem;
 }
@@ -602,4 +603,22 @@ form h3 {
 	body {
 		background: #fff;
 	}
+}
+
+.saltos {
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+.respuestas details {
+	padding: 0.75rem 0;
+	border-bottom: 1px solid var(--borde);
+}
+.respuestas details:last-child {
+	border-bottom: 0;
+}
+.respuestas summary {
+	font-weight: 600;
+}
+.respuestas p {
+	margin: 0.5rem 0 0;
 }

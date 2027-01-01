@@ -20,6 +20,11 @@ service cloud.firestore {
 				allow read: if equipo()
 					|| get(/databases/$(database)/documents/ediciones/$(anio)).data.estado != 'preparacion';
 			}
+			// Consultas respondidas sobre las bases, sin datos de quien preguntó.
+			match /respuestas/{id} {
+				allow read: if equipo()
+					|| get(/databases/$(database)/documents/ediciones/$(anio)).data.estado != 'preparacion';
+			}
 			match /reservado/{documento} {
 				allow read: if equipo();
 			}
@@ -45,6 +50,10 @@ service cloud.firestore {
 			allow get: if (verificada() && request.auth.uid == uid) || equipo();
 			allow list: if equipo();
 			allow create, update: if verificada() && request.auth.uid == uid && perfilValido();
+		}
+
+		match /consultas/{id} {
+			allow read: if equipo() || (verificada() && resource.data.uid == request.auth.uid);
 		}
 
 		match /directorio/actual {

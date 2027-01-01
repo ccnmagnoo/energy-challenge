@@ -6,6 +6,7 @@ import { ListaDePremios } from '../Edicion.tsx'
 import { configurado, firebase } from '../firebase.ts'
 import Marco from '../Marco.tsx'
 import { Aviso, AvisoError, Cargando, SinConfigurar } from '../ui.tsx'
+import { Respuestas, useRespuestas } from '../Respuestas.tsx'
 import Texto from './Texto.tsx'
 
 function anioPedido(): number | null {
@@ -119,6 +120,7 @@ export default function Bases() {
 						<ListaDePremios edicion={edicion} />
 					</section>
 				)}
+				{actual && <PreguntasRespondidas anio={edicion.anio} />}
 				{edicion.basesVersion! > 1 && (
 					<nav aria-label="Versiones de las bases" className="acciones">
 						{Array.from({ length: edicion.basesVersion! }, (_, i) => i + 1).map((v) => (
@@ -138,5 +140,17 @@ export default function Bases() {
 				)}
 			</article>
 		</Marco>
+	)
+}
+
+function PreguntasRespondidas({ anio }: { anio: number }) {
+	const { lista, error } = useRespuestas(anio)
+	if (error) return <AvisoError error={error} />
+	if (!lista?.length) return null
+	return (
+		<section>
+			<h2>Preguntas respondidas</h2>
+			<Respuestas lista={lista} />
+		</section>
 	)
 }

@@ -8,6 +8,7 @@ import { formatoFecha } from '../../shared/dominio/fechas.ts'
 import {
 	bloqueoDeEnvio,
 	bloqueoDeFirma,
+	bloqueoPorBaja,
 	calcularCumplimiento,
 	comunaDeLaRegion,
 	faltaParaEnviar,
@@ -15,8 +16,10 @@ import {
 	inscripcionAbierta,
 	inscripcionVacia,
 	leerInscripcion,
+	participa,
 	plazoDe,
 	recordatorios,
+	sePuedeRetirar,
 	textoAutorizacion,
 	VERSION_AUTORIZACION,
 	type DatosInscripcion,
@@ -73,13 +76,18 @@ function exigirMiembro(p: Participacion, uid: string, soloResponsable = false) {
 		throw new HttpsError('permission-denied', 'No tienes permiso sobre este establecimiento.')
 }
 
+function exigirVigente(p: Participacion) {
+	const bloqueo = bloqueoPorBaja(p)
+	if (bloqueo) throw falla(bloqueo)
+}
+
 const refMiembro = (anio: number, uid: string) => db.doc(`ediciones/${anio}/miembros/${uid}`)
 
 /** Guarda la participación y mantiene al día el cumplimiento y los permisos que dependen de ella. */
 function guardar(tx: Transaction, e: EdicionPublica, p: Participacion) {
 	p.revision++
 	tx.set(db.doc(`participaciones/${p.anio}_${p.rbd}`), p)
-	const visible = p.inscripcion === 'admitida'
+	const visible = participa(p)
 	const cumplimiento = db.doc(`ediciones/${p.anio}/cumplimiento/${p.rbd}`)
 	if (visible) tx.set(cumplimiento, calcularCumplimiento(p, e))
 	else tx.delete(cumplimiento)
@@ -173,6 +181,7 @@ export const crearParticipacion = onCall(opciones, async (req) => {
 			consumos: 'borrador',
 			prorrogas: {},
 			entregas: {},
+			baja: null,
 			revision: 0
 		}
 		guardar(tx, e, p)
@@ -193,6 +202,7 @@ export const guardarInscripcion = onCall(opciones, async (req) => {
 	await db.runTransaction(async (tx) => {
 		const { ref, p } = await cargar(tx, req.data?.id)
 		exigirMiembro(p, uid)
+		exigirVigente(p)
 		if (p.inscripcion !== 'borrador' && p.inscripcion !== 'observada')
 			throw falla('La inscripción ya fue enviada y no se puede editar.')
 		tx.update(refInscripcion(ref.id), { datos })
@@ -444,6 +454,7 @@ export const resolverInscripcion = onCall(opciones, async (req) => {
 				'aborted',
 				'Otra persona ya resolvió esta inscripción o cambió. Revisa su estado actual.'
 			)
+		exigirVigente(p)
 		if (p.miembros.includes(actor.uid))
 			throw falla('No puedes revisar la inscripción de tu propio establecimiento.')
 		p.inscripcion = decision
@@ -491,6 +502,7 @@ export const otorgarProrroga = onCall(opciones, async (req) => {
 	await db.runTransaction(async (tx) => {
 		const { ref, p, e, docente } = await cargar(tx, req.data?.id)
 		if (e.estado !== 'activa') throw falla('Esta edición no está activa.')
+		exigirVigente(p)
 		const general = e.hitos[hito]!
 		if (hasta <= general || hasta <= iso())
 			throw falla('La nueva fecha debe ser futura y posterior al plazo general.')
@@ -514,6 +526,72 @@ export const otorgarProrroga = onCall(opciones, async (req) => {
 	return { ok: true }
 })
 
+// ───────────── Retiro, descalificación y reincorporación ─────────────
+
+const BAJAS = {
+	retirar: {
+		asunto: 'se retiró del concurso',
+		texto: 'Registramos el retiro. Ya no aparece en la comparación ni recibirá recordatorios.'
+	},
+	descalificar: { asunto: 'fue descalificado', texto: 'La organización tomó esta decisión.' },
+	reincorporar: {
+		asunto: 'vuelve al concurso',
+		texto: 'La organización reincorporó al establecimiento. Revisa sus plazos en la app.'
+	}
+} as const
+
+/**
+ * El colegio solo puede retirarse. Descalificar y reincorporar es decisión de la organización.
+ * Nada se borra: las entregas quedan y una reincorporación las recupera.
+ */
+export const cambiarBaja = onCall(opciones, async (req) => {
+	const accion = req.data?.accion as keyof typeof BAJAS
+	if (!Object.hasOwn(BAJAS, String(accion))) throw invalido('La acción no es válida.')
+	const sesion =
+		accion === 'retirar' ? exigirSesion(req) : await exigir(req, 'administrador', 'organizacion')
+	const motivo = leerMotivo(req.data?.motivo)
+	if (accion !== 'retirar' && !motivo)
+		throw falla('Escribe el motivo: el colegio lo recibirá.', ['motivo'])
+	await db.runTransaction(async (tx) => {
+		const { ref, p, e, docente } = await cargar(tx, req.data?.id)
+		if (e.estado !== 'activa') throw falla('Esta edición no está activa.')
+		const antes = p.baja
+		if (accion === 'retirar') {
+			exigirMiembro(p, sesion.uid, true)
+			exigirVigente(p)
+			if (!sePuedeRetirar(e, p)) throw falla('Esta inscripción no se puede retirar.')
+		} else {
+			if (p.revision !== req.data?.revision)
+				throw new HttpsError('aborted', 'La participación cambió. Revisa su estado actual.')
+			if (p.miembros.includes(sesion.uid))
+				throw falla('No puedes decidir sobre tu propio establecimiento.')
+			if (accion === 'reincorporar' ? !p.baja : !participa(p))
+				throw falla('La participación no está en un estado que permita esta acción.')
+		}
+		p.baja =
+			accion === 'reincorporar'
+				? null
+				: { tipo: accion === 'retirar' ? 'retirada' : 'descalificada', motivo, en: iso() }
+		guardar(tx, e, p)
+		const t = BAJAS[accion]
+		encolar(tx, `baja_${ref.id}_${p.revision}`, {
+			para: docente!.correo,
+			asunto: `${p.nombre} ${t.asunto}`,
+			parrafos: [
+				`Hola, ${docente!.nombre}:`,
+				`${p.nombre} ${t.asunto}. ${t.texto}`,
+				...(motivo ? [`Motivo: ${motivo}`] : []),
+				...(accion === 'reincorporar'
+					? []
+					: ['Si crees que es un error, escribe a la organización desde la app.'])
+			],
+			boton: { texto: 'Abrir la app', url: `${SITIO}/app/` }
+		})
+		auditar(tx, sesion, `${accion}Participacion`, ref.path, { antes, despues: p.baja, motivo })
+	})
+	return { ok: true }
+})
+
 // ───────────── Acceso de otras personas del colegio ─────────────
 
 export const solicitarAcceso = onCall(opciones, async (req) => {
@@ -521,6 +599,7 @@ export const solicitarAcceso = onCall(opciones, async (req) => {
 	await db.runTransaction(async (tx) => {
 		const e = await edicionActiva(tx)
 		const { ref, p } = await cargar(tx, `${e.anio}_${req.data?.rbd}`)
+		exigirVigente(p)
 		const [miembro, perfil] = await tx.getAll(refMiembro(e.anio, uid), db.doc(`usuarios/${uid}`))
 		if (miembro.exists) throw falla('Ya participas con un establecimiento en esta edición.')
 		const nombre = perfil.data()?.nombre

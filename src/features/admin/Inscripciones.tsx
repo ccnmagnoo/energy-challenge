@@ -6,6 +6,7 @@ import {
 	correoPersonal,
 	ESTADOS_INSCRIPCION,
 	HITOS_DE_ENTREGA,
+	participa,
 	plazoDe,
 	type DatosInscripcion,
 	type EstadoInscripcion,
@@ -16,6 +17,7 @@ import type { DatosConstancia } from '../Constancia.tsx'
 import { useDocumento } from '../datos.ts'
 import { useEdicionActiva } from '../Edicion.tsx'
 import { firebase, llamar } from '../firebase.ts'
+import HistorialColegio from '../HistorialColegio.tsx'
 import { Aviso, AvisoError, Campo, Cargando } from '../ui.tsx'
 
 const NOMBRE: Record<EstadoInscripcion, string> = {
@@ -25,6 +27,14 @@ const NOMBRE: Record<EstadoInscripcion, string> = {
 	observada: 'Observada',
 	rechazada: 'Rechazada'
 }
+const Estado = ({ p }: { p: Participacion }) =>
+	p.baja ? (
+		<span className="estado rechazada">
+			{p.baja.tipo === 'retirada' ? 'Retirada' : 'Descalificada'}
+		</span>
+	) : (
+		<span className={`estado ${p.inscripcion}`}>{NOMBRE[p.inscripcion]}</span>
+	)
 const FIRMA = {
 	pendiente: 'Sin solicitar',
 	solicitada: 'Enviada a dirección',
@@ -90,7 +100,8 @@ function Lista({ edicion }: { edicion: EdicionPublica }) {
 		.filter((p) => !filtro || p.inscripcion === filtro)
 		.sort(
 			(a, b) =>
-				Number(b.inscripcion === 'enviada') - Number(a.inscripcion === 'enviada') ||
+				Number(b.inscripcion === 'enviada' && !b.baja) -
+					Number(a.inscripcion === 'enviada' && !a.baja) ||
 				(a.entregas.cierreInscripcion ?? '9').localeCompare(b.entregas.cierreInscripcion ?? '9') ||
 				a.nombre.localeCompare(b.nombre, 'es')
 		)
@@ -105,15 +116,15 @@ function Lista({ edicion }: { edicion: EdicionPublica }) {
 			<dl className="resumen">
 				<div>
 					<dt>Por revisar</dt>
-					<dd>{cuenta((p) => p.inscripcion === 'enviada')}</dd>
+					<dd>{cuenta((p) => p.inscripcion === 'enviada' && !p.baja)}</dd>
 				</div>
 				<div>
 					<dt>Admitidas</dt>
-					<dd>{cuenta((p) => p.inscripcion === 'admitida')}</dd>
+					<dd>{cuenta(participa)}</dd>
 				</div>
 				<div>
 					<dt>Con firma</dt>
-					<dd>{cuenta((p) => p.autorizacion === 'firmada')}</dd>
+					<dd>{cuenta((p) => p.autorizacion === 'firmada' && !p.baja)}</dd>
 				</div>
 				<div>
 					<dt>Borradores</dt>
@@ -199,7 +210,7 @@ function Lista({ edicion }: { edicion: EdicionPublica }) {
 									</td>
 									<td>{p.comuna}</td>
 									<td>
-										<span className={`estado ${p.inscripcion}`}>{NOMBRE[p.inscripcion]}</span>
+										<Estado p={p} />
 									</td>
 									<td>{FIRMA[p.autorizacion]}</td>
 								</tr>
@@ -295,8 +306,9 @@ function Ficha({ id, edicion }: { id: string; edicion: EdicionPublica }) {
 				<a href="#inscripciones">Inscripciones</a>
 			</p>
 			<h1>
-				{p.nombre} <span className={`estado ${p.inscripcion}`}>{NOMBRE[p.inscripcion]}</span>
+				{p.nombre} <Estado p={p} />
 			</h1>
+			{p.baja?.motivo && <Aviso tipo="info">Motivo de la baja: {p.baja.motivo}</Aviso>}
 			{p.motivo && <Aviso tipo="info">Motivo comunicado: {p.motivo}</Aviso>}
 			{d.direccion.correo && correoPersonal(d.direccion.correo) && (
 				<Aviso tipo="error">
@@ -314,8 +326,10 @@ function Ficha({ id, edicion }: { id: string; edicion: EdicionPublica }) {
 					))}
 				</dl>
 			</section>
-			{p.inscripcion === 'enviada' && <Resolver id={id} revision={p.revision} />}
-			<Prorroga key={p.revision} id={id} p={p} edicion={edicion} />
+			<HistorialColegio id={id} version="" />
+			{p.inscripcion === 'enviada' && !p.baja && <Resolver id={id} revision={p.revision} />}
+			{!p.baja && <Prorroga key={p.revision} id={id} p={p} edicion={edicion} />}
+			{(p.baja || participa(p)) && <Baja key={`baja-${p.revision}`} id={id} p={p} />}
 		</>
 	)
 }
@@ -387,6 +401,56 @@ function Resolver({ id, revision }: { id: string; revision: number }) {
 				</button>
 			</form>
 		</section>
+	)
+}
+
+function Baja({ id, p }: { id: string; p: Participacion }) {
+	const [motivo, setMotivo] = useState('')
+	const [ocupado, setOcupado] = useState(false)
+	const [error, setError] = useState<unknown>(null)
+	const titulo = p.baja ? 'Reincorporar al concurso' : 'Descalificar'
+	return (
+		<details className="panel">
+			<summary>{p.baja ? titulo : 'Descalificar a este establecimiento'}</summary>
+			<form
+				style={{ marginTop: '1rem' }}
+				onSubmit={(e) => {
+					e.preventDefault()
+					setOcupado(true)
+					setError(null)
+					llamar('cambiarBaja', {
+						id,
+						revision: p.revision,
+						accion: p.baja ? 'reincorporar' : 'descalificar',
+						motivo
+					}).catch((x) => {
+						setError(x)
+						setOcupado(false)
+					})
+				}}
+			>
+				<p>
+					{p.baja
+						? 'Recuperará su estado anterior y volverá a la comparación si estaba admitido.'
+						: 'Dejará de competir y saldrá de la comparación. Puedes reincorporarlo después.'}
+				</p>
+				<AvisoError error={error} />
+				<Campo etiqueta="Motivo" ayuda="El colegio recibirá este texto por correo.">
+					{(a) => (
+						<textarea
+							{...a}
+							required
+							maxLength={500}
+							value={motivo}
+							onChange={(e) => setMotivo(e.target.value)}
+						/>
+					)}
+				</Campo>
+				<button className={p.baja ? 'boton' : 'boton peligro'} disabled={ocupado}>
+					{titulo} y avisar al colegio
+				</button>
+			</form>
+		</details>
 	)
 }
 

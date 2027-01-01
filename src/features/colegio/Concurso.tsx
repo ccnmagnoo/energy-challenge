@@ -6,6 +6,8 @@ import {
 	bloqueoDeFirma,
 	COMPONENTES,
 	etapas,
+	participa,
+	sePuedeRetirar,
 	type Componente,
 	type Cumplimiento,
 	type DatosInscripcion,
@@ -14,6 +16,7 @@ import {
 } from '../../../shared/dominio/participacion.ts'
 import Constancia, { type DatosConstancia } from '../Constancia.tsx'
 import { useDocumento } from '../datos.ts'
+import HistorialColegio from '../HistorialColegio.tsx'
 import { firebase, llamar } from '../firebase.ts'
 import { Aviso, AvisoError, Campo, Cargando } from '../ui.tsx'
 import { FormularioInscripcion } from './Inscribir.tsx'
@@ -46,6 +49,20 @@ export default function Concurso({
 	if (error) return <AvisoError error={error} />
 	if (!p || !privado) return <Cargando />
 	const responsable = p.responsable === uid
+	const historial = <HistorialColegio id={id} version={p.inscripcion} />
+	if (p.baja)
+		return (
+			<>
+				<section className="panel">
+					<h2>
+						{p.nombre} {p.baja.tipo === 'retirada' ? 'se retiró del concurso' : 'fue descalificado'}
+					</h2>
+					{p.baja.motivo && <p className="saltos">Motivo: {p.baja.motivo}</p>}
+					<p>Si crees que es un error, escribe a la organización en Consultas.</p>
+				</section>
+				{historial}
+			</>
+		)
 	const editable = p.inscripcion === 'borrador' || p.inscripcion === 'observada'
 	return (
 		<>
@@ -87,6 +104,7 @@ export default function Concurso({
 						/>
 					)}
 					{responsable && <Solicitudes id={id} />}
+					{responsable && sePuedeRetirar(edicion, p) && <Retirar id={id} nombre={p.nombre} />}
 				</div>
 				<section className="panel">
 					<h2>Etapas</h2>
@@ -109,7 +127,8 @@ export default function Concurso({
 					<a href={`/rules/?anio=${edicion.anio}`}>Leer las bases</a>
 				</section>
 			</div>
-			{p.inscripcion === 'admitida' && <Comparacion anio={edicion.anio} rbd={p.rbd} />}
+			{participa(p) && <Comparacion anio={edicion.anio} rbd={p.rbd} />}
+			{historial}
 		</>
 	)
 }
@@ -216,6 +235,48 @@ function Autorizacion({
 				</>
 			)}
 		</section>
+	)
+}
+
+function Retirar({ id, nombre }: { id: string; nombre: string }) {
+	const [motivo, setMotivo] = useState('')
+	const [ocupado, setOcupado] = useState(false)
+	const [error, setError] = useState<unknown>(null)
+	return (
+		<details className="panel">
+			<summary>Retirar a {nombre} del concurso</summary>
+			<form
+				style={{ marginTop: '1rem' }}
+				onSubmit={(e) => {
+					e.preventDefault()
+					setOcupado(true)
+					setError(null)
+					llamar('cambiarBaja', { id, accion: 'retirar', motivo }).catch((x) => {
+						setError(x)
+						setOcupado(false)
+					})
+				}}
+			>
+				<p>
+					Dejará de competir y de aparecer en la comparación. Solo la organización puede
+					reincorporarlo.
+				</p>
+				<Campo etiqueta="Motivo (opcional)">
+					{(a) => (
+						<textarea
+							{...a}
+							maxLength={500}
+							value={motivo}
+							onChange={(e) => setMotivo(e.target.value)}
+						/>
+					)}
+				</Campo>
+				<AvisoError error={error} />
+				<button className="boton peligro" disabled={ocupado}>
+					Retirar del concurso
+				</button>
+			</form>
+		</details>
 	)
 }
 

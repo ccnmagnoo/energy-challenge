@@ -8,6 +8,7 @@ import { useSesion } from '../sesion/useSesion.ts'
 import { AvisoError, Campo, Cargando, SinConfigurar } from '../ui.tsx'
 import Marco from '../Marco.tsx'
 import Concurso from './Concurso.tsx'
+import Consultas from './Consultas.tsx'
 import { ElegirColegio } from './Inscribir.tsx'
 
 interface Perfil {
@@ -138,6 +139,7 @@ function Panel({
 					</div>
 				</>
 			)}
+			{edicion && miembro !== undefined && <Consultas edicion={edicion} uid={uid} />}
 		</>
 	)
 }

@@ -174,6 +174,13 @@ export const ESTADOS_INSCRIPCION = [
 export type EstadoInscripcion = (typeof ESTADOS_INSCRIPCION)[number]
 export type EstadoAutorizacion = 'pendiente' | 'solicitada' | 'firmada' | 'declinada'
 
+/** Salida del concurso. La pide el colegio o la decide la organización. */
+export interface Baja {
+	tipo: 'retirada' | 'descalificada'
+	motivo: string
+	en: string
+}
+
 /** Documento `participaciones/{anio}_{rbd}`. No lleva cifras de energía ni datos de contacto. */
 export interface Participacion {
 	anio: number
@@ -193,6 +200,7 @@ export interface Participacion {
 	prorrogas: Partial<Record<HitoDeEntrega, string>>
 	/** Instante de cada entrega. */
 	entregas: Partial<Record<HitoDeEntrega, string>>
+	baja: Baja | null
 	revision: number
 }
 
@@ -287,9 +295,25 @@ export const inscripcionAbierta = (e: EdicionPublica, ahora: Date) =>
 	ahora.toISOString() >= (e.hitos.lanzamiento ?? '9') &&
 	ahora.toISOString() <= (e.hitos.cierreInscripcion ?? '')
 
+/** Admitida y sin baja: aparece en la comparación y puede avanzar en el concurso. */
+export const participa = (p: Pick<Participacion, 'inscripcion' | 'baja'>) =>
+	p.inscripcion === 'admitida' && !p.baja
+
+export const bloqueoPorBaja = (p: Pick<Participacion, 'baja'>): string | null =>
+	p.baja
+		? p.baja.tipo === 'retirada'
+			? 'Este establecimiento se retiró del concurso.'
+			: 'Este establecimiento fue descalificado.'
+		: null
+
+/** Solo se retira lo que ya se envió: un borrador se descarta y un rechazo ya está fuera. */
+export const sePuedeRetirar = (e: EdicionPublica, p: Participacion) =>
+	e.estado === 'activa' && !p.baja && ['enviada', 'observada', 'admitida'].includes(p.inscripcion)
+
 /** Explica por qué no se puede enviar ahora, o null si se puede. */
 export function bloqueoDeEnvio(e: EdicionPublica, p: Participacion, ahora: Date): string | null {
 	if (e.estado !== 'activa') return 'Esta edición no está activa.'
+	if (p.baja) return bloqueoPorBaja(p)
 	if (p.inscripcion !== 'borrador' && p.inscripcion !== 'observada')
 		return 'La inscripción ya fue enviada.'
 	const t = ahora.toISOString()
@@ -304,6 +328,7 @@ export function bloqueoDeEnvio(e: EdicionPublica, p: Participacion, ahora: Date)
 
 export function bloqueoDeFirma(e: EdicionPublica, p: Participacion, ahora: Date): string | null {
 	if (e.estado !== 'activa') return 'Esta edición no está activa.'
+	if (p.baja) return bloqueoPorBaja(p)
 	if (p.autorizacion === 'firmada') return 'La autorización ya está firmada.'
 	if (!['enviada', 'admitida', 'observada'].includes(p.inscripcion))
 		return 'Primero envía la inscripción.'
@@ -400,6 +425,7 @@ export interface Recordatorio {
 
 /** Recordatorios que corresponden ahora. Solo mira las etapas que ya existen en la app. */
 export function recordatorios(e: EdicionPublica, p: Participacion, ahora: Date): Recordatorio[] {
+	if (p.baja) return []
 	const pendientes: HitoDeEntrega[] = []
 	if (p.inscripcion === 'borrador') pendientes.push('cierreInscripcion')
 	if (['enviada', 'admitida', 'observada'].includes(p.inscripcion) && p.autorizacion !== 'firmada')

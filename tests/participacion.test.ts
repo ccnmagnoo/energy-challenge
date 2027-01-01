@@ -40,6 +40,7 @@ const p: Participacion = {
 	consumos: 'borrador',
 	prorrogas: {},
 	entregas: {},
+	baja: null,
 	revision: 1
 }
 const antes = (iso: string, ms: number) => new Date(Date.parse(iso) - ms)

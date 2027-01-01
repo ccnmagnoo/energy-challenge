@@ -17,6 +17,8 @@ La organización publica un anuncio con título, texto, adjuntos y destinatarios
 - **COM-3** La organización puede editar la pregunta publicada para quitar datos del colegio.
 - **COM-4** Al escribir, la app sugiere preguntas ya respondidas.
 - **COM-5** El soporte sobre un caso particular (una boleta, un acceso) es privado.
+- **COM-9** La app no publica una respuesta que contenga el nombre, el correo o el colegio de quien preguntó. Otros datos los revisa la organización.
+- **COM-10** Una respuesta publicada se puede corregir, con aviso a quien preguntó, pero no volver privada. Las respuestas aparecen también junto a las bases.
 
 ## 4. Coordinación entre colegios
 

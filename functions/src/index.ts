@@ -37,7 +37,11 @@ import {
 	type Rol
 } from '../../shared/dominio/edicion.ts'
 
+import { prepararHistorial } from './historial.ts'
+
 export * from './inscripcion.ts'
+export * from './consultas.ts'
+export { verHistorial } from './historial.ts'
 
 const refs = (anio: number) => {
 	const edicion = db.doc(`ediciones/${anio}`)
@@ -146,11 +150,13 @@ export const cambiarEstadoEdicion = onCall(opciones, async (req) => {
 			if (!activas.empty) throw falla(`La edición ${activas.docs[0].id} todavía está activa.`)
 		}
 		if (estado === 'revocada' && !motivo) throw falla('Revocar necesita un motivo.', ['motivo'])
+		const anotar = estado === 'cerrada' ? await prepararHistorial(tx, anio) : null
 		tx.update(edicion, {
 			estado,
 			revision: datos.revision + 1,
 			...(estado === 'revocada' ? { motivoRevocacion: motivo } : {})
 		})
+		anotar?.()
 		// Un documento fijo obliga a que dos activaciones simultáneas choquen entre sí.
 		tx.set(db.doc('sistema/edicionActiva'), { anio: estado === 'activa' ? anio : null })
 		auditar(tx, actor, 'cambiarEstadoEdicion', `ediciones/${anio}`, {

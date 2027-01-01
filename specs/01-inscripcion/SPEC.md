@@ -60,9 +60,14 @@ La autorización tiene su propio plazo, posterior al de inscripción. Por eso la
 
 ## 6. Estado de la construcción
 
-Construido: inscripción, autorización, revisión, prórrogas, acceso de otras personas y recordatorios. Una inscripción observada tiene al menos 5 días para corregirse, aunque venza el plazo general.
+Construido: inscripción, autorización, revisión, prórrogas, acceso de otras personas, recordatorios, retiro, descalificación y reincorporación. Una inscripción observada tiene al menos 5 días para corregirse, aunque venza el plazo general.
 
-Pendiente: retiro y descalificación de un colegio. INS-3 e INS-5 dependen del histórico: **mientras `historial` esté vacío, la app no bloquea a ganadores anteriores** y la organización debe revisarlo a mano.
+- **BAJ-1** El profesor guía puede retirar al colegio después de enviar la inscripción, con motivo opcional. Un borrador se descarta.
+- **BAJ-2** La organización puede descalificar a un colegio admitido y reincorporar a uno retirado o descalificado. Ambas acciones exigen motivo y avisan por correo.
+- **BAJ-3** Una baja no borra nada: el colegio sale de la comparación, deja de recibir recordatorios y no puede avanzar. Al reincorporarse recupera su estado.
+- **BAJ-4** Nadie del equipo decide sobre un colegio del que es miembro.
+
+Pendiente: INS-3 e INS-5 dependen del histórico: **mientras `historial` esté vacío, la app no bloquea a ganadores anteriores** y la organización debe revisarlo a mano.
 
 ## 7. Criterios de aceptación
 

@@ -54,13 +54,15 @@ Página del colegio con todas sus ediciones, unidas por RBD, aunque haya cambiad
 | Plan entregado | Sí | No |
 | Línea base y consumo evaluado | Sí | No |
 
-- **HIS-1** Cada edición cerrada en la app se agrega sola.
+- **HIS-1** Cada edición cerrada en la app se agrega sola, con sus colegios admitidos, incluidos los retirados o descalificados. El puesto y el ahorro quedan "sin registro" hasta que los escriba la publicación del ranking (E5).
 - **HIS-2** Las ediciones migradas (2022 a 2026) muestran solo los datos disponibles y dicen "sin registro" en el resto.
 - **HIS-3** Un plan anterior se puede copiar como punto de partida del nuevo.
 - **HIS-4** El historial explica sus consecuencias: años base admisibles y, si corresponde, por qué el colegio no puede volver a concursar.
 - **HIS-5** Un nuevo profesor guía accede al historial privado solo después de que la organización admite su inscripción.
 - **HIS-6** El colegio puede pedir la corrección de un dato. La resuelve la organización.
 - **HIS-7** La conservación de los consumos históricos sigue el plazo D11; después quedan los datos públicos.
+
+En E2 está construida la tabla con los datos disponibles y los años base. HIS-3, los consumos y el plan anterior llegan con E3 y E5. Para HIS-6 se usa una consulta privada.
 
 ## 5. Criterios de aceptación
 
