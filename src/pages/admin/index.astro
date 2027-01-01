@@ -1,0 +1,8 @@
+---
+import LayoutApp from '../../layouts/LayoutApp.astro'
+import Admin from '../../features/admin/Admin.tsx'
+---
+
+<LayoutApp titulo="Administración" privada>
+	<Admin client:only="react" />
+</LayoutApp>

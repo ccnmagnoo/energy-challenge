@@ -1,0 +1,21 @@
+---
+import ContentPage from '../components/ContentPage.astro'
+import { Portada } from '../features/Portada.tsx'
+---
+
+<ContentPage titulo="Página no encontrada" hasPlayer={false}>
+	<Portada
+		antetitulo="Error 404"
+		titulo="Esta página está"
+		destacado="desenchufada"
+		escena="desenchufar"
+	>
+		<p class="bajada">
+			No encontramos lo que buscabas. Puede que el enlace haya cambiado o esté incompleto.
+		</p>
+		<div class="acciones">
+			<a class="boton" href="/">Ir al inicio</a>
+			<a class="boton secundario" href="/ranking/">Ver el ranking</a>
+		</div>
+	</Portada>
+</ContentPage>

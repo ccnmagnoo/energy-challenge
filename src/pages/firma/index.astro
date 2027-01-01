@@ -1,0 +1,8 @@
+---
+import LayoutApp from '../../layouts/LayoutApp.astro'
+import Firma from '../../features/firma/Firma.tsx'
+---
+
+<LayoutApp titulo="Autorización de dirección">
+	<Firma client:only="react" />
+</LayoutApp>

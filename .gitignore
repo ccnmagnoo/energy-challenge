@@ -23,3 +23,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Cloud Functions
+functions/lib/
+*-debug.log

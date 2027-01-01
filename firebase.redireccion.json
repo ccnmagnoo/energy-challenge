@@ -1,0 +1,18 @@
+{
+	"hosting": {
+		"site": "energychallenge",
+		"public": "redireccion",
+		"redirects": [
+			{
+				"source": "/",
+				"destination": "https://energychallenge-app.web.app/",
+				"type": 301
+			},
+			{
+				"regex": "^/(?P<ruta>.+)$",
+				"destination": "https://energychallenge-app.web.app/:ruta",
+				"type": 301
+			}
+		]
+	}
+}

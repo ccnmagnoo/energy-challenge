@@ -1,0 +1,8 @@
+---
+import LayoutApp from '../../layouts/LayoutApp.astro'
+import Bases from '../../features/bases/Bases.tsx'
+---
+
+<LayoutApp titulo="Bases del concurso" privada={false}>
+	<Bases client:only="react" />
+</LayoutApp>

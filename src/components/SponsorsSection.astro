@@ -4,6 +4,7 @@ import SponsorCard from './SponsorCard.astro'
 
 const sponsors = ctx.sponsors
 ---
+
 <article class="sponsors">
 	<p>con el gentil auspicio de</p>
 	<div class="container">
@@ -15,13 +16,13 @@ const sponsors = ctx.sponsors
 		display: block;
 		margin-top: 2rem;
 		/* background: rgb(0, 0, 0,0.5); */
-		border-radius: 8px;
+		border-radius: var(--radio-mini);
 
 		/* border: 1px red solid; */
 		p {
 			margin: 8px;
-			font-size: 0.8rem;
-			color: #999;
+			color: var(--tinta-suave);
+			text-align: center;
 		}
 		.container {
 			display: flex;
@@ -31,11 +32,10 @@ const sponsors = ctx.sponsors
 			align-items: center;
 		}
 	}
-	@media screen and (max-width:600px) {
-		.sponsors{
+	@media screen and (max-width: 600px) {
+		.sponsors {
 			display: flex;
 			flex-direction: column;
 		}
-		
 	}
 </style>

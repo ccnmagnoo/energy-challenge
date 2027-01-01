@@ -1,9 +1,10 @@
 ---
 const { name, url, logo } = Astro.props
 ---
-	<a class="sponsorCard" href={url}>
-		<img class="sponsorLogo" src={logo} alt={name} />
-	</a>
+
+<a class="sponsorCard" href={url}>
+	<img class="sponsorLogo" src={logo} alt={name} />
+</a>
 <style>
 	.sponsorCard {
 		/* border: 1px blue solid; */
@@ -13,11 +14,11 @@ const { name, url, logo } = Astro.props
 			filter: grayscale(1) brightness(4);
 			object-fit: contain;
 			transition: all 0.1s ease-in-out;
-			padding:4px;
+			padding: 4px;
 		}
 		.sponsorLogo:hover {
 			filter: grayscale(0) brightness(2);
-			border-radius: 4px;
+			border-radius: var(--radio-mini);
 		}
 	}
 </style>

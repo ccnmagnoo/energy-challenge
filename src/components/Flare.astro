@@ -1,6 +1,7 @@
 ---
 import galactic from '../assets/galactic2.mp4'
 ---
+
 <div id="flare"></div>
 <video id="galactic" src={galactic} autoplay loop muted></video>
 <style>
@@ -39,12 +40,18 @@ import galactic from '../assets/galactic2.mp4'
 			}
 		}
 	}
-	#galactic{
-		position:fixed;
+	#galactic {
+		position: fixed;
 		height: 100dvh;
 		object-fit: cover;
 		mask-image: radial-gradient(ellipse at center, #000000, transparent 70%);
 		mask-size: cover;
 		mask-repeat: no-repeat;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		#flare {
+			height: 800px;
+			animation: none;
+		}
 	}
 </style>

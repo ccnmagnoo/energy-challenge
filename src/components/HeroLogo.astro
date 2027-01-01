@@ -1,40 +1,41 @@
 ---
-import { ctx } from "../models/ChallengeContext";
-import ecMotion from "../assets/ec-loop-2.svg";
+import { ctx } from '../models/ChallengeContext'
+import ecMotion from '../assets/ec-loop-2.svg'
 ---
 
-<section id="hero-logo-section"> 		<!-- <a href="http://tinyurl.com/ec-inscripcion"> -->
-		<a href="/">
-			<img id="hero-logo" src={ecMotion.src} alt="EnergyChallenge" transition:name="heroLogo"/>
-		</a>
-		<h1 id="year" transition:name="heroYear">
-			{ctx.year}
-		</h1>
+<section id="hero-logo-section">
+	<!-- <a href="http://tinyurl.com/ec-inscripcion"> -->
+	<a href="/">
+		<img id="hero-logo" src={ecMotion.src} alt="EnergyChallenge" transition:name="heroLogo" />
+	</a>
+	<h1 id="year" transition:name="heroYear">
+		{ctx.year}
+	</h1>
 </section>
 
 <style>
-
-#hero-logo-section {
-	z-index: 0;
-	/* border: 1px solid red; */
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-}
-#hero-logo{
+	#hero-logo-section {
+		z-index: 0;
+		/* border: 1px solid red; */
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+	}
+	#hero-logo {
 		z-index: 0;
 		animation: fadeIn 1s ease-in-out;
 		opacity: 1;
-		min-width: min(700px, 80dvw);
+		width: min(700px, 86vw);
+		height: auto;
 	}
 	@keyframes fadeIn {
-		from{
+		from {
 			opacity: 0;
 			transform: translateY(20px);
 			transform: scale(1.2);
 		}
-		to{
+		to {
 			opacity: 1;
 			transform: translateY(0);
 			transform: scale(1);
@@ -42,7 +43,9 @@ import ecMotion from "../assets/ec-loop-2.svg";
 	}
 
 	#year {
-		font-family: Roboto, Arial, sans-serif;
+		font-family: var(--titulares);
+		font-weight: 600;
+		line-height: 1;
 		position: absolute;
 		font-size: 18rem;
 		color: #fffdfd;
@@ -54,16 +57,15 @@ import ecMotion from "../assets/ec-loop-2.svg";
 		opacity: 0.6;
 		animation: flickering 1s ease-in-out;
 		backdrop-filter: blur(5px);
-
 	}
 	@keyframes flickering {
-		from{
+		from {
 			opacity: 0;
-			transform: scale(.8);
+			transform: scale(0.8);
 		}
-		to{
+		to {
 			opacity: 0.6;
-			transform: scale(1);		
+			transform: scale(1);
 		}
 	}
 

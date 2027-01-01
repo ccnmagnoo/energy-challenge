@@ -1,0 +1,8 @@
+---
+import LayoutApp from '../../layouts/LayoutApp.astro'
+import Colegio from '../../features/colegio/Colegio.tsx'
+---
+
+<LayoutApp titulo="Mi concurso" privada>
+	<Colegio client:only="react" />
+</LayoutApp>

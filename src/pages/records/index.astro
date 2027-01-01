@@ -1,47 +1,105 @@
 ---
-import ContentPage from "../../components/ContentPage.astro";
+import ContentPage from '../../components/ContentPage.astro'
+import { Portada } from '../../features/Portada.tsx'
 import records from '../../assets/records.json'
-import { ctx } from "../../models/ChallengeContext";
+import { ctx } from '../../models/ChallengeContext'
+
+const ediciones = [...new Set(records.map((r) => r.concurso))].sort().reverse()
+const anio = (e: string) => `20${e.slice(2)}`
+const filtros = ediciones
+	.map(
+		(e) =>
+			`.historico:has(#ver-${e}:checked) tbody tr:not([data-edicion='${e}']) { display: none; }`
+	)
+	.join('\n')
 ---
 
-<ContentPage>
-<article class="rules-article">
-
-    <h2>Registro 2022-2025</h2>
-    <p>Este registro contiene todos los establecimientos desde el 2022, que han implementado un <a class="innerlink" href="/plan">Plan de Acción</a>.</p>
-    <p>Si implementaste este plan de acción el <bold>{ctx.year-1}</bold>, puedes presentar los consumos del año <bold>{ctx.year-2}</bold>.
-        <h3>Los Participantes </h3>
-        <table>
-    <thead>
-        <tr>
-            <td>establecimiento</td>
-            <td class="shrink">comuna</td>
-            <td class="shrink">concurso</td>
-            <td>puesto</td>
-        </tr>
-    </thead>
-    <tbody>
-        {records.map((it)=>(
-        <tr>
-            <td>{it.establecimiento}</td>
-            <td class="shrink">{it.comuna}</td>
-            <td class="shrink">{it.concurso}</td>
-            <td>{it.rank}</td>
-        </tr>))}
-
-    </tbody>
-</table>
-
-<p>Escucha el Album EnergyChallenge 2026</p>
-<a href="https://suno.com/playlist/120047db-7904-4e6a-b25d-a4b885a57bae" class="button" target="_blank" rel="noopener noreferrer" style="display: flex;align-items: center;gap:12px">
-    <img height="100" src="https://cdn2.suno.ai/80fa45d4-3cae-47cd-b09b-3f7595ff296d_09d37125.jpeg"/>
-    <p>
-        #ec💿 
-                </p>
-                <p>
-                El Desafío de Energía
-                </p>
-            </a>
-
-</article>
+<ContentPage
+	titulo="Registro histórico"
+	descripcion="Establecimientos que han implementado un plan de acción en #EnergyChallenge desde 2022."
+>
+	<Portada
+		antetitulo="Histórico del concurso"
+		titulo="Registro"
+		destacado={`${anio(ediciones.at(-1)!)}-${anio(ediciones[0])}`}
+		escena="fiesta"
+		datos={[
+			{ valor: ediciones.length, texto: 'ediciones' },
+			{ valor: records.length, texto: 'participaciones' },
+			{ valor: new Set(records.map((r) => r.comuna.trim())).size, texto: 'comunas' }
+		]}
+	>
+		<p class="bajada">
+			Este registro contiene todos los establecimientos desde el 2022, que han implementado un <a
+				href="/plan/">Plan de Acción</a
+			>.
+		</p>
+	</Portada>
+	<section class="panel historico">
+		<h2>Los participantes</h2>
+		<p>
+			Si implementaste este plan de acción el <strong>{ctx.year - 1}</strong>, puedes presentar los
+			consumos del año <strong>{ctx.year - 2}</strong>.
+		</p>
+		<fieldset class="filtro">
+			<legend class="solo-lector">Edición</legend>
+			<label><input type="radio" name="edicion" id="ver-todas" checked />Todas</label>
+			{
+				ediciones.map((e) => (
+					<label>
+						<input type="radio" name="edicion" id={`ver-${e}`} />
+						{anio(e)}
+					</label>
+				))
+			}
+		</fieldset>
+		<div class="tabla">
+			<table>
+				<thead>
+					<tr>
+						<th>Puesto</th>
+						<th>Establecimiento</th>
+						<th class="amplio">Comuna</th>
+						<th>Edición</th>
+					</tr>
+				</thead>
+				<tbody>
+					{
+						records.map((r) => (
+							<tr data-edicion={r.concurso}>
+								<td class="puesto">{r.rank}</td>
+								<td>
+									{r.establecimiento}
+									<span class="comuna">{r.comuna}</span>
+								</td>
+								<td class="amplio">{r.comuna}</td>
+								<td>{anio(r.concurso)}</td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+	</section>
+	<style is:inline set:html={filtros}></style>
 </ContentPage>
+
+<style>
+	.puesto {
+		color: var(--oro);
+		font-family: var(--titulares);
+		font-size: 1.2rem;
+		font-weight: 600;
+		line-height: 1.25;
+	}
+	.comuna {
+		display: none;
+		color: var(--tinta-suave);
+		font-size: 0.9rem;
+	}
+	@media (max-width: 760px) {
+		.comuna {
+			display: block;
+		}
+	}
+</style>

@@ -1,81 +1,40 @@
----
+<p class="lema">
+	"Los 20 establecimientos están en competencia,¿Quién será el campeón de este año?".
+</p>
+<nav class="accesos" aria-label="Secciones del sitio">
+	<a class="boton secundario" href="/rules/2026/">bases del concurso</a>
+	<a class="boton secundario" href="/plan/">plan de acción energético</a>
+	<a class="boton secundario" href="/ranking/">🏆 ranking de ganadores</a>
+	<a class="boton secundario" href="/records/">registro histórico</a>
+</nav>
 
----
-
-<article id="subtitle">
-	<p>
-		"Los 20 establecimientos están en competencia,¿Quién será el campeón de este año?".
-	</p>
-	<a
-		href="/rules/2026"
-		target="_self"
-		rel="noopener noreferrer">bases del concurso</a
-	>
-	<a
-		href="/plan/"
-		target="_self"
-		rel="noopener noreferrer">plan de acción energético</a
-	>
-	<a
-		href="/ranking/"
-		target="_self"
-		rel="noopener noreferrer">🏆 ranking de ganadores</a
-	>
-</article>
 <style>
-	#subtitle {
-		max-width: 600px;
-		/* margin: 2rem; */
-		padding: 1rem;
-		color: #fff;
-		/* background-color: #00000034; */
-		border-radius: 2rem;
-		display: contents;
-
-		p {
-			color: #d5bbdf;
-			font-style: italic;
-			font-size: 1.5rem;
-			max-width: 480px;
-			background: linear-gradient();
-			padding: 1rem 2rem;
-			font-family:
-				Ubuntu,
-				Oxygen,
-				Roboto,
-				Cantarell 'Open Sans',
-				'Helvetica Neue',
-				sans-serif;
-		}
-		a {
-			font-size: 1.2rem;
-			min-width: 250px;
-			text-align: center;
-			color: #eed4ee;
-			/* background: #b160d683; */
-			text-decoration: none;
-			border-radius: 100px;
-			border: #eed4ee solid 2px;
-			padding: 8px;
-			filter: brightness(0.8);
-			transition: all 250ms ease;
-			margin-top: 1rem;
-		}
-		a:hover {
-			filter: brightness(1.2) blur(0);
-			background-color: var(--primary);
-		}
+	.lema {
+		max-width: 30ch;
+		margin: 1.5rem 0;
+		font-family: var(--titulares);
+		font-size: clamp(1.2rem, 3vw, 1.6rem);
+		line-height: 1.35;
+		text-align: center;
+		text-wrap: balance;
+		text-shadow: 0 1px 12px var(--noche);
 	}
-	@media screen and (max-width: 800px) {
-		#subtitle {
-			p {
-				font-size: 1rem;
-				padding: 8px;
-			}
-			a {
-				font-size: 0.9rem;
-				border-width: 1px;
-			}
+	.accesos {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.75rem;
+		width: min(100%, 560px);
+	}
+	.accesos .boton {
+		background: rgb(11 7 23 / 0.82);
+		text-align: center;
+	}
+	.accesos .boton:hover {
+		background: #0c3a4a;
+	}
+	@media (max-width: 560px) {
+		.accesos {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 </style>
