@@ -2,10 +2,13 @@ import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore'
 import { useEffect, useState, type FormEvent } from 'react'
 import { LineaDePlazos, ListaDePremios, useEdicionActiva } from '../Edicion.tsx'
 import { configurado, firebase } from '../firebase.ts'
+import { useDocumento } from '../datos.ts'
 import Entrar from '../sesion/Entrar.tsx'
 import { useSesion } from '../sesion/useSesion.ts'
-import { Aviso, AvisoError, Campo, Cargando, SinConfigurar } from '../ui.tsx'
+import { AvisoError, Campo, Cargando, SinConfigurar } from '../ui.tsx'
 import Marco from '../Marco.tsx'
+import Concurso from './Concurso.tsx'
+import { ElegirColegio } from './Inscribir.tsx'
 
 interface Perfil {
 	nombre: string
@@ -36,6 +39,7 @@ export default function Colegio() {
 	return (
 		<Marco sesion={sesion}>
 			<Inicio
+				correo={sesion.usuario.email ?? ''}
 				uid={sesion.usuario.uid}
 				nombre={sesion.usuario.displayName ?? ''}
 				key={sesion.usuario.uid}
@@ -44,7 +48,7 @@ export default function Colegio() {
 	)
 }
 
-function Inicio({ uid, nombre }: { uid: string; nombre: string }) {
+function Inicio({ uid, nombre, correo }: { uid: string; nombre: string; correo: string }) {
 	const [perfil, setPerfil] = useState<Perfil | null | undefined>(undefined)
 	const [editar, setEditar] = useState(false)
 	const [error, setError] = useState<Error | null>(null)
@@ -71,11 +75,24 @@ function Inicio({ uid, nombre }: { uid: string; nombre: string }) {
 				alCancelar={perfil ? () => setEditar(false) : undefined}
 			/>
 		)
-	return <Panel perfil={perfil} alEditar={() => setEditar(true)} />
+	return <Panel uid={uid} correo={correo} perfil={perfil} alEditar={() => setEditar(true)} />
 }
 
-function Panel({ perfil, alEditar }: { perfil: Perfil; alEditar: () => void }) {
+function Panel({
+	uid,
+	correo,
+	perfil,
+	alEditar
+}: {
+	uid: string
+	correo: string
+	perfil: Perfil
+	alEditar: () => void
+}) {
 	const { edicion, error } = useEdicionActiva()
+	const { dato: miembro } = useDocumento<{ participacion: string }>(
+		edicion ? `ediciones/${edicion.anio}/miembros/${uid}` : null
+	)
 	return (
 		<>
 			<header className="encabezado">
@@ -101,12 +118,13 @@ function Panel({ perfil, alEditar }: { perfil: Perfil; alEditar: () => void }) {
 					</a>
 				</section>
 			)}
-			{edicion && (
+			{edicion && miembro === undefined && <Cargando />}
+			{edicion && miembro && (
+				<Concurso id={miembro.participacion} edicion={edicion} uid={uid} correo={correo} />
+			)}
+			{edicion && miembro === null && (
 				<>
-					<Aviso tipo="info">
-						La inscripción dentro de la app todavía no está disponible. Aquí puedes revisar los
-						plazos y las bases.
-					</Aviso>
+					<ElegirColegio edicion={edicion} />
 					<div className="dos-columnas">
 						<section className="panel">
 							<h2>Plazos de #EC {edicion.anio}</h2>

@@ -1,8 +1,17 @@
-import { initializeApp } from 'firebase-admin/app'
 import { getAuth } from 'firebase-admin/auth'
-import { FieldValue, getFirestore, type Transaction } from 'firebase-admin/firestore'
-import { setGlobalOptions } from 'firebase-functions/v2'
-import { HttpsError, onCall, type CallableRequest } from 'firebase-functions/v2/https'
+import { FieldValue, type Transaction } from 'firebase-admin/firestore'
+import { HttpsError, onCall } from 'firebase-functions/v2/https'
+import {
+	auditar,
+	db,
+	exigir,
+	falla,
+	invalido,
+	leer,
+	leerAnio,
+	leerMotivo,
+	opciones
+} from './base.ts'
 import {
 	leerSecciones,
 	SECCIONES_INICIALES,
@@ -10,7 +19,6 @@ import {
 	variablesDesconocidas
 } from '../../shared/dominio/bases.ts'
 import {
-	anioValido,
 	contenidoInicial,
 	copiarContenido,
 	erroresDeOrden,
@@ -29,70 +37,7 @@ import {
 	type Rol
 } from '../../shared/dominio/edicion.ts'
 
-initializeApp()
-const db = getFirestore()
-
-setGlobalOptions({ region: 'southamerica-west1', maxInstances: 5 })
-const opciones = { enforceAppCheck: process.env.EXIGIR_APP_CHECK === 'true' }
-
-interface Actor {
-	uid: string
-	correo: string
-	rol: Rol | null
-}
-
-const falla = (mensaje: string, detalles?: string[]) =>
-	new HttpsError('failed-precondition', mensaje, detalles)
-const invalido = (mensaje: string) => new HttpsError('invalid-argument', mensaje)
-
-/** Ejecuta una lectura de datos no confiables y convierte sus errores en respuesta 400. */
-function leer<T>(f: () => T): T {
-	try {
-		return f()
-	} catch (e) {
-		throw invalido(e instanceof Error ? e.message : 'Datos no válidos.')
-	}
-}
-
-/** El rol se lee de la cuenta y no del token, para que una baja rija de inmediato. */
-async function exigir(req: CallableRequest, ...roles: Rol[]): Promise<Actor> {
-	if (!req.auth || req.auth.token.email_verified !== true)
-		throw new HttpsError('unauthenticated', 'Inicia sesión para continuar.')
-	const cuenta = await getAuth().getUser(req.auth.uid)
-	const rol = (cuenta.customClaims?.rol as Rol | undefined) ?? null
-	if (cuenta.disabled || !rol || !roles.includes(rol))
-		throw new HttpsError('permission-denied', 'No tienes permiso para esta acción.')
-	return { uid: cuenta.uid, correo: cuenta.email ?? '', rol }
-}
-
-function auditar(
-	tx: Transaction,
-	actor: Actor,
-	accion: string,
-	objeto: string,
-	datos: { antes?: unknown; despues?: unknown; motivo?: string }
-) {
-	tx.create(db.collection('auditoria').doc(), {
-		actor: { uid: actor.uid, correo: actor.correo },
-		accion,
-		objeto,
-		antes: datos.antes ?? null,
-		despues: datos.despues ?? null,
-		motivo: datos.motivo ?? null,
-		en: FieldValue.serverTimestamp()
-	})
-}
-
-function leerMotivo(x: unknown): string {
-	if (x === undefined || x === null) return ''
-	if (typeof x !== 'string' || x.length > 500) throw invalido('El motivo no es válido.')
-	return x.trim()
-}
-
-function leerAnio(x: unknown): number {
-	if (!anioValido(x)) throw invalido('El año no es válido.')
-	return x
-}
+export * from './inscripcion.ts'
 
 const refs = (anio: number) => {
 	const edicion = db.doc(`ediciones/${anio}`)

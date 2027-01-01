@@ -49,7 +49,7 @@ Un docente que considera equivocado un bloqueo puede escribir a la organización
 
 - **AUT-1** El enlace es personal, de un solo uso y dura 14 días o hasta el plazo, lo que ocurra primero. Se guarda solo su hash.
 - **AUT-2** La página muestra colegio, profesor guía, compromisos y texto completo. Se firma con nombre, cargo y una casilla de aceptación.
-- **AUT-3** Se guardan fecha, hora, versión del texto, hash del documento y correo usado. Se genera un PDF de constancia para ambas partes.
+- **AUT-3** Se guardan fecha, hora, versión del texto, hash del documento y correo usado. Ambas partes pueden ver la constancia e imprimirla o guardarla como PDF.
 - **AUT-4** El profesor guía puede reenviar o corregir el correo. Esto invalida el enlace anterior y queda en auditoría.
 - **AUT-5** Dirección puede declinar. El profesor guía recibe el aviso.
 - **AUT-6** La organización ve una alerta si el correo de dirección usa un dominio personal y puede confirmar por otra vía.
@@ -58,7 +58,13 @@ Jurídica debe confirmar que esta firma electrónica simple basta para el concur
 
 La autorización tiene su propio plazo, posterior al de inscripción. Por eso la inscripción puede quedar `admitida` con la firma pendiente, pero el colegio no queda habilitado para competir hasta tenerla.
 
-## 6. Criterios de aceptación
+## 6. Estado de la construcción
+
+Construido: inscripción, autorización, revisión, prórrogas, acceso de otras personas y recordatorios. Una inscripción observada tiene al menos 5 días para corregirse, aunque venza el plazo general.
+
+Pendiente: retiro y descalificación de un colegio. INS-3 e INS-5 dependen del histórico: **mientras `historial` esté vacío, la app no bloquea a ganadores anteriores** y la organización debe revisarlo a mano.
+
+## 7. Criterios de aceptación
 
 - Dado un colegio que ganó el 1.er lugar en 2025, cuando un docente lo selecciona, entonces no puede enviar y ve el motivo.
 - Dado un borrador guardado en el computador, cuando el docente entra desde el teléfono, entonces continúa donde quedó.

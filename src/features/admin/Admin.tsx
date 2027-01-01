@@ -6,7 +6,9 @@ import Marco from '../Marco.tsx'
 import Entrar from '../sesion/Entrar.tsx'
 import { salir, useSesion } from '../sesion/useSesion.ts'
 import { Aviso, AvisoError, Campo, Cargando, SinConfigurar } from '../ui.tsx'
+import Directorio from './Directorio.tsx'
 import Editor from './Editor.tsx'
+import Inscripciones from './Inscripciones.tsx'
 
 export const NOMBRE_ESTADO: Record<EstadoEdicion, string> = {
 	preparacion: 'En preparación',
@@ -69,11 +71,17 @@ export default function Admin() {
 	const admin = sesion.rol === 'administrador'
 	const [seccion, parametro] = hash.split('/')
 	const secciones = [
+		['inscripciones', 'Inscripciones'],
 		['ediciones', 'Ediciones'],
-		...(admin ? [['equipo', 'Equipo']] : []),
+		...(admin
+			? [
+					['directorio', 'Directorio'],
+					['equipo', 'Equipo']
+				]
+			: []),
 		['auditoria', 'Auditoría']
 	]
-	const actual = secciones.some(([k]) => k === seccion) ? seccion : 'ediciones'
+	const actual = secciones.some(([k]) => k === seccion) ? seccion : 'inscripciones'
 	const nav = (
 		<nav className="pestanas" aria-label="Administración">
 			{secciones.map(([k, t]) => (
@@ -85,6 +93,10 @@ export default function Admin() {
 	)
 	return (
 		<Marco sesion={sesion} nav={nav}>
+			{actual === 'inscripciones' && (
+				<Inscripciones id={/^\d{4}_\d+$/.test(parametro ?? '') ? parametro : undefined} />
+			)}
+			{actual === 'directorio' && <Directorio />}
 			{actual === 'equipo' && <Equipo />}
 			{actual === 'auditoria' && <Auditoria />}
 			{actual === 'ediciones' &&
@@ -328,6 +340,17 @@ const ACCIONES: Record<string, string> = {
 	guardarBases: 'Editó el borrador de las bases',
 	publicarBases: 'Publicó las bases',
 	asignarRol: 'Cambió un rol',
+	importarDirectorio: 'Actualizó el directorio',
+	crearParticipacion: 'Comenzó una inscripción',
+	descartarInscripcion: 'Descartó un borrador',
+	enviarInscripcion: 'Envió la inscripción',
+	solicitarAutorizacion: 'Envió un enlace de firma',
+	firmarAutorizacion: 'Firmó la autorización',
+	declinarAutorizacion: 'No autorizó la participación',
+	resolverInscripcion: 'Resolvió la inscripción',
+	otorgarProrroga: 'Dio una prórroga',
+	solicitarAcceso: 'Pidió acceso',
+	resolverAcceso: 'Resolvió una solicitud de acceso',
 	primerAdministrador: 'Registró la primera administración'
 }
 
@@ -348,7 +371,7 @@ function Auditoria() {
 	return (
 		<>
 			<h1>Auditoría</h1>
-			<p>Últimos 100 cambios hechos por el equipo.</p>
+			<p>Últimos 100 cambios registrados.</p>
 			{filas.length === 0 ? (
 				<p>Todavía no hay cambios.</p>
 			) : (
@@ -365,13 +388,11 @@ function Auditoria() {
 							{filas.map((f) => (
 								<tr key={f.id}>
 									<td>
-										{f.en
-											?.toDate()
-											.toLocaleString('es-CL', {
-												timeZone: 'America/Santiago',
-												dateStyle: 'short',
-												timeStyle: 'short'
-											})}
+										{f.en?.toDate().toLocaleString('es-CL', {
+											timeZone: 'America/Santiago',
+											dateStyle: 'short',
+											timeStyle: 'short'
+										})}
 									</td>
 									<td>{f.actor.correo}</td>
 									<td>

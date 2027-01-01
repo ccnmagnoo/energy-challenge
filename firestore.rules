@@ -23,6 +23,13 @@ service cloud.firestore {
 			match /reservado/{documento} {
 				allow read: if equipo();
 			}
+			match /miembros/{uid} {
+				allow get: if verificada() && request.auth.uid == uid;
+			}
+			// Solo porcentajes por etapa; lo ven los colegios admitidos en la edición.
+			match /cumplimiento/{rbd} {
+				allow read: if equipo() || (verificada() && get(/databases/$(database)/documents/ediciones/$(anio)/miembros/$(request.auth.uid)).data.admitida == true);
+			}
 		}
 
 		match /usuarios/{uid} {
@@ -40,6 +47,30 @@ service cloud.firestore {
 			allow create, update: if verificada() && request.auth.uid == uid && perfilValido();
 		}
 
+		match /directorio/actual {
+			allow get: if verificada();
+		}
+
+		match /participaciones/{id} {
+			function miembro() {
+				return verificada()
+					&& request.auth.uid in get(/databases/$(database)/documents/participaciones/$(id)).data.miembros;
+			}
+			allow get: if equipo() || (verificada() && request.auth.uid in resource.data.miembros);
+			allow list: if equipo();
+
+			match /privado/{documento} {
+				allow get: if equipo() || miembro();
+			}
+			match /solicitudes/{uid} {
+				allow read: if equipo() || miembro();
+			}
+			// `servidor` queda denegado: guarda el código de firma vigente.
+		}
+		match /{ruta=**}/solicitudes/{uid} {
+			allow list: if equipo();
+		}
+
 		match /roles/{uid} {
 			allow read: if tieneRol(['administrador']);
 		}
@@ -47,6 +78,6 @@ service cloud.firestore {
 			allow read: if equipo();
 		}
 
-		// Todo lo demás queda denegado, incluidas las colecciones de entregas futuras.
+		// Todo lo demás queda denegado, incluidos `firmas`, `correos` e `historial`.
 	}
 }

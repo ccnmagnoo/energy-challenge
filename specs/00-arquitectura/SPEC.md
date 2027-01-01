@@ -48,10 +48,14 @@ tests/                dominio y reglas
 | `ediciones/*/bases` | Versiones publicadas de las bases | `v1`, `v2`… |
 | `ediciones/*/reservado` | Lista completa de premios y borrador de las bases; solo organización | `premios`, `bases` |
 | `roles` | Personas con rol asignado | uid |
-| `establecimientos` | RBD, nombre, comuna, dependencia, niveles | RBD |
+| `directorio` | Un solo documento con RBD, nombre y comuna de cada establecimiento | `actual` |
 | `usuarios` | Nombre, correo, teléfono, preferencias | uid |
 | `participaciones` | Edición, RBD, miembros, estados por etapa, prórrogas, mentor | `{año}_{rbd}` |
-| `participaciones/*/privado` | Autorización y datos de contacto de dirección | fijo |
+| `participaciones/*/privado` | Datos de la inscripción, autorización y contacto de dirección | `inscripcion`, `autorizacion` |
+| `participaciones/*/servidor` | Código de firma vigente; nadie lo lee desde el navegador | `firma` |
+| `participaciones/*/solicitudes` | Personas que piden acceso al colegio | uid |
+| `firmas` | Enlaces de firma; solo servidor | hash del código |
+| `correos` | Cola de envío; solo servidor | una clave por aviso, para no duplicar |
 | `participaciones/*/plan` | Plan vigente y versiones entregadas | `actual`, `v1`, `v2`… |
 | `participaciones/*/bitacora` | Registros de ejecución | automático |
 | `participaciones/*/suministros` | Medidores del colegio | automático |
@@ -61,7 +65,8 @@ tests/                dominio y reglas
 | `participaciones/*/observaciones` | Correcciones pedidas por la organización | automático |
 | `historial` | Datos públicos de ediciones pasadas | `{año}_{rbd}` |
 | `historial/*/privado` | Consumos, plan y cumplimiento de esa edición | fijo |
-| `cumplimiento` | Porcentajes por etapa, sin datos de energía | `{año}_{rbd}` |
+| `ediciones/*/cumplimiento` | Porcentajes por etapa, sin datos de energía | RBD |
+| `ediciones/*/miembros` | A qué colegio pertenece cada persona en esa edición | uid |
 | `capacitaciones` | Sesiones, material y asistencia | automático |
 | `anuncios`, `consultas`, `practicas` | Comunicación | automático |
 | `calculos` | Corridas del ranking, inmutables | automático |
@@ -80,16 +85,18 @@ Reglas del modelo:
 
 ## 4. Operaciones del servidor
 
-Los borradores se escriben directo en Firestore, protegidos por reglas. Todo lo demás pasa por funciones:
+Salvo el perfil propio, toda escritura pasa por funciones, incluidos los borradores:
 
 | Función | Quién | Efecto |
 | --- | --- | --- |
-| `crearParticipacion`, `enviarInscripcion` | Profesor guía | Revisa plazo, admisibilidad y unicidad |
+| `crearParticipacion`, `guardarInscripcion`, `descartarInscripcion`, `enviarInscripcion` | Profesor guía | Revisa plazo, admisibilidad y unicidad |
 | `invitarColaborador` | Profesor guía | Envía invitación por correo |
 | `solicitarAutorizacion`, `firmarAutorizacion` | Profesor guía; enlace de dirección | Emite y consume el enlace personal |
 | `entregarPlan` | Profesor guía | Congela una versión |
 | `enviarConsumos` | Profesor guía | Bloquea la edición y pide validación |
-| `resolverRevision` | Organización | Admite, valida, observa o rechaza con motivo |
+| `solicitarAcceso`, `resolverAcceso` | Docente; profesor guía u organización | Suma a otra persona al colegio |
+| `importarDirectorio` | Administrador | Carga el CSV de establecimientos |
+| `resolverInscripcion` | Organización | Admite, observa o rechaza con motivo |
 | `otorgarProrroga` | Organización | Cambia el plazo de una etapa para un colegio |
 | `calcularRanking` | Organización | Crea una corrida inmutable |
 | `publicarRanking` | Administrador | Copia una corrida a `publicaciones` |

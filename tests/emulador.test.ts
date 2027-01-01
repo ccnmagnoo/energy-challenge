@@ -1,7 +1,6 @@
 import {
 	assertFails,
 	assertSucceeds,
-	initializeTestEnvironment,
 	type RulesTestEnvironment
 } from '@firebase/rules-unit-testing'
 import {
@@ -15,48 +14,10 @@ import {
 	where
 } from 'firebase/firestore'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import { after, before, test } from 'node:test'
+import { db, entorno, getAuth, llamar, token } from './ayuda.ts'
 
-const PROYECTO = process.env.GCLOUD_PROJECT ?? 'demo-ec'
-const require = createRequire(new URL('../functions/package.json', import.meta.url))
-const { initializeApp } = require('firebase-admin/app')
-const { getAuth } = require('firebase-admin/auth')
-const { getFirestore } = require('firebase-admin/firestore')
-
-initializeApp({ projectId: PROYECTO })
-const db = getFirestore()
 let env: RulesTestEnvironment
-
-async function token(correo: string, rol?: string, emailVerified = true): Promise<string> {
-	const auth = getAuth()
-	const u = await auth
-		.getUserByEmail(correo)
-		.catch(() => auth.createUser({ email: correo, emailVerified }))
-	if (rol) await auth.setCustomUserClaims(u.uid, { rol })
-	const r = await fetch(
-		`http://${process.env.FIREBASE_AUTH_EMULATOR_HOST}/identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=x`,
-		{
-			method: 'POST',
-			headers: { 'content-type': 'application/json' },
-			body: JSON.stringify({ token: await auth.createCustomToken(u.uid), returnSecureToken: true })
-		}
-	)
-	return (await r.json()).idToken
-}
-
-async function llamar(nombre: string, data: unknown, idToken?: string) {
-	const r = await fetch(`http://127.0.0.1:5001/${PROYECTO}/southamerica-west1/${nombre}`, {
-		method: 'POST',
-		headers: {
-			'content-type': 'application/json',
-			...(idToken ? { authorization: `Bearer ${idToken}` } : {})
-		},
-		body: JSON.stringify({ data })
-	})
-	return r.json()
-}
 
 const contenido = async (anio: number) => {
 	const e = (await db.doc(`ediciones/${anio}`).get()).data()
@@ -75,12 +36,7 @@ const contenido = async (anio: number) => {
 const auditorias = async () => (await db.collection('auditoria').count().get()).data().count
 
 before(async () => {
-	const [host, port] = process.env.FIRESTORE_EMULATOR_HOST!.split(':')
-	env = await initializeTestEnvironment({
-		projectId: PROYECTO,
-		firestore: { host, port: Number(port), rules: readFileSync('firestore.rules', 'utf8') }
-	})
-	await env.clearFirestore()
+	env = await entorno()
 })
 after(() => env.cleanup())
 
@@ -233,7 +189,7 @@ test('reglas de Firestore', async () => {
 		await setDoc(doc(c.firestore(), 'ediciones/2040'), { estado: 'preparacion' })
 		await setDoc(doc(c.firestore(), 'ediciones/2040/bases/v1'), { version: 1 })
 		await setDoc(doc(c.firestore(), 'usuarios/otro'), { nombre: 'Otra persona' })
-		await setDoc(doc(c.firestore(), 'participaciones/x'), { a: 1 })
+		await setDoc(doc(c.firestore(), 'otra/x'), { a: 1 })
 	})
 
 	await assertSucceeds(getDoc(doc(publico, 'ediciones/2028')))
@@ -266,5 +222,5 @@ test('reglas de Firestore', async () => {
 	await assertSucceeds(getDocs(collection(org, 'auditoria')))
 	await assertFails(getDocs(collection(docente, 'auditoria')))
 	await assertFails(setDoc(doc(admin, 'auditoria/x'), { a: 1 }))
-	await assertFails(getDoc(doc(admin, 'participaciones/x')))
+	await assertFails(getDoc(doc(admin, 'otra/x')))
 })

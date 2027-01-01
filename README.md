@@ -53,5 +53,8 @@ Se hace una vez. Los datos van en un proyecto nuevo, separado de `myappt51`, que
    ```
 
 8. Publica el sitio: `npm run build && npm run deploy`.
+9. Para que salgan los correos de firma, resultados y recordatorios, instala la extensión [Trigger Email](https://extensions.dev/extensions/firebase/firestore-send-email) con la colección `correos` y los datos SMTP de tu proveedor. Sin ella los avisos quedan en cola y no se envían. En Firestore, activa además una política TTL para `correos` con el campo `borrarEn`.
+10. Si el sitio usa otra dirección, define `SITIO_URL` en `functions/.env`: de ahí salen los enlaces de los correos.
+11. En `/admin/` > Directorio, carga el CSV de establecimientos del Mineduc.
 
 Antes de abrir la inscripción también corresponde activar App Check (`PUBLIC_RECAPTCHA_SITE_KEY` en `.env` y `EXIGIR_APP_CHECK=true` en `functions/.env`) y el segundo factor para las cuentas del equipo.

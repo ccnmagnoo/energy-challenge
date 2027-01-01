@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Astro 5 site (Spanish, `es-CL`) for the #EnergyChallenge school energy-saving contest. The public pages are static. `/app/`, `/admin/` and `/rules/` are static shells with React islands backed by Firebase. The product spec is `SPEC.md` plus `specs/*/SPEC.md`; read the relevant one before changing behavior.
+Astro 5 site (Spanish, `es-CL`) for the #EnergyChallenge school energy-saving contest. The public pages are static. `/app/`, `/admin/`, `/firma/` and `/rules/` are static shells with React islands backed by Firebase. The product spec is `SPEC.md` plus `specs/*/SPEC.md`; read the relevant one before changing behavior.
 
 ## Commands
 
@@ -15,12 +15,15 @@ Astro 5 site (Spanish, `es-CL`) for the #EnergyChallenge school energy-saving co
 
 Use npm: `node_modules` was installed with npm and `package-lock.json` is the current lockfile. `bun.lock` is a stale duplicate — don't update it.
 
-## App zones (`/app/`, `/admin/`, `/rules/`)
+## App zones (`/app/`, `/admin/`, `/firma/`, `/rules/`)
 
 - `shared/dominio/` holds types and rules with no Firebase imports; it runs in the browser for feedback and in `functions/` for the real decision. Put contest rules there, with tests.
-- All writes except `usuarios/{uid}` go through callables in `functions/src/index.ts`. They check the role from the account (not the token), run in a transaction and write to `auditoria`. Firestore rules deny everything not listed.
+- All writes except `usuarios/{uid}` go through callables in `functions/src/` (`index.ts` for editions, rules and roles; `inscripcion.ts` for registration). They check the role from the account (not the token), run in a transaction and write to `auditoria`. Firestore rules deny everything not listed.
 - `ediciones/{anio}` is public once active. Draft and surprise prizes live only in `ediciones/{anio}/reservado/premios`; never copy their content to the public document.
 - Firestore cannot hide fields: keep energy figures out of any document that mentors or other schools can read (spec GEN-9, DAT-7).
+- Emails are documents in `correos`, written with `encolar()` under a deterministic id so retries never send twice. The Trigger Email extension delivers them.
+- Signature links are `/firma/#code`; only the SHA-256 of the code names the `firmas` document. Never log the code.
+- `historial` is empty until the owner confirms past results. Do not load it from `records.json` or `ranking.toml`.
 - Two Firebase configs on purpose: `firebase.json` (hosting, project `myappt51`) and `firebase.datos.json` (functions, rules, emulators, alias `datos`). Never deploy rules to `myappt51`; it is shared with other apps.
 - Imports inside `shared/`, `functions/src/` and `src/features/` need explicit `.ts`/`.tsx` extensions, because Node runs the tests directly.
 - Styles for these zones are in `src/styles/app.css`, through `LayoutApp.astro`.
