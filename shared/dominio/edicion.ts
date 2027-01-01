@@ -2,6 +2,11 @@ import { aLocal, desdeLocal, feriadosFijos } from './fechas.ts'
 
 export const ROLES = ['administrador', 'organizacion', 'mentor'] as const
 export type Rol = (typeof ROLES)[number]
+export const NOMBRE_ROL: Record<Rol, string> = {
+	administrador: 'Administrador',
+	organizacion: 'Organización',
+	mentor: 'Mentor'
+}
 
 export const ESTADOS = ['preparacion', 'activa', 'cerrada', 'revocada'] as const
 export type EstadoEdicion = (typeof ESTADOS)[number]

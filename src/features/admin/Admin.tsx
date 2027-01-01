@@ -1,7 +1,12 @@
 import type { User } from 'firebase/auth'
 import { collection, limit, onSnapshot, orderBy, query, type Timestamp } from 'firebase/firestore'
 import { useEffect, useState, type FormEvent } from 'react'
-import type { EdicionPublica, EstadoEdicion, Rol } from '../../../shared/dominio/edicion.ts'
+import {
+	NOMBRE_ROL,
+	type EdicionPublica,
+	type EstadoEdicion,
+	type Rol
+} from '../../../shared/dominio/edicion.ts'
 import { configurado, firebase, llamar } from '../firebase.ts'
 import Marco from '../Marco.tsx'
 import Entrar from '../sesion/Entrar.tsx'
@@ -17,11 +22,6 @@ export const NOMBRE_ESTADO: Record<EstadoEdicion, string> = {
 	activa: 'Activa',
 	cerrada: 'Cerrada',
 	revocada: 'Revocada'
-}
-const NOMBRE_ROL: Record<Rol, string> = {
-	administrador: 'Administrador',
-	organizacion: 'Organización',
-	mentor: 'Mentor'
 }
 
 function useHash() {

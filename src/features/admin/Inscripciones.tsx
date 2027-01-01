@@ -60,7 +60,7 @@ export default function Inscripciones({ id }: { id?: string }) {
 			<>
 				<h1>Inscripciones</h1>
 				<p>
-					No hay una edición activa. Actívala en <a href="#ediciones">Ediciones</a> para recibir
+					No hay una edición activa. Créala o actívala en <a href="#ediciones">Ediciones</a> para recibir
 					inscripciones.
 				</p>
 			</>

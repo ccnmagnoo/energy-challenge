@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { NOMBRE_ROL } from '../../shared/dominio/edicion.ts'
 import { salir, type Sesion } from './sesion/useSesion.ts'
 
 export default function Marco({
@@ -22,6 +23,7 @@ export default function Marco({
 				{sesion && (
 					<div className="cuenta">
 						<span className="correo">{sesion.usuario.email}</span>
+						{sesion.rol && <span className="rol">{NOMBRE_ROL[sesion.rol]}</span>}
 						{esEquipo && (
 							<a href={enAdmin ? '/app/' : '/admin/'}>
 								{enAdmin ? 'Vista del colegio' : 'Administración'}

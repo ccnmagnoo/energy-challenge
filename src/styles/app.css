@@ -622,3 +622,12 @@ form h3 {
 .respuestas p {
 	margin: 0.5rem 0 0;
 }
+
+.rol {
+	padding: 0.15rem 0.6rem;
+	border-radius: 999px;
+	background: #fff;
+	color: var(--tinta);
+	font-size: 0.8rem;
+	font-weight: 600;
+}
