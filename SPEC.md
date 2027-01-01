@@ -13,7 +13,7 @@ Hoy ese recorrido ocurre en formularios externos (`tinyurl.com/ec-inscripcion`, 
 1. Un profesor guía completa el concurso entero sin usar un formulario externo ni pedir un enlace por correo.
 2. Cada colegio sabe en todo momento en qué etapa está, qué le falta y cuándo vence.
 3. El ranking sale de boletas validadas y cualquier persona de la organización puede reconstruir cada porcentaje.
-4. Abrir una nueva edición no requiere modificar código.
+4. Abrir una nueva edición, o actualizar sus bases, plazos y premios, no requiere modificar código.
 
 ### Escala
 
@@ -126,7 +126,7 @@ Prioridad del siguiente paso: primero las observaciones abiertas, luego la etapa
 | --- | --- |
 | `/`, `/fullcolor` | Se mantienen. El botón principal cambia según la etapa: inscribirse, entrar o ver resultados |
 | `/plan` | Se mantiene como guía pública y se enlaza desde el editor del plan |
-| `/rules/2026` | Se conserva como archivo. Desde 2027, `/rules/{año}` toma plazos y premios de la edición |
+| `/rules/2026` | Se conserva como archivo. Desde 2027, `/rules/{año}` muestra las bases que la organización edita en la app |
 | `/ranking` | Lee el resultado publicado. `ranking.toml` queda solo como fuente de migración |
 | `/records` | Lee el histórico migrado. `records.json` queda solo como fuente de migración |
 | `/app/*` | Nueva zona con sesión para colegios y mentores |
@@ -156,8 +156,7 @@ La construcción puede avanzar con el valor propuesto. Las marcadas con ⚖️ c
 
 | # | Pregunta | Valor propuesto |
 | --- | --- | --- |
-| D1 ⚖️ | ¿Se premian 4.º y 5.º lugar? | Configurable por edición, desactivado al crearla |
-| D2 ⚖️ | Las bases prorratean solo la boleta **base** de más de 31 días. ¿Y la evaluada? | Cumplir las bases actuales; recomendar prorratear ambas en 2027 |
+| D2 ⚖️ | ¿Se calcula también por promedio diario la boleta **evaluada** cuando no cubre justo el periodo? | No, igual que en las bases 2026. Es una opción de cada edición |
 | D3 ⚖️ | ¿Cómo se trata un colegio con varios medidores? | Declararlos todos y sumar sus kWh |
 | D4 ⚖️ | ¿Cómo se trata un colegio con paneles solares u obras grandes entre ambos periodos? | Declaración obligatoria y revisión caso a caso |
 | D5 ⚖️ | ¿La capacitación es requisito para competir? | No, igual que en las bases 2026 |
@@ -167,6 +166,14 @@ La construcción puede avanzar con el valor propuesto. Las marcadas con ⚖️ c
 | D9 | ¿Se usa un proyecto Firebase propio, separado de `myappt51`? | Sí, para datos; el hosting actual no cambia |
 | D10 | ¿Qué servicio y remitente envían los correos? | Dominio institucional, por definir con informática |
 | D11 | ¿Cuánto tiempo se guardan boletas y datos de contacto? | 24 meses tras la premiación, por validar con jurídica |
+
+### Decisiones tomadas
+
+| Tema | Decisión |
+| --- | --- |
+| Bases | Son dinámicas: cada edición tiene las suyas y se pueden actualizar año a año ([07](specs/07-administracion/SPEC.md#3-bases-dinámicas)) |
+| Línea base | Si la boleta cubre más de un periodo, se usa una **línea base calculada** por promedio diario, y se informa así al postulante ([05](specs/05-consumos-y-ahorro/SPEC.md#4-línea-base-calculada)) |
+| Premios | 1.er lugar fijo; 2.º y 3.º opcionales antes de la inscripción; 4.º y 5.º se pueden sumar durante el concurso, también como sorpresa o por confirmar ([06](specs/06-ranking-y-premios/SPEC.md#3-premios)) |
 
 ## 11. Inconsistencias detectadas en las fuentes
 
@@ -184,7 +191,8 @@ Conviene resolverlas antes de migrar o de publicar bases nuevas.
 - **Edición**: una versión anual del concurso (#ec27).
 - **RBD**: rol de base de datos, identificador oficial de cada establecimiento en Chile.
 - **Participación**: un establecimiento dentro de una edición.
-- **Energía base**: kWh del periodo de referencia.
+- **Energía base**: kWh del periodo de referencia. También, línea base.
+- **Línea base calculada**: energía base estimada a partir del consumo promedio diario de una boleta que cubre más días que el periodo del concurso.
 - **Energía evaluada**: kWh del periodo de competencia.
 - **Periodo de lectura**: días entre dos lecturas del medidor. No es la fecha de facturación.
 - **Suministro**: un medidor o número de cliente del colegio.

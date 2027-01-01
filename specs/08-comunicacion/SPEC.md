@@ -37,6 +37,8 @@ La organización publica un anuncio con título, texto, adjuntos y destinatarios
 | Firma realizada o declinada | Profesor guía | Correo y app |
 | Plazo a 7 días, 2 días y 6 horas, solo si falta la entrega | Profesor guía | Correo y app |
 | Cambio de plazo o de bases | Colegios afectados | Correo y app |
+| Premio nuevo, confirmado o retirado | Todos los colegios | App; correo si la organización lo elige |
+| Cambio en la línea base tras la revisión | Profesor guía | Correo y app |
 | Comentario en el plan | Profesor guía y colaboradores | App |
 | Entrega recibida: plan o boletas | Profesor guía | Correo con comprobante |
 | Consumos validados u observados | Profesor guía | Correo y app |

@@ -24,11 +24,11 @@ Con al menos dos lecturas separadas por 5 días o más:
 
 ```text
 consumo diario      = (última lectura − primera lectura) / días entre ambas
-proyección          = consumo diario × días del periodo evaluado
+proyección          = consumo diario × días del periodo del concurso
 ahorro estimado [%] = (base − proyección) / base × 100
 ```
 
-Con varios suministros, solo se muestra el ahorro total si todos tienen lecturas suficientes. La cifra lleva siempre la etiqueta "estimación no oficial" y es privada del colegio, su mentor y la organización.
+La base es la misma de [05](../05-consumos-y-ahorro/SPEC.md#4-línea-base-calculada), con su etiqueta si es calculada. Con varios suministros, solo se muestra el ahorro total si todos tienen lecturas suficientes. La cifra lleva siempre la etiqueta "estimación no oficial" y es privada del colegio, su mentor y la organización.
 
 ## 4. Requisitos
 

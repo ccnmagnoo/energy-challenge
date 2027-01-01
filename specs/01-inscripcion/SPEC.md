@@ -41,6 +41,8 @@ Si el colegio ya tiene una participación en la edición, el docente no crea otr
 | INS-4 | Está dentro del plazo o tiene prórroga | Bloquea |
 | INS-5 | Participó antes e implementó un plan | Informa los años de energía base posibles según [05](../05-consumos-y-ahorro/SPEC.md#3-año-base-admisible) |
 
+Antes de aceptar las bases, el formulario explica que, si la boleta base reúne dos o tres meses, se usará una **línea base calculada**, con un ejemplo breve.
+
 Un docente que considera equivocado un bloqueo puede escribir a la organización desde la misma pantalla, con el caso ya identificado.
 
 ## 5. Autorización de dirección

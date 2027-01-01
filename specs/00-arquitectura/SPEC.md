@@ -42,7 +42,8 @@ tests/                dominio y reglas
 
 | Colección | Contenido | Identificador |
 | --- | --- | --- |
-| `ediciones` | Año, estado, hitos, premios, parámetros de cálculo, versión de bases | año |
+| `ediciones` | Año, estado, hitos, premios, parámetros de cálculo | año |
+| `ediciones/*/bases` | Versiones de las bases de esa edición | `v1`, `v2`… |
 | `establecimientos` | RBD, nombre, comuna, dependencia, niveles | RBD |
 | `usuarios` | Nombre, correo, teléfono, preferencias | uid |
 | `participaciones` | Edición, RBD, miembros, estados por etapa, prórrogas, mentor | `{año}_{rbd}` |
@@ -64,8 +65,9 @@ Reglas del modelo:
 - **DAT-1** El identificador `{año}_{rbd}` impide dos participaciones del mismo colegio en una edición.
 - **DAT-2** Los instantes se guardan como `Timestamp` UTC. Las fechas de lectura de boletas son fechas civiles `AAAA-MM-DD`, sin hora, para que el cambio de horario de septiembre no altere el conteo de días.
 - **DAT-3** Los kWh se guardan como enteros.
-- **DAT-4** El ahorro no se guarda en la participación. Vive en `calculos`, con las entradas usadas.
+- **DAT-4** El ahorro no se guarda en la participación. Vive en `calculos`, con las entradas usadas y el tipo de línea base (`directa` o `calculada`).
 - **DAT-5** `publicaciones` contiene solo datos públicos: puesto, nombre, comuna, ahorro y premio.
+- **DAT-6** `ediciones` es de lectura pública. Los premios en `borrador` y el contenido de los premios `sorpresa` se guardan aparte, en `ediciones/*/reservado`, visible solo para la organización.
 
 ## 4. Operaciones del servidor
 
@@ -82,6 +84,7 @@ Los borradores se escriben directo en Firestore, protegidos por reglas. Todo lo 
 | `otorgarProrroga` | Organización | Cambia el plazo de una etapa para un colegio |
 | `calcularRanking` | Organización | Crea una corrida inmutable |
 | `publicarRanking` | Administrador | Copia una corrida a `publicaciones` |
+| `publicarBases` | Administrador | Congela una versión y avisa a los colegios |
 | `asignarRol` | Administrador | Cambia permisos |
 
 Toda función valida sesión, rol, pertenencia, plazo y estado previo; aplica el cambio en una transacción; escribe auditoría; y puede repetirse sin duplicar efectos.
