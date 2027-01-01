@@ -29,7 +29,7 @@ Use npm: `node_modules` was installed with npm and `package-lock.json` is the cu
 - `historial` is empty until the owner confirms past results. Do not load it from `records.json` or `ranking.toml`.
 - `firebase.json` covers the whole project `energychallenge-app`. `firebase.redireccion.json` is only the redirect from the old address. Never deploy anything else to `myappt51`; it is shared with other apps.
 - Imports inside `shared/`, `functions/src/` and `src/features/` need explicit `.ts`/`.tsx` extensions, because Node runs the tests directly.
-- Styles for these zones are in `src/styles/app.css`, through `LayoutApp.astro`. Follow `specs/10-diseno/SPEC.md`: dark space and neon, one fixed color per contest stage (`--t-*`), headers through `Portada`/`Titulo`. App images are the small WebP files in `src/assets/app/`, derived from `kitties/` and `galactic2.png`.
+- Styles for these zones are in `src/styles/app.css`, through `LayoutApp.astro`. `specs/10-diseno/SPEC.md` is the design reference for the whole app, including the public pages not yet migrated (its section 7 tracks the status; update it when you migrate one): dark space and neon, one fixed color per contest stage (`--t-*`), headers through `Portada`/`Titulo`. App images are the small WebP files in `src/assets/app/`, derived from `kitties/` and `galactic2.png`.
 
 ## Routing and page structure
 

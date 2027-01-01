@@ -37,7 +37,7 @@ El historial registra entre 7 y 10 colegios por edición (2022 a 2025) y el rank
 | [07 Administración](specs/07-administracion/SPEC.md) | Ediciones, plazos, revisión, histórico |
 | [08 Comunicación](specs/08-comunicacion/SPEC.md) | Anuncios, consultas, avisos, coordinación entre colegios |
 | [09 Cumplimiento e historial](specs/09-cumplimiento-e-historial/SPEC.md) | Comparación de avance entre colegios, participaciones anteriores |
-| [10 Diseño visual](specs/10-diseno/SPEC.md) | Colores, tipografía, componentes y reglas visuales de la app |
+| [10 Diseño visual](specs/10-diseno/SPEC.md) | Referencia visual de toda la app: concepto, colores, componentes y estado por sección |
 
 Este documento manda sobre los demás en roles, etapas y glosario. El documento 05 manda en todo cálculo.
 
@@ -129,6 +129,7 @@ Prioridad del siguiente paso: primero las observaciones abiertas, luego la etapa
 | GEN-7 | Un error nunca borra lo escrito. El mensaje dice qué pasó y qué hacer. |
 | GEN-8 | Las zonas de trabajo no reproducen audio ni video de fondo. La identidad visual (logo, gatitos, color) se mantiene. |
 | GEN-9 | Los datos de energía de un colegio (consumos, línea base, lecturas, boletas, proyección y ahorro sin publicar) los ven solo ese colegio y la organización, que los necesita para validar. Hacia los demás solo sale el porcentaje de ahorro del ranking publicado. |
+| GEN-10 | Toda la app, incluidas las páginas públicas y las etapas por construir, sigue el diseño de [10](specs/10-diseno/SPEC.md): espacio, neón y un color por etapa. |
 
 ## 7. Qué pasa con la web actual
 
