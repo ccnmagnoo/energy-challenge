@@ -29,7 +29,7 @@ El sitio y los datos viven en un solo proyecto de Firebase, `energychallenge-app
 2. Activa el plan Blaze y configura una alerta de presupuesto.
 3. En **Firestore**, crea la base de datos en `southamerica-west1` (Santiago). La ubicación no se puede cambiar después.
 4. En **Storage**, crea el depósito predeterminado. En esta entrega queda cerrado para todos.
-5. En **Authentication**, activa Google y **Vínculo del correo electrónico (acceso sin contraseña)**. No uses el acceso con contraseña: las cuentas se crean por correo y el enlace es lo que prueba de quién son. En *Dominios autorizados*, confirma que esté `energychallenge-app.web.app`.
+5. En **Authentication**, pulsa *Comenzar* y activa Google. Luego abre *Correo electrónico/contraseña* y activa las dos opciones: la consola exige la primera para habilitar **Vínculo del correo electrónico (acceso sin contraseña)**, que es la que usa la app. Una cuenta creada con contraseña no sirve mientras no demuestre que el correo es suyo. En *Dominios autorizados*, confirma que esté `energychallenge-app.web.app`.
 6. Registra una app web y copia sus datos a un archivo `.env`, según `.env.example`. En otro archivo, `functions/.env`, escribe `ADMIN_INICIAL=<correo>` con la primera cuenta de administración.
 7. Publica todo (sitio, funciones y reglas):
 
