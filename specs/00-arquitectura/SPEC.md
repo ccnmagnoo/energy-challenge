@@ -52,8 +52,12 @@ tests/                dominio y reglas
 | `participaciones/*/bitacora` | Registros de ejecución | automático |
 | `participaciones/*/suministros` | Medidores del colegio | automático |
 | `participaciones/*/boletas` | Una boleta por suministro y periodo | automático |
+| `participaciones/*/lecturas` | Lecturas del medidor | automático |
+| `participaciones/*/energia` | Potencias y estimaciones del plan, línea base, proyección y detalle del cálculo | fijo |
 | `participaciones/*/observaciones` | Correcciones pedidas por la organización | automático |
-| `historial` | Participación de ediciones pasadas | `{año}_{rbd}` |
+| `historial` | Datos públicos de ediciones pasadas | `{año}_{rbd}` |
+| `historial/*/privado` | Consumos, plan y cumplimiento de esa edición | fijo |
+| `cumplimiento` | Porcentajes por etapa, sin datos de energía | `{año}_{rbd}` |
 | `capacitaciones` | Sesiones, material y asistencia | automático |
 | `anuncios`, `consultas`, `practicas` | Comunicación | automático |
 | `calculos` | Corridas del ranking, inmutables | automático |
@@ -66,8 +70,9 @@ Reglas del modelo:
 - **DAT-2** Los instantes se guardan como `Timestamp` UTC. Las fechas de lectura de boletas son fechas civiles `AAAA-MM-DD`, sin hora, para que el cambio de horario de septiembre no altere el conteo de días.
 - **DAT-3** Los kWh se guardan como enteros.
 - **DAT-4** El ahorro no se guarda en la participación. Vive en `calculos`, con las entradas usadas y el tipo de línea base (`directa` o `calculada`).
-- **DAT-5** `publicaciones` contiene solo datos públicos: puesto, nombre, comuna, ahorro y premio.
+- **DAT-5** `publicaciones` contiene solo datos públicos: puesto, nombre, comuna, porcentaje de ahorro y premio. Nunca kWh, ni siquiera ocultos en la respuesta.
 - **DAT-6** `ediciones` es de lectura pública. Los premios en `borrador` y el contenido de los premios `sorpresa` se guardan aparte, en `ediciones/*/reservado`, visible solo para la organización.
+- **DAT-7** Firestore entrega documentos completos, sin ocultar campos. Por eso toda cifra de energía se guarda en documentos propios y no junto a datos que leen mentores u otros colegios.
 
 ## 4. Operaciones del servidor
 
@@ -96,8 +101,11 @@ Toda función valida sesión, rol, pertenencia, plazo y estado previo; aplica el
 | Edición, publicaciones, anuncios públicos | Leer | Leer | Leer | Leer | Escribir |
 | Inscripción | No | Leer y editar borrador | No | Leer nombre y comuna | Leer y resolver |
 | Autorización | No | Ver estado | No | No | Leer |
-| Plan y bitácora | No | Leer y editar | No | Leer y comentar | Leer y comentar |
+| Plan y bitácora, sin cifras de energía | No | Leer y editar | No | Leer y comentar | Leer y comentar |
 | Boletas | No | Leer y editar borrador | No | No | Leer y validar |
+| Lecturas, línea base, proyección y cálculo | No | Leer; registrar lecturas | No | No | Leer |
+| Cumplimiento de etapas | No | Leer | Leer | Leer | Leer |
+| Historial privado | No | Leer | No | No | Leer |
 | Prácticas compartidas | No | Leer y publicar | Leer | Leer | Moderar |
 | Auditoría | No | No | No | No | Leer |
 

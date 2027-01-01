@@ -26,7 +26,7 @@ La organización publica un anuncio con título, texto, adjuntos y destinatarios
 
 - **COM-6** El contenido se publica de inmediato, se puede denunciar y la organización puede ocultarlo con motivo.
 - **COM-7** No hay chat en tiempo real ni mensajes de estudiantes en la primera versión.
-- **COM-8** El muro nunca muestra consumos, ahorros ni puestos.
+- **COM-8** El muro nunca muestra consumos, ahorros ni puestos. Al compartir o copiar una medida se omiten sus cifras de energía, y el formulario pide no escribirlas en el texto.
 
 ## 5. Avisos automáticos
 

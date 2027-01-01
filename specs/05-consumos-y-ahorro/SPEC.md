@@ -68,7 +68,7 @@ línea base       = promedio diario × días del periodo del concurso
 - **LBC-1** Al ingresar las fechas, el formulario detecta el caso y muestra la etiqueta **"Línea base calculada"** junto al desarrollo completo: kWh totales, días, promedio diario y resultado.
 - **LBC-2** El texto aclara que es una estimación basada en el promedio, y no el consumo medido de ese mes: "Tu boleta reúne 60 días. Calculamos tu línea base con el consumo promedio diario: 3.720 kWh ÷ 60 días × 31 días = 1.922 kWh".
 - **LBC-3** Para enviar, el profesor guía confirma que leyó y entiende que su línea base es calculada. Se guardan la fecha y los valores mostrados.
-- **LBC-4** La etiqueta acompaña al valor en el panel, el comprobante, la revisión, el detalle del cálculo y el acta. Nunca aparece solo el número.
+- **LBC-4** La etiqueta acompaña al valor en el panel, el comprobante, la revisión, el detalle del cálculo y el acta interna. Nunca aparece solo el número.
 - **LBC-5** Si la organización corrige días o kWh y cambia la línea base, o su tipo, el colegio recibe un aviso con el valor anterior y el nuevo.
 - **LBC-6** Si el colegio tiene boletas mensuales del periodo, puede subir esa boleta en vez de la que reúne varios meses. El formulario lo sugiere.
 - **LBC-7** Con varios suministros, cada uno tiene su tipo. Si al menos uno es calculado, el total se etiqueta como calculado.
@@ -122,6 +122,7 @@ Pantalla de revisión: boleta a la izquierda y datos a la derecha. La persona co
 - **CON-7** La organización fija un plazo para responder observaciones, que puede ser posterior al cierre.
 - **CON-8** El colegio ve su cálculo paso a paso cuando queda validado, marcado como provisorio hasta la publicación.
 - **CON-9** Cambiar un valor ya validado exige motivo y deja obsoleta toda corrida de ranking previa no publicada.
+- **CON-10** Consumos, línea base y cálculo son visibles para el propio establecimiento y la organización. Otros colegios, mentores y público nunca los reciben.
 
 ## 8. Criterios de aceptación
 

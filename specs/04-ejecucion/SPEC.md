@@ -8,7 +8,7 @@ Mantener activo al equipo durante la competencia y mostrar si va por buen camino
 
 ## 2. Alcance
 
-**Tablero de medidas.** Cada medida del plan aparece como `por iniciar`, `en marcha`, `con problemas` o `terminada`, con responsable y última actividad.
+**Tablero de medidas.** Cada medida del plan aparece como `por iniciar`, `en marcha`, `con problemas` o `terminada`, con responsable y última actividad. El colegio declara su avance de 0 a 100 %, de 10 en 10, que alimenta el [cumplimiento](../09-cumplimiento-e-historial/SPEC.md).
 
 **Bitácora.** Registro breve, pensado para un minuto desde el teléfono: fecha, medida, qué se hizo, resultado y foto opcional sin personas.
 
@@ -28,7 +28,7 @@ proyección          = consumo diario × días del periodo del concurso
 ahorro estimado [%] = (base − proyección) / base × 100
 ```
 
-La base es la misma de [05](../05-consumos-y-ahorro/SPEC.md#4-línea-base-calculada), con su etiqueta si es calculada. Con varios suministros, solo se muestra el ahorro total si todos tienen lecturas suficientes. La cifra lleva siempre la etiqueta "estimación no oficial" y es privada del colegio, su mentor y la organización.
+La base es la misma de [05](../05-consumos-y-ahorro/SPEC.md#4-línea-base-calculada), con su etiqueta si es calculada. Con varios suministros, solo se muestra el ahorro total si todos tienen lecturas suficientes. La cifra lleva siempre la etiqueta "estimación no oficial" y es visible solo para el propio colegio y la organización; tampoco la ve el mentor.
 
 ## 4. Requisitos
 
@@ -41,6 +41,7 @@ La base es la misma de [05](../05-consumos-y-ahorro/SPEC.md#4-línea-base-calcul
 | EJE-5 | Si un colegio pasa 10 días sin actividad, recibe un solo recordatorio y su mentor lo ve en la lista. |
 | EJE-6 | El colegio puede convertir un registro en una práctica compartida de [08](../08-comunicacion/SPEC.md), tras confirmar una vista previa. |
 | EJE-7 | La falta de bitácora no descalifica. |
+| EJE-8 | Las lecturas del medidor no aparecen en la bitácora ni en lo que ve el mentor. |
 
 ## 5. Criterios de aceptación
 

@@ -15,6 +15,10 @@ Hoy ese recorrido ocurre en formularios externos (`tinyurl.com/ec-inscripcion`, 
 3. El ranking sale de boletas validadas y cualquier persona de la organización puede reconstruir cada porcentaje.
 4. Abrir una nueva edición, o actualizar sus bases, plazos y premios, no requiere modificar código.
 
+### Periodicidad
+
+El concurso se realiza una vez al año, en el segundo semestre, según los auspiciadores y los requerimientos de la autoridad. La app debe seguir siendo útil entre ediciones (promoción, información educativa, ranking e historial) y admitir que un año se postergue o no se realice.
+
 ### Escala
 
 El historial registra entre 7 y 10 colegios por edición (2022 a 2025) y el ranking 2026 publica 9. Se diseña para 100 colegios inscritos. Por eso la validación de boletas es humana y no se construyen lectura automática de boletas (OCR), colas ni microservicios.
@@ -32,6 +36,7 @@ El historial registra entre 7 y 10 colegios por edición (2022 a 2025) y el rank
 | [06 Ranking y premios](specs/06-ranking-y-premios/SPEC.md) | Orden, desempate, 1.º a 5.º lugar, bono territorial, publicación |
 | [07 Administración](specs/07-administracion/SPEC.md) | Ediciones, plazos, revisión, histórico |
 | [08 Comunicación](specs/08-comunicacion/SPEC.md) | Anuncios, consultas, avisos, coordinación entre colegios |
+| [09 Cumplimiento e historial](specs/09-cumplimiento-e-historial/SPEC.md) | Comparación de avance entre colegios, participaciones anteriores |
 
 Este documento manda sobre los demás en roles, etapas y glosario. El documento 05 manda en todo cálculo.
 
@@ -39,11 +44,11 @@ Este documento manda sobre los demás en roles, etapas y glosario. El documento 
 
 | Rol | Quién es | Qué puede hacer |
 | --- | --- | --- |
-| Visitante | Público general | Ver promoción, bases, consultas publicadas, ranking e histórico |
+| Visitante | Público general | Ver promoción, bases, información educativa, consultas publicadas, ranking e histórico |
 | Profesor guía | Docente responsable del colegio | Gestionar toda la participación de su colegio |
 | Colaborador | Otro adulto del colegio, invitado por el profesor guía | Editar plan y bitácora; no envía etapas ni boletas |
 | Director(a) | Dirección del establecimiento | Firmar la autorización con un enlace personal, sin crear cuenta |
-| Mentor | Apoyo de auspiciadores u organización | Ver los colegios asignados y comentar su plan y bitácora; no ve boletas ni documentos |
+| Mentor | Apoyo de auspiciadores u organización | Ver los colegios asignados y comentar su plan y bitácora; no ve datos de energía, boletas ni documentos |
 | Organización | Equipo de la Seremi de Energía | Revisar, validar, comunicar, proponer ranking |
 | Administrador | Responsable del concurso | Lo anterior, más configurar ediciones, asignar roles y publicar resultados |
 
@@ -104,6 +109,9 @@ Es la pantalla de inicio del profesor guía y el centro de la app.
 - **Línea de etapas**: las seis etapas con su estado: pendiente, en curso, en revisión, requiere corrección, lista o vencida.
 - **Observaciones abiertas** de la organización, con enlace al campo que hay que corregir.
 - **Anuncios** recientes y próxima capacitación.
+- **Cumplimiento** propio y comparación con los demás colegios ([09](specs/09-cumplimiento-e-historial/SPEC.md)).
+- **Mi energía**: línea base, consumo y ahorro, visibles solo para el establecimiento.
+- **Historial** de participaciones anteriores.
 
 Prioridad del siguiente paso: primero las observaciones abiertas, luego la etapa pendiente con el plazo más cercano, luego lo opcional.
 
@@ -119,6 +127,7 @@ Prioridad del siguiente paso: primero las observaciones abiertas, luego la etapa
 | GEN-6 | Cada cambio de estado registra quién, cuándo, antes y después. |
 | GEN-7 | Un error nunca borra lo escrito. El mensaje dice qué pasó y qué hacer. |
 | GEN-8 | Las zonas de trabajo no reproducen audio ni video de fondo. La identidad visual (logo, gatitos, color) se mantiene. |
+| GEN-9 | Los datos de energía de un colegio (consumos, línea base, lecturas, boletas, proyección y ahorro sin publicar) los ven solo ese colegio y la organización, que los necesita para validar. Hacia los demás solo sale el porcentaje de ahorro del ranking publicado. |
 
 ## 7. Qué pasa con la web actual
 
@@ -139,7 +148,7 @@ Cada entrega debe estar en producción antes del hito que la usa.
 | Entrega | Contenido | Necesaria antes de |
 | --- | --- | --- |
 | E1 Base | Proyecto de datos, sesión, roles, edición, migración del histórico | E2 |
-| E2 Inscripción | 01, panel del colegio, revisión, correos y consultas de 08 | `lanzamiento` |
+| E2 Inscripción | 01, panel del colegio, historial y cumplimiento de 09, revisión, correos y consultas de 08 | `lanzamiento` |
 | E3 Preparación | 02, 03, anuncios de 08 | `cierreInscripcion` |
 | E4 Ejecución | 04, mentores, muro de buenas prácticas | `inicioCompetencia` |
 | E5 Resultados | 05, 06 | `finCompetencia` |
@@ -174,6 +183,8 @@ La construcción puede avanzar con el valor propuesto. Las marcadas con ⚖️ c
 | Bases | Son dinámicas: cada edición tiene las suyas y se pueden actualizar año a año ([07](specs/07-administracion/SPEC.md#3-bases-dinámicas)) |
 | Línea base | Si la boleta cubre más de un periodo, se usa una **línea base calculada** por promedio diario, y se informa así al postulante ([05](specs/05-consumos-y-ahorro/SPEC.md#4-línea-base-calculada)) |
 | Premios | 1.er lugar fijo; 2.º y 3.º opcionales antes de la inscripción; 4.º y 5.º se pueden sumar durante el concurso, también como sorpresa o por confirmar ([06](specs/06-ranking-y-premios/SPEC.md#3-premios)) |
+| Privacidad de la energía | El ranking muestra solo porcentaje de ahorro. Los consumos son visibles para el propio establecimiento, nunca para los demás (GEN-9) |
+| Comparación | Los colegios comparan su porcentaje de cumplimiento de etapas, no su energía ([09](specs/09-cumplimiento-e-historial/SPEC.md)) |
 
 ## 11. Inconsistencias detectadas en las fuentes
 
@@ -194,5 +205,6 @@ Conviene resolverlas antes de migrar o de publicar bases nuevas.
 - **Energía base**: kWh del periodo de referencia. También, línea base.
 - **Línea base calculada**: energía base estimada a partir del consumo promedio diario de una boleta que cubre más días que el periodo del concurso.
 - **Energía evaluada**: kWh del periodo de competencia.
+- **Cumplimiento**: porcentaje de avance en las etapas del concurso. No mide ahorro.
 - **Periodo de lectura**: días entre dos lecturas del medidor. No es la fecha de facturación.
 - **Suministro**: un medidor o número de cliente del colegio.

@@ -34,6 +34,7 @@ Cada módulo admite texto, video, PDF y una autoevaluación corta opcional. Se p
 | CAP-6 | Si la edición la define como requisito (D5), el plan no se puede entregar sin cumplir CAP-5. Por defecto solo se recomienda. |
 | CAP-7 | Al cambiar o cancelar una sesión, los inscritos reciben un aviso. |
 | CAP-8 | El colegio puede descargar una constancia a nombre del establecimiento. |
+| CAP-9 | Los módulos de la biblioteca son públicos, como información educativa. La sesión se necesita solo para registrar avance, inscribirse en sesiones y obtener la constancia. |
 
 ## 4. Criterios de aceptación
 

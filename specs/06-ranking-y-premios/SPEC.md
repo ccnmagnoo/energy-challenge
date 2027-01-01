@@ -61,7 +61,9 @@ Cada premio tiene nombre, descripción, auspiciador opcional y un estado:
 - **PUB-1** Nadie fuera de la organización ve puestos antes de publicar.
 - **PUB-2** Corregir un resultado publicado crea una nueva publicación con nota visible. La anterior se conserva.
 - **PUB-3** Por defecto se publica a todos los clasificados, también con ahorro negativo (D8). Los colegios que no completaron el reporte no aparecen.
-- **PUB-4** La corrida se exporta a CSV y a un acta en PDF.
+- **PUB-4** La corrida se exporta a CSV y a un acta interna en PDF, con las energías usadas. El acta pública muestra solo porcentajes.
+- **PUB-5** El ranking muestra puesto, establecimiento, comuna, porcentaje de ahorro y premio. No muestra kWh, línea base ni si esta fue calculada.
+- **PUB-6** Cada colegio, con su sesión, ve además sus propios kWh y el desarrollo de su porcentaje.
 
 ## 5. Premiación
 
@@ -78,3 +80,4 @@ Por cada premio se registra fecha, lugar, contacto, estado (`por coordinar`, `ag
 - Dada una edición solo con 1.er lugar, entonces se puede activar y la web no muestra otros lugares.
 - Dado un 4.º lugar `sorpresa`, cuando un colegio abre los premios, entonces sabe que existe, pero no puede ver su contenido ni consultando los datos directamente.
 - Dado un 5.º lugar todavía `por confirmar`, entonces la primera corrida no se ejecuta hasta confirmarlo o retirarlo.
+- Dado el ranking publicado, entonces ni la página ni sus datos contienen valores en kWh.

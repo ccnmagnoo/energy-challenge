@@ -8,7 +8,7 @@ Que la organización opere una edición completa desde la app, sin tocar código
 
 ## 2. Ediciones
 
-Estados: `preparación` → `activa` → `cerrada`. Solo una puede estar activa.
+Estados: `preparación` → `activa` → `cerrada`. Solo una puede estar activa. Una edición también puede quedar `revocada`, con motivo y comunicado público; las bases 2026 lo permiten hasta 120 días después del lanzamiento. Las inscripciones se conservan en el historial privado y nadie obtiene puesto. Sin edición activa, la web muestra la última cerrada y anuncia la próxima solo si tiene fecha.
 
 - **ADM-1** Una edición se crea copiando la anterior: bases, hitos, premios y parámetros quedan como punto de partida editable y por confirmar.
 - **ADM-2** Para activar se exigen todos los hitos en orden, el premio del 1.er lugar confirmado, parámetros de cálculo y bases publicadas.
@@ -35,6 +35,7 @@ Cada edición tiene sus propias bases, que el administrador edita y publica desd
 | Capacitación como requisito | No |
 | Premios, comunas y distribuidora del bono | Según [06](../06-ranking-y-premios/SPEC.md#3-premios) |
 | Publicar ahorros negativos | Sí |
+| Plantilla del plan de acción | Tres capítulos de [03](../03-plan-de-accion/SPEC.md) |
 
 - **BAS-1** El texto inserta las reglas como variables (por ejemplo, `{cierreInscripcion}`), para que lo publicado y lo que aplica la app no se contradigan.
 - **BAS-2** Se trabaja en un borrador con vista previa. Publicar crea una versión numerada, con fecha y resumen de cambios. Las anteriores siguen visibles.
@@ -47,7 +48,7 @@ Cada edición tiene sus propias bases, que el administrador edita y publica desd
 
 Inicio de la organización. Muestra lo que espera una acción, de más antiguo a más nuevo: inscripciones por revisar, consumos por validar, consultas sin respuesta y solicitudes de acceso.
 
-Incluye un embudo de la edición: inscritos, admitidos, autorizados, con plan, con boletas y validados. Cada número abre la lista correspondiente, con filtros por comuna, etapa y mentor, y exportación a CSV.
+Incluye un embudo de la edición: inscritos, admitidos, autorizados, con plan, con boletas y validados. Cada número abre la lista correspondiente, con filtros por comuna, etapa y mentor, y exportación a CSV. La exportación general no incluye energía; la de energía es aparte y queda en auditoría.
 
 **Ficha del colegio**: todo su expediente en una página, con prórrogas, observaciones, mentor y auditoría.
 

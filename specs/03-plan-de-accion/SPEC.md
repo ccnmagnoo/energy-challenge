@@ -66,10 +66,13 @@ La app suma los ahorros esperados y los compara con las metas orientativas de `/
 | PLA-5 | Después del plazo, los ajustes se registran como "mejoras" en [04](../04-ejecucion/SPEC.md), sin alterar la versión oficial. |
 | PLA-6 | Solo el profesor guía entrega. Los colaboradores editan. |
 | PLA-7 | Si otra persona guardó antes la misma sección, la app avisa y no la sobrescribe. |
+| PLA-8 | El formulario plantilla se completa dentro de la app, con los tres capítulos, ejemplos y medidas sugeridas. La organización puede editar sus ayudas, catálogos y preguntas adicionales en cada edición. |
+| PLA-9 | Se puede partir desde la plantilla o desde un plan de una edición anterior del mismo colegio. |
+| PLA-10 | Potencias, horas de uso, kWh estimados y ahorro esperado son visibles solo para el colegio y la organización. El mentor ve equipos, ubicaciones, ineficiencias y medidas. |
 
 ## 6. Criterios de aceptación
 
 - Dado un plan sin medidas, cuando se intenta entregar, entonces la app indica lo que falta y lleva a esa sección.
 - Dados 100 tubos de 36 W, 8 horas por 20 días, entonces el consumo estimado es 576 kWh al mes.
 - Dada una versión entregada, cuando se edita el borrador, entonces la versión oficial no cambia hasta volver a entregar.
-- Dado un mentor asignado, entonces comenta el plan, pero no puede editarlo ni ver boletas.
+- Dado un mentor asignado, entonces comenta el plan, pero no puede editarlo ni ver boletas o cifras de energía.
