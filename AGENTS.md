@@ -29,14 +29,14 @@ Use npm: `node_modules` was installed with npm and `package-lock.json` is the cu
 - `historial` is empty until the owner confirms past results. Do not load it from `records.json` or `ranking.toml`.
 - `firebase.json` covers the whole project `energychallenge-app`. `firebase.redireccion.json` is only the redirect from the old address. Never deploy anything else to `myappt51`; it is shared with other apps.
 - Imports inside `shared/`, `functions/src/` and `src/features/` need explicit `.ts`/`.tsx` extensions, because Node runs the tests directly.
-- Styles for these zones are in `src/styles/app.css`, through `LayoutApp.astro`. `specs/10-diseno/SPEC.md` is the design reference for the whole app, including the public pages not yet migrated (its section 7 tracks the status; update it when you migrate one): dark space and neon, one fixed color per contest stage (`--t-*`), headers through `Portada`/`Titulo`. App images are the small WebP files in `src/assets/app/`, derived from `kitties/` and `galactic2.png`.
+- Styles for these zones are in `src/styles/app.css`, through `LayoutApp.astro`. `specs/10-diseno/SPEC.md` is the design reference for the whole app (its section 7 tracks the status per page): dark space and neon, one fixed color per contest stage (`--t-*`), headers through `Portada`/`Titulo`. App images are the small WebP files in `src/assets/app/`, derived from `kitties/` and `galactic2.png`.
 
 ## Routing and page structure
 
 - `src/pages/` maps 1:1 to URLs: `/`, `/fullcolor/`, `/plan/`, `/ranking/`, `/records/`, `/rules/2026/`, plus the app zones above.
 - `/rules/2026` is a static archive. From 2027, `/rules/{year}` shows the rules published from `/admin/` (a hosting rewrite; locally use `/rules/?anio=2027`).
-- `src/components/ContentPage.astro` is the wrapper for inner pages (adds `HeroLogo` and the `.rules` prose styles on top of `LayoutColor`). Pass `hasPlayer={false}` to drop the fixed audio player and `wide` for the full-width layout used by the ranking page.
-- Both layouts mount `ClientRouter`; the matching `transition:name` values (`heroLogo`, `heroYear`, `heroButton`) drive the cross-page hero animation. Keep them paired when moving components.
+- `src/components/ContentPage.astro` is the wrapper for public inner pages: `LayoutApp` + `BarraPublica` (site navigation) + `src/styles/publico.css` + the #ecRadio player in the flow. Pass `titulo` and `descripcion`; `hasPlayer={false}` drops the player. Start the page with `<Portada>` from `src/features/Portada.tsx`, rendered statically (no `client:` directive).
+- Only the home page (`/`, `/fullcolor/`) uses `LayoutColor`, with the video background, the animated logo and `ClientRouter`.
 
 ## Content, dates, and sponsors
 

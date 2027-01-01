@@ -248,6 +248,7 @@ function pedirFirma(
 	})
 	tx.set(db.doc(`participaciones/${id}/servidor/firma`), { hash: hash(codigo), pedidaEn: iso() })
 	encolar(tx, `firma_${hash(codigo)}`, {
+		etapa: 'autorizacion',
 		para: datos.direccion.correo,
 		asunto: `Autoriza la participación de ${p.nombre} en #EnergyChallenge ${p.anio}`,
 		parrafos: [
@@ -295,6 +296,7 @@ export const enviarInscripcion = onCall(opciones, async (req) => {
 		if (!bloqueoDeFirma(e, p, ahora)) pedirFirma(tx, e, p, datos, docente, firma.data()?.hash)
 		guardar(tx, e, p)
 		encolar(tx, `inscripcion_${ref.id}_${p.revision}`, {
+			etapa: 'inscripcion',
 			para: correo,
 			asunto: `Recibimos la inscripción de ${p.nombre}`,
 			parrafos: [
@@ -391,6 +393,7 @@ export const firmarAutorizacion = onCall(opciones, async (req) => {
 		const actor = { uid: 'direccion', correo: f.correo as string }
 		const aviso = (asunto: string, texto: string) =>
 			encolar(tx, `firmada_${refFirma.id}`, {
+				etapa: 'autorizacion',
 				para: docente!.correo,
 				asunto,
 				parrafos: [`Hola, ${docente!.nombre}:`, texto],
@@ -472,6 +475,7 @@ export const resolverInscripcion = onCall(opciones, async (req) => {
 			rechazada: ['no fue admitida', `Motivo: ${motivo}`]
 		}[decision as 'admitida' | 'observada' | 'rechazada']
 		encolar(tx, `revision_${ref.id}_${p.revision}`, {
+			etapa: 'inscripcion',
 			para: docente!.correo,
 			asunto: `La inscripción de ${p.nombre} ${textos[0]}`,
 			parrafos: [

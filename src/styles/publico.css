@@ -1,0 +1,220 @@
+/* Páginas públicas de contenido. Se suma a app.css; ver specs/10-diseno/SPEC.md. */
+.barra.publica nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+}
+.barra.publica nav a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 0.9rem;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	text-decoration: none;
+}
+.barra.publica nav a:hover {
+	background: rgb(255 255 255 / 0.1);
+}
+.barra.publica nav [aria-current] {
+	border-color: var(--cian);
+	background: linear-gradient(145deg, rgb(159 45 252 / 0.55), rgb(5 209 236 / 0.25));
+	font-weight: 600;
+}
+
+.panel > :last-child {
+	margin-bottom: 0;
+}
+.panel > p,
+.panel > ul,
+.panel > ol {
+	max-width: 72ch;
+}
+.panel > .boton {
+	margin: 0.25rem 0.5rem 0.75rem 0;
+}
+.panel[style*='--tono'] {
+	--a: var(--tono);
+}
+.panel[style*='--tono'] > h2 {
+	color: var(--tono);
+}
+.panel strong {
+	color: var(--vinculo);
+	font-weight: 600;
+}
+.panel strong.suma {
+	color: var(--ok);
+}
+.panel strong.resta {
+	color: var(--error);
+}
+.panel strong.atencion {
+	color: var(--oro);
+}
+
+/* Texto junto a una escena del concurso */
+.con-arte {
+	display: grid;
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+	gap: 1.5rem 2rem;
+	align-items: start;
+	margin-bottom: 1rem;
+}
+.con-arte .arte > img {
+	height: 260px;
+}
+.cita {
+	max-width: 72ch;
+	margin: 0 0 1rem;
+	padding: 0.9rem 1.1rem;
+	border: 1px solid color-mix(in srgb, var(--tono, var(--cian)) 55%, transparent);
+	border-radius: 0.9rem;
+	background: color-mix(in srgb, var(--tono, var(--cian)) 10%, var(--superficie));
+}
+.cita.importante {
+	--tono: var(--oro);
+}
+.tarjetas {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+	gap: 0.9rem;
+	margin: 0 0 1.25rem;
+	padding: 0;
+	list-style: none;
+}
+.tarjetas > * {
+	--c: var(--tono, var(--t-plan));
+	position: relative;
+	padding: 1.1rem 1rem;
+	overflow: hidden;
+	border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+	border-radius: 1rem;
+	background: linear-gradient(
+		180deg,
+		color-mix(in srgb, var(--c) 18%, var(--superficie)),
+		var(--superficie) 60%
+	);
+}
+.tarjetas > *::before {
+	content: '';
+	position: absolute;
+	inset: 0 0 auto;
+	height: 3px;
+	background: linear-gradient(90deg, transparent, var(--c), transparent);
+}
+.panel.oro .tarjetas > * {
+	--c: var(--oro);
+}
+.tarjetas h3 {
+	margin-bottom: 0.4rem;
+	color: var(--c);
+}
+.tarjetas p {
+	margin: 0 0 0.5rem;
+}
+.tarjetas p:last-child {
+	margin: 0;
+}
+.tarjetas .habilidad {
+	color: var(--tinta-suave);
+	font-size: 0.9rem;
+}
+.formula {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem 1rem;
+	margin: 0 0 1.25rem;
+	padding: 1.25rem;
+	border-radius: 1rem;
+	background: var(--superficie-alta);
+	font-family: var(--titulares);
+	font-size: 1.15rem;
+}
+.formula p {
+	margin: 0;
+	text-align: center;
+}
+.formula hr {
+	margin: 0.3rem 0;
+	border: 0;
+	border-top: 2px solid var(--vinculo);
+}
+.formula sub {
+	color: var(--oro);
+	font-size: 0.8rem;
+}
+.tabla {
+	margin-bottom: 1.25rem;
+}
+.centrado {
+	text-align: center;
+}
+
+/* Filtro por edición, sin JavaScript */
+.filtro {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0 0 1rem;
+	padding: 0;
+	border: 0;
+}
+.filtro label {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 1.1rem;
+	border: 1px solid var(--borde-control);
+	border-radius: 999px;
+	cursor: pointer;
+}
+.filtro label:hover {
+	border-color: var(--cian);
+}
+.filtro input {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+.filtro label:has(:checked) {
+	border-color: var(--cian);
+	background: linear-gradient(145deg, rgb(159 45 252 / 0.55), rgb(5 209 236 / 0.25));
+	font-weight: 600;
+}
+.filtro label:has(:focus-visible) {
+	outline: 3px solid var(--oro);
+	outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+	.con-arte {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.con-arte .arte {
+		order: -1;
+	}
+	.con-arte .arte > img {
+		height: 190px;
+	}
+	.barra.publica nav {
+		flex-wrap: nowrap;
+		width: 100%;
+		justify-content: space-between;
+		overflow-x: auto;
+		gap: 0;
+	}
+	.barra.publica nav a {
+		flex: none;
+		padding: 0 0.55rem;
+		font-size: 0.88rem;
+	}
+	table .amplio {
+		display: none;
+	}
+}

@@ -1,25 +1,25 @@
 ---
-import { ctx } from '../models/ChallengeContext'
-
-const {link="/",title="pronto"} = Astro.props
+const { link = '/', title = 'pronto' } = Astro.props
 ---
-<section class="hero-button" transition:name="heroButton">
 
+<section class="hero-button" transition:name="heroButton">
 	<div id="subs_wrapper">
 		<!-- <a id="subscribe" href="https://www.tinyurl.com/ec-inscripcion" target="_self"> -->
 		<a id="subscribe" href={link} target="_self">
 			<span> {title} </span>
-			
+
 			<span class="bgr"></span>
 		</a>
 		<div id="ray"></div>
 	</div>
-	<p id="date_limit">los ganadores <span>Noviembre 2026</span><span style="color:#f1a006;font-size: .7rem;margin-bottom: 8px;margin-left:4px;">preparados?</span></p>
+	<p id="date_limit">
+		los ganadores <span>Noviembre 2026</span><span class="reto">preparados?</span>
+	</p>
 </section>
 
 <style>
-	.hero-button{
-		display:flex;
+	.hero-button {
+		display: flex;
 		flex-direction: column;
 		justify-content: center;
 		align-items: center;
@@ -29,9 +29,15 @@ const {link="/",title="pronto"} = Astro.props
 		text-align: center;
 		& > span {
 			text-shadow: 0px 0px 5px #0000005e;
+			font-family: var(--titulares);
 			font-size: 1.5rem;
-			font-weight: 800;
+			font-weight: 600;
 		}
+	}
+	#date_limit .reto {
+		margin-left: 0.4rem;
+		color: var(--oro);
+		font-size: 1rem;
 	}
 	#subs_wrapper {
 		position: relative;
@@ -39,7 +45,7 @@ const {link="/",title="pronto"} = Astro.props
 		padding: 1px;
 		border-radius: 1000px;
 		display: flex;
-		
+
 		justify-content: center;
 		align-items: center;
 		transition: all 250ms ease-out;
@@ -88,7 +94,8 @@ const {link="/",title="pronto"} = Astro.props
 		--border: 10px;
 		position: relative;
 		text-decoration: none;
-		color: #0ccfc2;
+		color: var(--vinculo);
+		font-family: var(--titulares);
 		font-weight: 600;
 		font-size: 1.5rem;
 		/* border: 4px solid #0b0f1d; */
@@ -112,9 +119,15 @@ const {link="/",title="pronto"} = Astro.props
 
 	@media screen and (max-width: 600px) {
 		#subscribe {
-			--w: 150px;
-			--h: 60px;
-			font-size: 1rem;
+			--w: 190px;
+			--h: 62px;
+			font-size: 1.25rem;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		#ray,
+		#subs_wrapper:hover #ray {
+			animation: none;
 		}
 	}
 </style>

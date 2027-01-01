@@ -21,7 +21,7 @@ Que la app se sienta parte del mismo concurso que la web: colorida, espacial y c
 | Días de cada plazo respecto del hito anterior del mismo año | Cronograma de plazos ([ADM-7](../07-administracion/SPEC.md#2-ediciones)) |
 | Que quede claro si se entró como administrador | Etiqueta de rol junto al correo, en la barra superior |
 
-- **DIS-10** Toda pantalla tiene la galaxia de fondo y contenido sobre paneles oscuros casi opacos. No hay pantallas blancas ni grises, salvo al imprimir.
+- **DIS-10** Toda pantalla tiene la galaxia de fondo y contenido sobre paneles oscuros casi opacos. No hay pantallas blancas ni grises, salvo al imprimir y en el cuerpo de los correos (DIS-15).
 - **DIS-11** Los paneles y tarjetas principales llevan borde en degradado. El brillo se reserva para lo que está en curso o lo que se puede tocar, para que siga llamando la atención.
 - **DIS-12** El tono es de concurso infantil y juvenil: cercano y alegre, sin perder claridad. Errores, reglas y datos personales se escriben en tono directo, sin adornos.
 - **DIS-13** Cuando un dato es una fecha, un avance o una comparación, se muestra con una forma gráfica además del número. Si es editable, también se puede cambiar desde el gráfico, con teclado y con un campo exacto.
@@ -74,6 +74,8 @@ Fondo `--noche` `#0b0717`, paneles `--superficie` `#120c24` y superficies intern
 | Anillo de cumplimiento | Seis arcos, uno por componente, llenos según su porcentaje; el total va al centro. Solo para colegios admitidos |
 | Etapas | Seis tarjetas en el computador y una lista compacta en el teléfono. Brilla solo la etapa en curso |
 | Cronograma de plazos | Una barra por plazo con el color de su etapa, meses de fondo y línea punteada en el día de hoy |
+| Podio de premios | Cinco lugares a la vista, con borde punteado en los que faltan o están en borrador |
+| Interruptores y ejemplo | Las reglas se activan con interruptores y el cálculo se muestra con un ejemplo inventado, nunca con datos de un colegio |
 | `.panel` | Borde en degradado. Variantes: `oro` para premios e historial, `rosa` para pedidos y consultas, `lima` para logros |
 | Botones | Un botón principal violeta por bloque; los demás, con borde cian. Las acciones graves, en rojo |
 
@@ -88,6 +90,7 @@ Escenas: salón de clases al inscribirse, pasillo mientras falta la firma, mesa 
 - **DIS-7** Solo se animan el destello del fondo, la carga y el realce de los botones. Se detienen si la persona pide reducir el movimiento.
 - **DIS-8** Todo funciona desde 360 px de ancho sin desplazar la página hacia el lado. Las tablas anchas se desplazan dentro de su panel.
 - **DIS-9** La constancia y las bases se imprimen en negro sobre blanco, sin fondo.
+- **DIS-15** Los correos llevan cabecera oscura con el logo y una línea del color de la etapa, y el cuerpo en blanco, porque muchos programas alteran los fondos oscuros. Se entienden sin imágenes.
 
 ## 6. Cómo armar una pantalla
 
@@ -113,18 +116,17 @@ Revisado el 1 de enero de 2027. Se actualiza en el mismo cambio que lleva una se
 | Sección | Estado | Qué falta |
 | --- | --- | --- |
 | `/app/`, panel del establecimiento | Aplicado | |
-| `/admin/`, todas las pestañas | Aplicado | Premios, Reglas, Auspiciadores y Bases siguen siendo solo formularios; aplicar DIS-13 donde aporte |
+| `/admin/`, todas las pestañas | Aplicado | |
 | `/firma/` y `/rules/` | Aplicado | |
-| `/ranking/` | Modelo | Fuente Fredoka y barra superior de la app |
-| `/`, portada | Modelo, por actualizar | Fuente, botones y año fijo `2026`, que debe salir de la edición (ADM-6) |
-| `/records/`, histórico | Pendiente | Panel y tabla del diseño, filtro por año. Su contenido espera la revisión de resultados |
-| `/plan/`, cómo hacer un plan | Pendiente | Portada, paneles por capítulo y color de la etapa |
-| `/rules/2026/`, bases 2026 | Pendiente | Paneles y fuente, sin cambiar el texto de las bases publicadas |
-| `/fullcolor/`, portada alternativa | Pendiente | Lo mismo que la portada |
-| Correos de la app | Pendiente | Hoy son texto simple con un botón violeta. Cabecera con el logo y color de la etapa, legibles sin imágenes |
-| Página no encontrada | No existe | Crear `404` con el diseño |
+| `/`, portada, y `/fullcolor/` | Aplicado | Año y textos fijos de 2026, que deben salir de la edición (ADM-6). Conservan el video de fondo y el logo animado |
+| `/ranking/` | Aplicado | Leer el resultado publicado en la app, en la etapa 06 |
+| `/records/`, histórico | Aplicado | Su contenido espera la revisión de resultados |
+| `/plan/`, cómo hacer un plan | Aplicado | |
+| `/rules/2026/`, bases 2026 | Aplicado | El texto no cambió |
+| `404`, página no encontrada | Aplicado | |
+| Correos de la app | Aplicado | Falta verlos en programas de correo reales, cuando haya SMTP |
 
-Las páginas pendientes comparten `ContentPage.astro`: el cabezal con el logo y el año ocupa gran parte de la primera vista, y el reproductor puede tapar texto.
+Las páginas públicas usan `ContentPage.astro`, que suma a `LayoutApp` la barra de navegación, `src/styles/publico.css` y el reproductor de #ecRadio al final del contenido.
 
 ## 8. Criterios de aceptación
 

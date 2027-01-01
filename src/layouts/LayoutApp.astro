@@ -1,7 +1,7 @@
 ---
 import '../styles/app.css'
 import galaxia from '../assets/app/galaxia.webp'
-const { titulo, privada = true } = Astro.props
+const { titulo, descripcion, privada = true, requiereJs = true } = Astro.props
 ---
 
 <!doctype html>
@@ -12,11 +12,27 @@ const { titulo, privada = true } = Astro.props
 		<meta name="theme-color" content="#0b0717" />
 		<link rel="icon" type="image/svg+xml" href="/ec-ico.svg" />
 		{privada && <meta name="robots" content="noindex" />}
+		{descripcion && <meta name="description" content={descripcion} />}
+		{
+			!privada && (
+				<>
+					<meta property="og:title" content={`${titulo} · #EnergyChallenge`} />
+					{descripcion && <meta property="og:description" content={descripcion} />}
+					<meta property="og:image" content="https://energychallenge-app.web.app/ec-logo.png" />
+				</>
+			)
+		}
 		<title>{titulo} · #EnergyChallenge</title>
 	</head>
 	<body>
 		<div class="cielo" aria-hidden="true"><img src={galaxia.src} alt="" /></div>
 		<slot />
-		<noscript><p>Esta página necesita JavaScript para funcionar.</p></noscript>
+		{
+			requiereJs && (
+				<noscript>
+					<p>Esta página necesita JavaScript para funcionar.</p>
+				</noscript>
+			)
+		}
 	</body>
 </html>

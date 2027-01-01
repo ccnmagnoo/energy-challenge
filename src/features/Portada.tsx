@@ -10,9 +10,10 @@ import fiesta from '../assets/app/gatitos-rock.webp'
 import ciencia from '../assets/app/gatitos-science.webp'
 import television from '../assets/app/gatitos-tv.webp'
 import desenchufar from '../assets/app/gatitos-unplug.webp'
+import ganadores from '../assets/app/gatitos-winner.webp'
 
 /** Escenas del concurso. Son decorativas: el texto de la pantalla nunca depende de ellas. */
-const ESCENAS = { luz, plan, fiesta, ciencia, television, desenchufar }
+const ESCENAS = { luz, plan, fiesta, ciencia, television, desenchufar, ganadores }
 export type Escena = keyof typeof ESCENAS
 
 export const Arte = ({ escena, children }: { escena: Escena; children?: ReactNode }) => (

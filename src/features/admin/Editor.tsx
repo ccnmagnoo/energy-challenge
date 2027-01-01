@@ -443,11 +443,46 @@ function Premios({ c, cambiar }: Parte) {
 				}
 			].sort((a, b) => (a.puesto ?? 9) - (b.puesto ?? 9))
 		})
+	const visto = (p: Premio) => p.estado === 'confirmado' || p.estado === 'sorpresa'
 	return (
 		<>
 			<p>
 				Solo el 1.er lugar es obligatorio. Los demás se pueden sumar según los auspiciadores, hasta
 				el cierre del reporte de boletas.
+			</p>
+			<ol className="podio-premios">
+				{[1, 2, 3, 4, 5].map((n) => {
+					const p = c.premios.find((x) => x.puesto === n)
+					const etiqueta = etiquetaPremio({ tipo: 'lugar', puesto: n })
+					return (
+						<li key={n} className={`lugar-${n} ${p ? p.estado : 'vacio'}`}>
+							<span className="medalla" aria-hidden="true">
+								{['🥇', '🥈', '🥉', '🏅', '🏅'][n - 1]}
+							</span>
+							<strong>{etiqueta}</strong>
+							{p ? (
+								<>
+									<span>{p.nombre || 'Sin nombre'}</span>
+									<span className="situacion">{NOMBRE_ESTADO_PREMIO[p.estado].split(':')[0]}</span>
+								</>
+							) : n === libres[0] ? (
+								<button
+									type="button"
+									className="enlace"
+									aria-label={`Agregar ${etiqueta}`}
+									onClick={() => agregar({ tipo: 'lugar', puesto: n })}
+								>
+									Agregar
+								</button>
+							) : (
+								<span>Sin premio</span>
+							)}
+						</li>
+					)
+				})}
+			</ol>
+			<p className="ayuda" role="status">
+				{c.premios.filter(visto).length} de {c.premios.length} premios listos para anunciar.
 			</p>
 			{c.premios.map((p) => (
 				<section className="item" key={p.id}>
@@ -531,15 +566,6 @@ function Premios({ c, cambiar }: Parte) {
 				</section>
 			))}
 			<div className="acciones">
-				{libres[0] && (
-					<button
-						type="button"
-						className="boton secundario"
-						onClick={() => agregar({ tipo: 'lugar', puesto: libres[0] })}
-					>
-						Agregar {etiquetaPremio({ tipo: 'lugar', puesto: libres[0] })}
-					</button>
-				)}
 				<button
 					type="button"
 					className="boton secundario"
@@ -559,8 +585,13 @@ function Reglas({ c, cambiar }: Parte) {
 		k: 'excluirGanadores' | 'capacitacionObligatoria' | 'publicarNegativos',
 		texto: string
 	) => (
-		<label className="casilla">
-			<input type="checkbox" checked={p[k]} onChange={(e) => poner({ [k]: e.target.checked })} />
+		<label className="interruptor">
+			<input
+				type="checkbox"
+				role="switch"
+				checked={p[k]}
+				onChange={(e) => poner({ [k]: e.target.checked })}
+			/>
 			<span>{texto}</span>
 		</label>
 	)
@@ -599,10 +630,39 @@ function Reglas({ c, cambiar }: Parte) {
 					)}
 				</Campo>
 			</div>
+			<EjemploLineaBase dias={p.diasPeriodo} />
 			{casilla('excluirGanadores', 'Quien ganó el 1.er lugar antes no puede participar')}
 			{casilla('capacitacionObligatoria', 'La capacitación es requisito para entregar el plan')}
 			{casilla('publicarNegativos', 'El ranking incluye a colegios que aumentaron su consumo')}
 		</>
+	)
+}
+
+/** Muestra el efecto de los días del periodo con una boleta inventada de dos meses. */
+function EjemploLineaBase({ dias }: { dias: number }) {
+	const BOLETA = { dias: 60, kwh: 1200 }
+	if (!Number.isInteger(dias) || dias < 1 || dias > 92) return null
+	const base = Math.round((BOLETA.kwh / BOLETA.dias) * dias)
+	const maximo = Math.max(BOLETA.dias, dias)
+	return (
+		<figure className="ejemplo">
+			<figcaption>
+				Ejemplo: una boleta de {BOLETA.dias} días con {BOLETA.kwh.toLocaleString('es-CL')} kWh da
+				una línea base de <strong>{base.toLocaleString('es-CL')} kWh</strong> para {dias} días.
+			</figcaption>
+			{[
+				{ texto: 'Boleta', dias: BOLETA.dias, tono: 'boletas' },
+				{ texto: 'Línea base', dias, tono: 'ejecucion' }
+			].map((x) => (
+				<div key={x.texto} aria-hidden="true">
+					<span>{x.texto}</span>
+					<span className="medidor" style={{ color: `var(--t-${x.tono})` }}>
+						<i style={{ width: `${(x.dias / maximo) * 100}%`, background: 'currentcolor' }} />
+					</span>
+					<span>{x.dias} días</span>
+				</div>
+			))}
+		</figure>
 	)
 }
 
@@ -614,6 +674,18 @@ function Auspiciadores({ c, cambiar }: Parte) {
 			{c.auspiciadores.length === 0 && <p>Todavía no hay auspiciadores en esta edición.</p>}
 			{c.auspiciadores.map((a, i) => (
 				<section className="item" key={i}>
+					<div className="logo-auspiciador">
+						{/^https:\/\/.+/.test(a.logo) ? (
+							<img
+								key={a.logo}
+								src={a.logo}
+								alt={`Logo de ${a.nombre || 'auspiciador'}`}
+								onError={(e) => e.currentTarget.parentElement?.classList.add('roto')}
+								onLoad={(e) => e.currentTarget.parentElement?.classList.remove('roto')}
+							/>
+						) : null}
+						<span>{a.logo ? 'No se pudo cargar el logo' : 'Aquí se verá el logo'}</span>
+					</div>
 					<div className="rejilla">
 						<Campo etiqueta="Nombre">
 							{(p) => (
@@ -728,8 +800,20 @@ function EditorBases({
 			</section>
 			<fieldset disabled={bloqueada || ocupado}>
 				<legend className="solo-lector">Secciones de las bases</legend>
+				<ol className="indice" aria-label="Índice de las bases">
+					{secciones.map((s, i) => (
+						<li key={s.id}>
+							<button
+								type="button"
+								onClick={() => document.getElementById(`seccion-${s.id}`)?.scrollIntoView()}
+							>
+								{i + 1}. {s.titulo || 'Sin título'}
+							</button>
+						</li>
+					))}
+				</ol>
 				{secciones.map((s, i) => (
-					<section className="panel" key={s.id}>
+					<section className="panel" key={s.id} id={`seccion-${s.id}`}>
 						<Campo etiqueta="Título">
 							{(a) => (
 								<input
@@ -740,23 +824,25 @@ function EditorBases({
 								/>
 							)}
 						</Campo>
-						<Campo etiqueta="Texto">
-							{(a) => (
-								<textarea
-									{...a}
-									rows={7}
-									maxLength={10000}
-									value={s.texto}
-									onChange={(e) => poner(i, { texto: e.target.value })}
-								/>
-							)}
-						</Campo>
-						<details>
-							<summary>Vista previa</summary>
-							<div className="vista">
-								<Texto>{reemplazar(s.texto, valores)}</Texto>
+						<div className="lado-a-lado">
+							<Campo etiqueta="Texto">
+								{(a) => (
+									<textarea
+										{...a}
+										rows={12}
+										maxLength={10000}
+										value={s.texto}
+										onChange={(e) => poner(i, { texto: e.target.value })}
+									/>
+								)}
+							</Campo>
+							<div>
+								<p className="rotulo">Así se verá</p>
+								<div className="vista">
+									<Texto>{reemplazar(s.texto, valores)}</Texto>
+								</div>
 							</div>
-						</details>
+						</div>
 						<div className="acciones" style={{ marginTop: '.75rem' }}>
 							<button
 								type="button"

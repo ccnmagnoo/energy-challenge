@@ -1,44 +1,32 @@
 ---
-import Planner from './Planner.astro'
+import HeroLogo from './HeroLogo.astro'
 import SponsorSection from './SponsorsSection.astro'
 import Steps from './steps/Steps.astro'
 import Subscribe from './SubscribeButton.astro'
 import Subtitle from './Subtitle.astro'
-import HeroLogo from './HeroLogo.astro'
 ---
 
-<main>
-	<section id="hero">
+<main class="inicio">
+	<section class="heroe">
 		<HeroLogo />
-		<Subscribe link="/ranking" title="resultados" />
+		<Subscribe link="/ranking/" title="resultados" />
 		<Subtitle />
 		<SponsorSection />
-		<Planner />
 	</section>
-	<section id="steps">
-		<Steps/>
-
-	</section>
+	<Steps />
 </main>
 
 <style>
-	main {
-		/* border: 1px solid red; */
+	.inicio {
 		position: relative;
-		margin: 2rem;
-		min-width: min(800px, 100%);
 		z-index: 1;
+		width: 100%;
+		padding-bottom: 3rem;
 	}
-	#hero {
-		font-family: Roboto, Arial, sans-serif;
+	.heroe {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		margin-top: 20%;
-		justify-content: flex-start;
-		z-index: 0;
-		/* border: 1px red solid; */
-		/* margin-top: 1vh; */
+		padding-top: clamp(3rem, 14vh, 9rem);
 	}
-
 </style>

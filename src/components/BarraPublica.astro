@@ -1,0 +1,24 @@
+---
+import logo from '../assets/ec-logo.svg'
+
+const enlaces = [
+	['/rules/2026/', 'Bases'],
+	['/plan/', 'Plan de acción'],
+	['/ranking/', 'Ranking'],
+	['/records/', 'Histórico']
+]
+const actual = Astro.url.pathname.replace(/\/?$/, '/')
+---
+
+<header class="barra publica">
+	<a href="/" class="marca-sitio"><img src={logo.src} alt="#EnergyChallenge, ir al inicio" /></a>
+	<nav aria-label="Secciones del sitio">
+		{
+			enlaces.map(([href, texto]) => (
+				<a href={href} aria-current={href === actual ? 'page' : undefined}>
+					{texto}
+				</a>
+			))
+		}
+	</nav>
+</header>

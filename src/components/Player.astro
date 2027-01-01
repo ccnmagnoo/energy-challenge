@@ -1,9 +1,10 @@
 ---
 import track from '../assets/el_desafio_funk.mp3'
-const { autoplay=false } = Astro.props
+/** `fijo` lo deja en una esquina; si no, va al final del contenido. Nunca parte solo. */
+const { fijo = false } = Astro.props
 ---
 
-<section id="player_wrapper">
+<section id="player_wrapper" class:list={{ fijo }} aria-label="#ecRadio">
 	<a
 		id="ec_album"
 		href="https://suno.com/playlist/120047db-7904-4e6a-b25d-a4b885a57bae"
@@ -21,18 +22,26 @@ const { autoplay=false } = Astro.props
 			</h4>
 		</article>
 	</a>
-	<audio id="mainTheme" controls autoplay>
+	<audio id="mainTheme" controls preload="none">
 		<source src={track} type="audio/mpeg" />
 	</audio>
 </section>
 
 <style>
 	#player_wrapper {
+		position: relative;
+		width: fit-content;
+		margin: 2rem auto 0;
+		overflow: hidden;
+		border: 1px solid #9f2dfc;
+		border-radius: 1rem;
+		background: radial-gradient(ellipse at 25% 25%, #2c2230, #0b0f1d);
+	}
+	#player_wrapper.fijo {
 		position: fixed;
 		bottom: 1rem;
 		left: 1rem;
-		background: radial-gradient(ellipse at 25% 25%, #2c2230, #0b0f1d);
-		border-radius: 8px;
+		margin: 0;
 	}
 	.icon-park-solid--play {
 		display: inline-block;
@@ -72,11 +81,11 @@ const { autoplay=false } = Astro.props
 
 			p {
 				margin: 0;
-				color: #555;
+				color: #bdb5d6;
 			}
 			p:nth-child(2) {
 				font-weight: 100;
-				color: #555;
+				color: #bdb5d6;
 			}
 
 			h4 {
@@ -94,14 +103,12 @@ const { autoplay=false } = Astro.props
 			background-color: #0ccfc2;
 		}
 	}
-	@media screen and (max-width: 800px) {
-		#player_wrapper {
-			left: unset;
+	@media screen and (max-width: 1400px) {
+		#player_wrapper.fijo {
 			position: relative;
-			transform: scale(0.8);
-		}
-		#mainTheme {
-			height: 32px;
+			bottom: 0;
+			left: 0;
+			margin: 0 auto 2rem;
 		}
 	}
 </style>
